@@ -1,0 +1,1397 @@
+:root {
+
+    --black: #050505;
+    --black-2: #090909;
+    --white: #f2f2f2;
+    --gray: #666;
+    --line: #202020;
+    --red: #ff2018;
+
+    --display: "Oswald", sans-serif;
+    --body: "Inter", sans-serif;
+    --mono: "DM Mono", monospace;
+
+}
+
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    background: var(--black);
+    color: var(--white);
+
+    font-family: var(--body);
+
+    overflow-x: hidden;
+
+}
+
+
+a {
+
+    color: inherit;
+    text-decoration: none;
+
+}
+
+
+::selection {
+
+    background: var(--red);
+    color: white;
+
+}
+
+
+/* =====================================================
+   CURSOR
+===================================================== */
+
+.cursor {
+
+    position: fixed;
+
+    width: 7px;
+    height: 7px;
+
+    background: var(--red);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 99999;
+
+    box-shadow:
+        0 0 10px var(--red),
+        0 0 30px rgba(255,32,24,.7);
+
+}
+
+
+.cursor-glow {
+
+    position: fixed;
+
+    width: 80px;
+    height: 80px;
+
+    border: 1px solid
+        rgba(255,32,24,.2);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 99998;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.experience-header {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 82px;
+
+    padding: 0 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    z-index: 9000;
+
+    background:
+        rgba(5,5,5,.9);
+
+    backdrop-filter:
+        blur(18px);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.06);
+
+}
+
+
+.experience-logo {
+
+    font-family: var(--display);
+
+    font-size: 20px;
+
+}
+
+
+.header-center {
+
+    display: flex;
+
+    gap: 30px;
+
+    font-family: var(--mono);
+
+    font-size: 7px;
+
+    color: #555;
+
+}
+
+
+.header-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    font-family: var(--mono);
+
+    font-size: 7px;
+
+    color: #666;
+
+}
+
+
+.header-right a {
+
+    transition: .3s ease;
+
+}
+
+
+.header-right a:hover {
+
+    color: var(--red);
+
+}
+
+
+/* =====================================================
+   COMMON
+===================================================== */
+
+.small-label {
+
+    font-family: var(--mono);
+
+    font-size: 8px;
+
+    letter-spacing: .15em;
+
+    color: var(--red);
+
+}
+
+
+.section-index {
+
+    position: absolute;
+
+    top: 110px;
+
+    left: 45px;
+
+    font-family: var(--mono);
+
+    font-size: 8px;
+
+    color: var(--red);
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.experience-hero {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    padding:
+        130px 8vw 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    border-bottom:
+        1px solid var(--line);
+
+}
+
+
+.hero-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,.025) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 90px 90px;
+
+}
+
+
+.hero-glow {
+
+    position: absolute;
+
+    width: 550px;
+    height: 550px;
+
+    right: -220px;
+    top: 20%;
+
+    background: var(--red);
+
+    filter: blur(200px);
+
+    opacity: .08;
+
+}
+
+
+.hero-index {
+
+    position: absolute;
+
+    top: 115px;
+    left: 45px;
+
+    font-family: var(--mono);
+
+    font-size: 8px;
+
+    color: var(--red);
+
+}
+
+
+.hero-label {
+
+    position: absolute;
+
+    top: 115px;
+    right: 8vw;
+
+    font-family: var(--mono);
+
+    font-size: 7px;
+
+    color: #555;
+
+}
+
+
+.hero-title {
+
+    position: relative;
+
+    z-index: 2;
+
+    font-family: var(--display);
+
+    font-size:
+        clamp(
+            90px,
+            17vw,
+            250px
+        );
+
+    font-weight: 500;
+
+    line-height: .7;
+
+    letter-spacing: -.05em;
+
+}
+
+
+.red-text {
+
+    color: var(--red);
+
+}
+
+
+.hero-description {
+
+    position: absolute;
+
+    right: 8vw;
+
+    bottom: 130px;
+
+    max-width: 330px;
+
+    color: #666;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+}
+
+
+.hero-bottom {
+
+    position: absolute;
+
+    left: 8vw;
+    right: 8vw;
+
+    bottom: 30px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-family: var(--mono);
+
+    font-size: 7px;
+
+    color: #555;
+
+}
+
+
+.hero-bottom span:last-child {
+
+    color: var(--red);
+
+}
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+.experience-intro {
+
+    position: relative;
+
+    min-height: 80vh;
+
+    padding:
+        160px 8vw;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 100px;
+
+    border-bottom:
+        1px solid var(--line);
+
+}
+
+
+.intro-left h2 {
+
+    margin-top: 35px;
+
+    font-family: var(--display);
+
+    font-size:
+        clamp(
+            75px,
+            10vw,
+            155px
+        );
+
+    line-height: .7;
+
+    font-weight: 500;
+
+    letter-spacing: -.045em;
+
+}
+
+
+.intro-left h2 span {
+
+    color: var(--red);
+
+}
+
+
+.intro-right {
+
+    padding-top: 100px;
+
+    max-width: 500px;
+
+}
+
+
+.intro-right p {
+
+    color: #666;
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    margin-bottom: 25px;
+
+}
+
+
+.intro-right .lead {
+
+    color: #aaa;
+
+    font-size: 15px;
+
+}
+
+
+/* =====================================================
+   TIMELINE
+===================================================== */
+
+.timeline-section {
+
+    position: relative;
+
+    padding:
+        160px 8vw 180px;
+
+    border-bottom:
+        1px solid var(--line);
+
+}
+
+
+.timeline-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.timeline-status {
+
+    font-family: var(--mono);
+
+    font-size: 7px;
+
+    color: #444;
+
+}
+
+
+.timeline {
+
+    margin-top: 90px;
+
+}
+
+
+/* =====================================================
+   EXPERIENCE CARD
+===================================================== */
+
+.experience-card {
+
+    position: relative;
+
+    min-height: 430px;
+
+    padding:
+        45px 50px;
+
+    margin-bottom: 30px;
+
+    display: grid;
+
+    grid-template-columns:
+        90px 1fr 100px;
+
+    gap: 30px;
+
+    border:
+        1px solid #1b1b1b;
+
+    background:
+        #080808;
+
+    transition:
+        border-color .5s ease,
+        transform .5s ease,
+        background .5s ease,
+        box-shadow .5s ease;
+
+}
+
+
+.experience-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background: var(--red);
+
+    transform:
+        scaleY(0);
+
+    transform-origin:
+        top;
+
+    transition:
+        transform .6s ease;
+
+}
+
+
+.experience-card.active {
+
+    border-color:
+        rgba(255,32,24,.55);
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(255,32,24,.055),
+            #080808 55%
+        );
+
+    box-shadow:
+        0 20px 100px
+        rgba(255,32,24,.08);
+
+    transform:
+        translateX(12px);
+
+}
+
+
+.experience-card.active::before {
+
+    transform:
+        scaleY(1);
+
+}
+
+
+.card-number {
+
+    font-family: var(--mono);
+
+    font-size: 9px;
+
+    color: #444;
+
+    transition:
+        color .4s ease;
+
+}
+
+
+.experience-card.active
+.card-number {
+
+    color: var(--red);
+
+}
+
+
+.card-content {
+
+    max-width: 850px;
+
+}
+
+
+.card-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+}
+
+
+.card-type,
+.card-date {
+
+    font-family: var(--mono);
+
+    font-size: 7px;
+
+    color: #555;
+
+}
+
+
+.experience-card.active
+.card-type {
+
+    color: var(--red);
+
+}
+
+
+.card-content h3 {
+
+    margin-top: 55px;
+
+    font-family: var(--display);
+
+    font-size:
+        clamp(
+            55px,
+            8vw,
+            120px
+        );
+
+    line-height: .7;
+
+    font-weight: 500;
+
+    letter-spacing: -.035em;
+
+    transition:
+        color .4s ease;
+
+}
+
+
+.experience-card.active
+.card-content h3 {
+
+    color: var(--white);
+
+}
+
+
+.card-role {
+
+    margin-top: 25px;
+
+    font-size: 13px;
+
+    color: #aaa;
+
+}
+
+
+.card-content p {
+
+    max-width: 650px;
+
+    margin-top: 25px;
+
+    color: #555;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+}
+
+
+.card-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 35px;
+
+}
+
+
+.card-tags span {
+
+    padding:
+        8px 11px;
+
+    border:
+        1px solid #242424;
+
+    font-family: var(--mono);
+
+    font-size: 6px;
+
+    color: #555;
+
+    transition:
+        .3s ease;
+
+}
+
+
+.experience-card.active
+.card-tags span {
+
+    border-color:
+        rgba(255,32,24,.25);
+
+    color: #888;
+
+}
+
+
+.card-mark {
+
+    align-self: end;
+
+    justify-self: end;
+
+    font-family: var(--display);
+
+    font-size: 90px;
+
+    line-height: .7;
+
+    color:
+        rgba(255,255,255,.025);
+
+    transition:
+        color .5s ease;
+
+}
+
+
+.experience-card.active
+.card-mark {
+
+    color:
+        rgba(255,32,24,.1);
+
+}
+
+
+/* =====================================================
+   SKILLS
+===================================================== */
+
+.experience-skills {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    padding:
+        160px 8vw;
+
+    border-bottom:
+        1px solid var(--line);
+
+}
+
+
+.skills-heading h2 {
+
+    margin-top: 35px;
+
+    font-family: var(--display);
+
+    font-size:
+        clamp(
+            75px,
+            11vw,
+            170px
+        );
+
+    line-height: .7;
+
+    font-weight: 500;
+
+    letter-spacing: -.045em;
+
+}
+
+
+.skills-heading h2 span {
+
+    color: var(--red);
+
+}
+
+
+.skills-grid {
+
+    margin-top: 100px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    border-top:
+        1px solid var(--line);
+
+    border-left:
+        1px solid var(--line);
+
+}
+
+
+.skill-box {
+
+    min-height: 250px;
+
+    padding: 30px;
+
+    border-right:
+        1px solid var(--line);
+
+    border-bottom:
+        1px solid var(--line);
+
+    transition:
+        background .4s ease,
+        transform .4s ease;
+
+}
+
+
+.skill-box:hover {
+
+    background:
+        rgba(255,32,24,.035);
+
+    transform:
+        translateY(-5px);
+
+}
+
+
+.skill-box > span {
+
+    font-family: var(--mono);
+
+    font-size: 8px;
+
+    color: var(--red);
+
+}
+
+
+.skill-box h3 {
+
+    margin-top: 65px;
+
+    font-family: var(--display);
+
+    font-size: 45px;
+
+    font-weight: 500;
+
+}
+
+
+.skill-box p {
+
+    margin-top: 15px;
+
+    max-width: 240px;
+
+    color: #555;
+
+    font-size: 10px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+.experience-final {
+
+    position: relative;
+
+    min-height: 90vh;
+
+    padding:
+        150px 8vw;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+}
+
+
+.final-bg {
+
+    position: absolute;
+
+    right: -3vw;
+
+    bottom: -100px;
+
+    font-family: var(--display);
+
+    font-size: 45vw;
+
+    line-height: .7;
+
+    color:
+        rgba(255,32,24,.025);
+
+}
+
+
+.experience-final h2 {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: 30px;
+
+    font-family: var(--display);
+
+    font-size:
+        clamp(
+            80px,
+            14vw,
+            210px
+        );
+
+    line-height: .7;
+
+    font-weight: 500;
+
+    letter-spacing: -.045em;
+
+}
+
+
+.experience-final h2 span {
+
+    color: var(--red);
+
+}
+
+
+.experience-final p {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 450px;
+
+    margin-top: 45px;
+
+    color: #666;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+.final-buttons {
+
+    position: relative;
+
+    z-index: 3;
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 40px;
+
+}
+
+
+.final-button {
+
+    min-width: 220px;
+
+    padding:
+        20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background: var(--red);
+
+    border:
+        1px solid var(--red);
+
+    font-family: var(--mono);
+
+    font-size: 8px;
+
+    transition:
+        .4s ease;
+
+}
+
+
+.final-button span {
+
+    font-size: 17px;
+
+}
+
+
+.final-button:hover {
+
+    transform:
+        translateY(-6px);
+
+    box-shadow:
+        0 20px 50px
+        rgba(255,32,24,.25);
+
+}
+
+
+.final-button.secondary {
+
+    background: transparent;
+
+    border-color: #333;
+
+}
+
+
+.final-button.secondary:hover {
+
+    color: var(--red);
+
+    border-color: var(--red);
+
+    box-shadow: none;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.experience-footer {
+
+    padding:
+        25px 45px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    border-top:
+        1px solid var(--line);
+
+    font-family: var(--mono);
+
+    font-size: 7px;
+
+    color: #555;
+
+}
+
+
+.experience-footer a:hover {
+
+    color: var(--red);
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width: 850px) {
+
+
+    .experience-header {
+
+        height: 70px;
+
+        padding: 0 20px;
+
+    }
+
+
+    .header-center {
+
+        display: none;
+
+    }
+
+
+    .experience-header .header-right {
+
+        gap: 12px;
+
+    }
+
+
+    .experience-hero {
+
+        padding:
+            110px 20px 60px;
+
+    }
+
+
+    .hero-index,
+    .section-index {
+
+        left: 20px;
+
+    }
+
+
+    .hero-label {
+
+        right: 20px;
+
+    }
+
+
+    .hero-title {
+
+        font-size: 23vw;
+
+    }
+
+
+    .hero-description {
+
+        position: absolute;
+
+        left: 20px;
+        right: 20px;
+
+        bottom: 90px;
+
+        max-width: 350px;
+
+    }
+
+
+    .hero-bottom {
+
+        left: 20px;
+        right: 20px;
+
+    }
+
+
+    .hero-bottom span:nth-child(2) {
+
+        display: none;
+
+    }
+
+
+    .experience-intro {
+
+        grid-template-columns: 1fr;
+
+        padding:
+            120px 20px;
+
+        gap: 40px;
+
+    }
+
+
+    .intro-left h2 {
+
+        font-size: 21vw;
+
+    }
+
+
+    .intro-right {
+
+        padding-top: 0;
+
+    }
+
+
+    .timeline-section,
+    .experience-skills,
+    .experience-final {
+
+        padding:
+            120px 20px;
+
+    }
+
+
+    .experience-card {
+
+        min-height: auto;
+
+        padding:
+            30px 20px;
+
+        grid-template-columns:
+            40px 1fr;
+
+    }
+
+
+    .card-mark {
+
+        display: none;
+
+    }
+
+
+    .card-content h3 {
+
+        margin-top: 40px;
+
+        font-size: 12vw;
+
+    }
+
+
+    .card-top {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+
+    .skills-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .skill-box {
+
+        min-height: 200px;
+
+    }
+
+
+    .skill-box h3 {
+
+        margin-top: 45px;
+
+    }
+
+
+    .experience-final h2 {
+
+        font-size: 20vw;
+
+    }
+
+
+    .final-buttons {
+
+        flex-direction: column;
+
+    }
+
+
+    .final-button {
+
+        width: 100%;
+
+    }
+
+
+    .experience-footer {
+
+        padding: 20px;
+
+        flex-direction: column;
+
+        gap: 12px;
+
+    }
+
+
+    .cursor,
+    .cursor-glow {
+
+        display: none;
+
+    }
+
+}

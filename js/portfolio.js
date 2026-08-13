@@ -1,12 +1,12 @@
 /* =========================================================
-   SELİN ATEŞ — PORTFOLIO JS
-========================================================= */
+   SELİN ATEŞ — PORTFOLIO
+   ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       GSAP
+       GSAP KONTROLÜ
     ===================================================== */
 
     if (
@@ -19,513 +19,101 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         return;
-
     }
 
 
-    gsap.registerPlugin(
-        ScrollTrigger
-    );
+    gsap.registerPlugin(ScrollTrigger);
 
 
 
     /* =====================================================
-       PROJECT DATA
-       
-       40 PROJE
-       
-       image1 / image2 şimdilik boş.
-       
-       Daha sonra:
-       
-       image1:
-       "../assets/images/proje-01-1.jpg"
-       
-       image2:
-       "../assets/images/proje-01-2.jpg"
+       PROJE VERİLERİ
+
+       ŞU AN GERÇEK PROJELER:
+
+       01 — NOVAE
+       02 — PRODUCT PACKAGING
+
+       Daha sonra yeni projeleri buraya ekleyeceğiz.
     ===================================================== */
 
     const projects = [
 
 
+        /* =================================================
+           PROJE 01 — NOVAE
+        ================================================= */
+
         {
             id: 1,
-            title: "PROJECT ONE",
+
+            title: "NOVAE",
+
             category: "branding",
+
             categoryName: "MARKA KİMLİĞİ",
-            description: "Proje açıklaması buraya gelecek.",
+
+            description:
+                "Modern ve teknoloji odaklı bir marka için geliştirilen görsel kimlik ve dijital tasarım çalışması.",
+
+            /*
+                Görselleri daha sonra ekleyeceğiz.
+
+                Örnek:
+
+                image1:
+                "../assets/images/novae-01.jpg",
+
+                image2:
+                "../assets/images/novae-02.jpg"
+            */
+
             image1: "",
+
             image2: "",
-            caseStudy: "../case-study/project-01.html"
+
+            /*
+                NOVAE klasörü şu an "novae".
+                Daha sonra canlıya almadan önce
+                "proje-01" olarak değiştireceğiz.
+            */
+
+            caseStudy: "../novae/"
         },
 
+
+        /* =================================================
+           PROJE 02 — PRODUCT PACKAGING
+        ================================================= */
 
         {
             id: 2,
-            title: "PROJECT TWO",
-            category: "digital",
-            categoryName: "DİJİTAL TASARIM",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-02.html"
-        },
 
+            title: "PRODUCT PACKAGING",
 
-        {
-            id: 3,
-            title: "PROJECT THREE",
-            category: "social",
-            categoryName: "SOSYAL MEDYA",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-03.html"
-        },
-
-
-        {
-            id: 4,
-            title: "PROJECT FOUR",
             category: "packaging",
-            categoryName: "AMBALAJ",
-            description: "Proje açıklaması buraya gelecek.",
+
+            categoryName: "AMBALAJ & ETİKET",
+
+            description:
+                "Ürünün görsel iletişimini güçlendirmek amacıyla geliştirilen ambalaj ve etiket tasarımı.",
+
+            /*
+                Görselleri daha sonra ekleyeceğiz.
+            */
+
             image1: "",
+
             image2: "",
-            caseStudy: "../case-study/project-04.html"
-        },
 
+            /*
+                Proje 02 klasörü:
+                /proje-02/
+            */
 
-        {
-            id: 5,
-            title: "PROJECT FIVE",
-            category: "uiux",
-            categoryName: "UI / UX",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-05.html"
-        },
-
-
-        {
-            id: 6,
-            title: "PROJECT SIX",
-            category: "print",
-            categoryName: "BASKI",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-06.html"
-        },
-
-
-        {
-            id: 7,
-            title: "PROJECT SEVEN",
-            category: "branding",
-            categoryName: "MARKA KİMLİĞİ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-07.html"
-        },
-
-
-        {
-            id: 8,
-            title: "PROJECT EIGHT",
-            category: "digital",
-            categoryName: "DİJİTAL TASARIM",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-08.html"
-        },
-
-
-        {
-            id: 9,
-            title: "PROJECT NINE",
-            category: "social",
-            categoryName: "SOSYAL MEDYA",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-09.html"
-        },
-
-
-        {
-            id: 10,
-            title: "PROJECT TEN",
-            category: "packaging",
-            categoryName: "AMBALAJ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-10.html"
-        },
-
-
-        {
-            id: 11,
-            title: "PROJECT ELEVEN",
-            category: "uiux",
-            categoryName: "UI / UX",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-11.html"
-        },
-
-
-        {
-            id: 12,
-            title: "PROJECT TWELVE",
-            category: "print",
-            categoryName: "BASKI",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-12.html"
-        },
-
-
-        {
-            id: 13,
-            title: "PROJECT THIRTEEN",
-            category: "branding",
-            categoryName: "MARKA KİMLİĞİ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-13.html"
-        },
-
-
-        {
-            id: 14,
-            title: "PROJECT FOURTEEN",
-            category: "digital",
-            categoryName: "DİJİTAL TASARIM",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-14.html"
-        },
-
-
-        {
-            id: 15,
-            title: "PROJECT FIFTEEN",
-            category: "social",
-            categoryName: "SOSYAL MEDYA",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-15.html"
-        },
-
-
-        {
-            id: 16,
-            title: "PROJECT SIXTEEN",
-            category: "packaging",
-            categoryName: "AMBALAJ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-16.html"
-        },
-
-
-        {
-            id: 17,
-            title: "PROJECT SEVENTEEN",
-            category: "uiux",
-            categoryName: "UI / UX",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-17.html"
-        },
-
-
-        {
-            id: 18,
-            title: "PROJECT EIGHTEEN",
-            category: "print",
-            categoryName: "BASKI",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-18.html"
-        },
-
-
-        {
-            id: 19,
-            title: "PROJECT NINETEEN",
-            category: "branding",
-            categoryName: "MARKA KİMLİĞİ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-19.html"
-        },
-
-
-        {
-            id: 20,
-            title: "PROJECT TWENTY",
-            category: "digital",
-            categoryName: "DİJİTAL TASARIM",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-20.html"
-        },
-
-
-        {
-            id: 21,
-            title: "PROJECT TWENTY ONE",
-            category: "social",
-            categoryName: "SOSYAL MEDYA",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-21.html"
-        },
-
-
-        {
-            id: 22,
-            title: "PROJECT TWENTY TWO",
-            category: "packaging",
-            categoryName: "AMBALAJ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-22.html"
-        },
-
-
-        {
-            id: 23,
-            title: "PROJECT TWENTY THREE",
-            category: "uiux",
-            categoryName: "UI / UX",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-23.html"
-        },
-
-
-        {
-            id: 24,
-            title: "PROJECT TWENTY FOUR",
-            category: "print",
-            categoryName: "BASKI",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-24.html"
-        },
-
-
-        {
-            id: 25,
-            title: "PROJECT TWENTY FIVE",
-            category: "branding",
-            categoryName: "MARKA KİMLİĞİ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-25.html"
-        },
-
-
-        {
-            id: 26,
-            title: "PROJECT TWENTY SIX",
-            category: "digital",
-            categoryName: "DİJİTAL TASARIM",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-26.html"
-        },
-
-
-        {
-            id: 27,
-            title: "PROJECT TWENTY SEVEN",
-            category: "social",
-            categoryName: "SOSYAL MEDYA",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-27.html"
-        },
-
-
-        {
-            id: 28,
-            title: "PROJECT TWENTY EIGHT",
-            category: "packaging",
-            categoryName: "AMBALAJ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-28.html"
-        },
-
-
-        {
-            id: 29,
-            title: "PROJECT TWENTY NINE",
-            category: "uiux",
-            categoryName: "UI / UX",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-29.html"
-        },
-
-
-        {
-            id: 30,
-            title: "PROJECT THIRTY",
-            category: "print",
-            categoryName: "BASKI",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-30.html"
-        },
-
-
-        {
-            id: 31,
-            title: "PROJECT THIRTY ONE",
-            category: "branding",
-            categoryName: "MARKA KİMLİĞİ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-31.html"
-        },
-
-
-        {
-            id: 32,
-            title: "PROJECT THIRTY TWO",
-            category: "digital",
-            categoryName: "DİJİTAL TASARIM",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-32.html"
-        },
-
-
-        {
-            id: 33,
-            title: "PROJECT THIRTY THREE",
-            category: "social",
-            categoryName: "SOSYAL MEDYA",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-33.html"
-        },
-
-
-        {
-            id: 34,
-            title: "PROJECT THIRTY FOUR",
-            category: "packaging",
-            categoryName: "AMBALAJ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-34.html"
-        },
-
-
-        {
-            id: 35,
-            title: "PROJECT THIRTY FIVE",
-            category: "uiux",
-            categoryName: "UI / UX",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-35.html"
-        },
-
-
-        {
-            id: 36,
-            title: "PROJECT THIRTY SIX",
-            category: "print",
-            categoryName: "BASKI",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-36.html"
-        },
-
-
-        {
-            id: 37,
-            title: "PROJECT THIRTY SEVEN",
-            category: "branding",
-            categoryName: "MARKA KİMLİĞİ",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-37.html"
-        },
-
-
-        {
-            id: 38,
-            title: "PROJECT THIRTY EIGHT",
-            category: "digital",
-            categoryName: "DİJİTAL TASARIM",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-38.html"
-        },
-
-
-        {
-            id: 39,
-            title: "PROJECT THIRTY NINE",
-            category: "social",
-            categoryName: "SOSYAL MEDYA",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-39.html"
-        },
-
-
-        {
-            id: 40,
-            title: "PROJECT FORTY",
-            category: "branding",
-            categoryName: "YARATICI TASARIM",
-            description: "Proje açıklaması buraya gelecek.",
-            image1: "",
-            image2: "",
-            caseStudy: "../case-study/project-40.html"
+            caseStudy: "../proje-02/"
         }
+
 
     ];
 
@@ -549,7 +137,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       EMPTY IMAGE
+       KONTROL
+    ===================================================== */
+
+    if (!container) {
+
+        console.error(
+            "#portfolioProjects bulunamadı."
+        );
+
+        return;
+    }
+
+
+
+    /* =====================================================
+       BOŞ GÖRSEL OLUŞTUR
     ===================================================== */
 
     function createImage(
@@ -557,18 +160,31 @@ document.addEventListener("DOMContentLoaded", () => {
         label
     ) {
 
+
+        /*
+            Eğer görsel varsa
+            gerçek resmi göster.
+        */
+
         if (image) {
 
             return `
+
                 <img
                     src="${image}"
                     alt="${label}"
                     loading="lazy"
                 >
+
             `;
 
         }
 
+
+        /*
+            Görsel henüz yoksa
+            boş tasarım alanı göster.
+        */
 
         return `
 
@@ -577,6 +193,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 <span>
                     ${label}
                 </span>
+
+                <small>
+                    GÖRSEL EKLENECEK
+                </small>
 
             </div>
 
@@ -587,12 +207,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       CREATE PROJECT
+       PROJE OLUŞTUR
     ===================================================== */
 
     function createProject(
         project
     ) {
+
 
         const article =
             document.createElement(
@@ -621,25 +242,50 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
+
         article.innerHTML = `
 
+
+            <!-- =========================================
+                 ARKA PLAN NUMARASI
+            ========================================== -->
+
             <div class="project-bg-number">
+
                 ${number}
+
             </div>
 
+
+
+            <!-- =========================================
+                 PROJE META
+            ========================================== -->
 
             <div class="project-meta">
 
-                <span>
-                    ${number}
-                </span>
 
                 <span>
-                    ${project.categoryName}
+
+                    ${number}
+
                 </span>
+
+
+                <span>
+
+                    ${project.categoryName}
+
+                </span>
+
 
             </div>
 
+
+
+            <!-- =========================================
+                 GÖRSELLER
+            ========================================== -->
 
             <div class="project-visuals">
 
@@ -653,16 +299,22 @@ document.addEventListener("DOMContentLoaded", () => {
                     "
                 >
 
+
                     ${createImage(
                         project.image1,
                         "GÖRSEL 01"
                     )}
 
+
                     <div class="visual-glow"></div>
 
+
                     <div class="visual-corner">
+
                         IMAGE 01
+
                     </div>
+
 
                 </div>
 
@@ -677,16 +329,22 @@ document.addEventListener("DOMContentLoaded", () => {
                     "
                 >
 
+
                     ${createImage(
                         project.image2,
                         "GÖRSEL 02"
                     )}
 
+
                     <div class="visual-glow"></div>
 
+
                     <div class="visual-corner">
+
                         IMAGE 02
+
                     </div>
+
 
                 </div>
 
@@ -695,12 +353,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-            <!-- PROJECT INFO -->
+            <!-- =========================================
+                 PROJE BİLGİLERİ
+            ========================================== -->
 
             <div class="project-info">
 
 
                 <div>
+
 
                     <span class="project-category">
 
@@ -722,24 +383,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </p>
 
+
                 </div>
 
 
 
-                <!-- CASE STUDY -->
+                <!-- =====================================
+                     CASE STUDY BUTONU
+                ====================================== -->
 
                 <a
                     href="${project.caseStudy}"
                     class="case-study-link"
                 >
 
+
                     <span>
                         CASE STUDY
                     </span>
 
+
                     <span>
                         ↗
                     </span>
+
 
                 </a>
 
@@ -748,13 +415,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-            <!-- RED LINE -->
+            <!-- =========================================
+                 ALT ÇİZGİ
+            ========================================== -->
 
             <div class="project-line">
 
                 <span></span>
 
             </div>
+
 
         `;
 
@@ -766,7 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       RENDER
+       PROJELERİ RENDER ET
     ===================================================== */
 
     function renderProjects(
@@ -774,9 +444,16 @@ document.addEventListener("DOMContentLoaded", () => {
     ) {
 
 
-        container.innerHTML =
-            "";
+        /*
+            Eski projeleri temizle.
+        */
 
+        container.innerHTML = "";
+
+
+        /*
+            Filtreleme.
+        */
 
         const filtered =
             projects.filter(
@@ -791,6 +468,10 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
+        /*
+            Projeleri ekle.
+        */
+
         filtered.forEach(
             project => {
 
@@ -804,19 +485,71 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
 
+        /*
+            Proje animasyonlarını
+            yeniden başlat.
+        */
+
         initAnimations();
+
+
+        /*
+            Sayaç.
+        */
+
+        updateCounter();
 
     }
 
 
 
     /* =====================================================
-       ACTIVE PROJECT
+       SAYAÇ
+    ===================================================== */
+
+    function updateCounter(
+        activeId = 1
+    ) {
+
+
+        if (!counter) {
+            return;
+        }
+
+
+        const total =
+            String(
+                projects.length
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        const current =
+            String(
+                activeId
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        counter.textContent =
+            `${current} / ${total}`;
+
+    }
+
+
+
+    /* =====================================================
+       AKTİF PROJE
     ===================================================== */
 
     function activateProject(
         project
     ) {
+
 
         document
             .querySelectorAll(
@@ -842,19 +575,16 @@ document.addEventListener("DOMContentLoaded", () => {
             project.dataset.id;
 
 
-        if (counter) {
-
-            counter.textContent =
-                `${String(id).padStart(2, "0")} / 40`;
-
-        }
+        updateCounter(
+            Number(id)
+        );
 
     }
 
 
 
     /* =====================================================
-       ANIMATIONS
+       ANİMASYONLAR
     ===================================================== */
 
     function initAnimations() {
@@ -895,16 +625,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-                /* -----------------------------------------
-                   PROJECT REVEAL
-                ----------------------------------------- */
+                /* =========================================
+                   PROJE GİRİŞ ANİMASYONU
+                ========================================== */
 
                 gsap.fromTo(
+
                     project,
+
                     {
                         opacity: 0,
                         y: 100
                     },
+
                     {
                         opacity: 1,
                         y: 0,
@@ -928,19 +661,24 @@ document.addEventListener("DOMContentLoaded", () => {
                         }
 
                     }
+
                 );
 
 
 
-                /* -----------------------------------------
-                   IMAGE 01 MOTION
-                ----------------------------------------- */
+                /* =========================================
+                   GÖRSEL 01 PARALLAX
+                ========================================== */
 
                 if (imageOne) {
 
+
                     gsap.to(
+
                         imageOne,
+
                         {
+
                             y: -80,
 
                             scrollTrigger: {
@@ -960,21 +698,26 @@ document.addEventListener("DOMContentLoaded", () => {
                             }
 
                         }
+
                     );
 
                 }
 
 
 
-                /* -----------------------------------------
-                   IMAGE 02 MOTION
-                ----------------------------------------- */
+                /* =========================================
+                   GÖRSEL 02 PARALLAX
+                ========================================== */
 
                 if (imageTwo) {
 
+
                     gsap.to(
+
                         imageTwo,
+
                         {
+
                             y: 100,
 
                             scrollTrigger: {
@@ -994,21 +737,26 @@ document.addEventListener("DOMContentLoaded", () => {
                             }
 
                         }
+
                     );
 
                 }
 
 
 
-                /* -----------------------------------------
-                   BIG NUMBER
-                ----------------------------------------- */
+                /* =========================================
+                   BÜYÜK NUMARA
+                ========================================== */
 
                 if (bgNumber) {
 
+
                     gsap.to(
+
                         bgNumber,
+
                         {
+
                             y: -120,
 
                             scrollTrigger: {
@@ -1028,26 +776,36 @@ document.addEventListener("DOMContentLoaded", () => {
                             }
 
                         }
+
                     );
 
                 }
 
 
 
-                /* -----------------------------------------
-                   INFO
-                ----------------------------------------- */
+                /* =========================================
+                   PROJE BİLGİSİ
+                ========================================== */
 
                 if (info) {
 
+
                     gsap.fromTo(
+
                         info,
+
                         {
+
                             y: 50,
+
                             opacity: 0
+
                         },
+
                         {
+
                             y: 0,
+
                             opacity: 1,
 
                             duration: .8,
@@ -1069,15 +827,16 @@ document.addEventListener("DOMContentLoaded", () => {
                             }
 
                         }
+
                     );
 
                 }
 
 
 
-                /* -----------------------------------------
-                   ACTIVE
-                ----------------------------------------- */
+                /* =========================================
+                   AKTİF PROJE
+                ========================================== */
 
                 ScrollTrigger.create({
 
@@ -1114,6 +873,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             }
+
         );
 
 
@@ -1124,7 +884,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       FILTER
+       FİLTRELER
     ===================================================== */
 
     document
@@ -1139,6 +899,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     "click",
                     () => {
 
+
+                        /*
+                            Aktif butonu değiştir.
+                        */
 
                         document
                             .querySelectorAll(
@@ -1160,14 +924,26 @@ document.addEventListener("DOMContentLoaded", () => {
                         );
 
 
+                        /*
+                            Filtreyi al.
+                        */
+
                         const filter =
                             button.dataset.filter;
 
+
+                        /*
+                            Projeleri yeniden oluştur.
+                        */
 
                         renderProjects(
                             filter
                         );
 
+
+                        /*
+                            Sayfanın üstüne dön.
+                        */
 
                         window.scrollTo({
 
@@ -1179,9 +955,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         });
 
                     }
+
                 );
 
             }
+
         );
 
 
@@ -1212,10 +990,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         let mouseX = 0;
+
         let mouseY = 0;
 
+
         let glowX = 0;
+
         let glowY = 0;
+
 
 
         window.addEventListener(
@@ -1232,8 +1014,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                 gsap.to(
+
                     cursor,
+
                     {
+
                         x:
                             mouseX,
 
@@ -1247,11 +1032,14 @@ document.addEventListener("DOMContentLoaded", () => {
                             "power2.out"
 
                     }
+
                 );
 
 
             }
+
         );
+
 
 
         function animateGlow() {
@@ -1272,14 +1060,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             gsap.set(
+
                 cursorGlow,
+
                 {
+
                     x:
                         glowX,
 
                     y:
                         glowY
+
                 }
+
             );
 
 
@@ -1304,6 +1097,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "mouseenter",
         event => {
 
+
             const link =
                 event.target.closest(
                     ".case-study-link"
@@ -1316,8 +1110,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             gsap.to(
+
                 link,
+
                 {
+
                     scale:
                         1.04,
 
@@ -1329,17 +1126,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     ease:
                         "power2.out"
+
                 }
+
             );
 
         },
+
         true
+
     );
+
 
 
     document.addEventListener(
         "mouseleave",
         event => {
+
 
             const link =
                 event.target.closest(
@@ -1353,8 +1156,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             gsap.to(
+
                 link,
+
                 {
+
                     scale:
                         1,
 
@@ -1363,17 +1169,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     duration:
                         .3
+
                 }
+
             );
 
         },
+
         true
+
     );
 
 
 
     /* =====================================================
-       INITIALIZE
+       BAŞLAT
     ===================================================== */
 
     renderProjects(
