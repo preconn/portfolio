@@ -1,5 +1,7 @@
 /* =====================================================
-   NAVIGATION
+   SELİN ATEŞ
+   NAVIGATION.CSS
+   OTHER PAGES NAVIGATION
 ===================================================== */
 
 
@@ -9,93 +11,97 @@
 
 .site-header {
 
-    position:
-        fixed;
+    position: fixed;
 
-    top:
-        0;
+    top: 0;
+    left: 0;
 
-    left:
-        0;
-
-    width:
-        100%;
-
-    height:
-        90px;
+    width: 100%;
+    height: 90px;
 
     padding:
-        0 var(--padding);
+        0 var(--padding, 3%);
 
-    display:
-        flex;
+    display: flex;
 
-    align-items:
-        center;
+    align-items: center;
 
-    justify-content:
-        space-between;
+    justify-content: space-between;
 
-    z-index:
-        1000;
+    z-index: 1000;
 
-    mix-blend-mode:
-        normal;
+    background: transparent;
 
 }
 
+
+/* =====================================================
+   LOGO
+===================================================== */
 
 .site-logo {
 
-    position:
-        relative;
+    position: relative;
 
-    z-index:
-        2;
+    z-index: 1002;
 
-    display:
-        flex;
+    display: flex;
 
-    align-items:
-        center;
+    align-items: center;
 
-    gap:
-        8px;
+    gap: 8px;
+
+    color:
+        var(--white, #f5f5f5);
 
     font-family:
-        var(--display);
+        var(
+            --display,
+            "Oswald",
+            Arial,
+            sans-serif
+        );
 
-    font-size:
-        13px;
+    font-size: 18px;
 
-    font-weight:
-        700;
+    font-weight: 600;
 
-    letter-spacing:
-        -.04em;
+    line-height: 1;
+
+    letter-spacing: -.03em;
+
+    text-decoration: none;
+
+    white-space: nowrap;
 
 }
 
 
+/* =====================================================
+   LOGO DOT
+===================================================== */
+
 .logo-dot {
 
-    width:
-        5px;
+    width: 6px;
+    height: 6px;
 
-    height:
-        5px;
+    flex: 0 0 6px;
 
-    border-radius:
-        50%;
+    border-radius: 50%;
 
     background:
-        var(--red);
+        var(--red, #ff2020);
 
     box-shadow:
-        0 0 10px var(--red);
+        0 0 8px
+        rgba(255, 32, 32, .9),
+
+        0 0 18px
+        rgba(255, 32, 32, .35);
 
     animation:
-        logoPulse 1.5s infinite;
+        logoPulse 1.6s infinite;
 
 }
 
@@ -105,21 +111,19 @@
     0%,
     100% {
 
-        opacity:
-            .4;
+        opacity: .55;
 
         transform:
-            scale(.7);
+            scale(.8);
 
     }
 
     50% {
 
-        opacity:
-            1;
+        opacity: 1;
 
         transform:
-            scale(1.3);
+            scale(1.25);
 
     }
 
@@ -127,96 +131,135 @@
 
 
 /* =====================================================
-   DESKTOP NAV
+   DESKTOP NAVIGATION
 ===================================================== */
 
 .desktop-nav {
 
-    position:
-        absolute;
+    position: absolute;
 
-    left:
-        50%;
+    top: 50%;
+    left: 50%;
 
     transform:
-        translateX(-50%);
+        translate(-50%, -50%);
 
-    display:
-        flex;
+    display: flex;
 
-    align-items:
-        center;
+    align-items: center;
 
-    gap:
-        22px;
+    gap: 28px;
+
+    white-space: nowrap;
+
+    z-index: 1001;
 
 }
 
 
 .desktop-nav a {
 
-    position:
-        relative;
+    position: relative;
 
-    color:
-        var(--gray);
+    display: inline-block;
 
-    font-size:
-        8px;
+    padding: 8px 0;
 
-    letter-spacing:
-        .12em;
+    color: #686868;
+
+    font-family:
+        var(
+            --mono,
+            "DM Mono",
+            monospace
+        );
+
+    font-size: 10px;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    letter-spacing: .12em;
+
+    text-decoration: none;
 
     transition:
-        color .3s ease;
+        color .3s ease,
+        opacity .3s ease;
 
 }
 
+
+/* =====================================================
+   NAV UNDERLINE
+===================================================== */
 
 .desktop-nav a::after {
 
-    content:
-        "";
+    content: "";
 
-    position:
-        absolute;
+    position: absolute;
 
-    left:
-        0;
+    left: 0;
+    bottom: 0;
 
-    bottom:
-        -8px;
-
-    width:
-        0;
-
-    height:
-        1px;
+    width: 0;
+    height: 1px;
 
     background:
-        var(--red);
+        var(--red, #ff2020);
 
     box-shadow:
-        0 0 8px var(--red);
+        0 0 8px
+        rgba(255, 32, 32, .7);
 
     transition:
-        width .45s var(--ease);
+        width .4s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        );
 
 }
 
+
+/* =====================================================
+   HOVER
+===================================================== */
 
 .desktop-nav a:hover {
 
     color:
-        var(--white);
+        var(--white, #f5f5f5);
 
 }
 
 
 .desktop-nav a:hover::after {
 
-    width:
-        100%;
+    width: 100%;
+
+}
+
+
+/* =====================================================
+   ACTIVE PAGE
+===================================================== */
+
+.desktop-nav a.active {
+
+    color:
+        var(--white, #f5f5f5);
+
+}
+
+
+.desktop-nav a.active::after {
+
+    width: 100%;
 
 }
 
@@ -227,53 +270,61 @@
 
 .header-right {
 
-    display:
-        flex;
+    position: relative;
 
-    align-items:
-        center;
+    z-index: 1002;
 
-    gap:
-        20px;
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
 
 }
 
 
+/* =====================================================
+   LANGUAGE
+===================================================== */
+
 .language-switcher {
 
-    display:
-        flex;
+    display: flex;
 
-    align-items:
-        center;
+    align-items: center;
 
-    gap:
-        7px;
+    gap: 7px;
 
-    font-size:
-        8px;
+    font-family:
+        var(
+            --mono,
+            "DM Mono",
+            monospace
+        );
 
-    letter-spacing:
-        .1em;
+    font-size: 9px;
+
+    line-height: 1;
+
+    letter-spacing: .1em;
+
+    white-space: nowrap;
 
 }
 
 
 .language-switcher > span {
 
-    color:
-        #444;
+    color: #3d3d3d;
 
 }
 
 
-.language {
+.language-switcher .language {
 
-    color:
-        #555;
+    color: #666;
 
-    cursor:
-        pointer;
+    cursor: pointer;
 
     transition:
         color .3s ease;
@@ -281,80 +332,102 @@
 }
 
 
-.language:hover,
-.language.active {
+.language-switcher .language:hover {
 
     color:
-        var(--red);
+        var(--white, #f5f5f5);
+
+}
+
+
+.language-switcher .language.active {
+
+    color:
+        var(--white, #f5f5f5);
 
 }
 
 
 /* =====================================================
-   MENU BUTTON
+   MOBILE MENU BUTTON
 ===================================================== */
 
 .menu-button {
 
-    display:
-        none;
+    position: relative;
 
-    position:
-        relative;
+    display: none;
 
-    width:
-        36px;
+    width: 38px;
+    height: 38px;
 
-    height:
-        36px;
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    z-index: 1003;
 
 }
 
 
 .menu-button span {
 
-    position:
-        absolute;
+    position: absolute;
 
-    left:
-        5px;
+    left: 6px;
 
-    width:
-        26px;
-
-    height:
-        1px;
+    width: 26px;
+    height: 1px;
 
     background:
-        var(--white);
+        var(--white, #f5f5f5);
 
     transition:
-        top .4s var(--ease),
-        transform .4s var(--ease);
+        top .4s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        ),
+
+        transform .4s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        );
 
 }
 
 
 .menu-button span:first-child {
 
-    top:
-        13px;
+    top: 14px;
 
 }
 
 
 .menu-button span:last-child {
 
-    top:
-        21px;
+    top: 22px;
 
 }
 
 
-.menu-button.active span:first-child {
+/* =====================================================
+   MOBILE BUTTON ACTIVE
+===================================================== */
 
-    top:
-        17px;
+.menu-button.active
+span:first-child {
+
+    top: 18px;
 
     transform:
         rotate(45deg);
@@ -362,10 +435,10 @@
 }
 
 
-.menu-button.active span:last-child {
+.menu-button.active
+span:last-child {
 
-    top:
-        17px;
+    top: 18px;
 
     transform:
         rotate(-45deg);
@@ -379,145 +452,253 @@
 
 .mobile-menu {
 
-    position:
-        fixed;
+    position: fixed;
 
-    inset:
-        0;
+    inset: 0;
 
-    z-index:
-        900;
+    z-index: 950;
 
-    display:
-        flex;
+    display: flex;
 
-    align-items:
-        center;
+    align-items: center;
 
-    justify-content:
-        center;
+    justify-content: center;
 
     background:
-        var(--black);
+        #050505;
 
-    opacity:
-        0;
+    opacity: 0;
 
-    visibility:
-        hidden;
+    visibility: hidden;
+
+    pointer-events: none;
 
     transition:
-        opacity .5s ease,
-        visibility .5s ease;
+        opacity .45s ease,
+        visibility .45s ease;
 
 }
 
 
 .mobile-menu.active {
 
-    opacity:
-        1;
+    opacity: 1;
 
-    visibility:
-        visible;
+    visibility: visible;
+
+    pointer-events: auto;
 
 }
 
 
+/* =====================================================
+   MOBILE MENU NAV
+===================================================== */
+
 .mobile-menu nav {
 
-    position:
-        relative;
+    position: relative;
 
-    z-index:
-        2;
+    z-index: 2;
 
-    display:
-        flex;
+    display: flex;
 
-    flex-direction:
-        column;
+    flex-direction: column;
 
-    gap:
-        12px;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    width:
+        min(
+            90%,
+            700px
+        );
 
 }
 
 
 .mobile-menu nav a {
 
+    position: relative;
+
+    color:
+        var(--white, #f5f5f5);
+
     font-family:
-        var(--display);
+        var(
+            --display,
+            "Oswald",
+            Arial,
+            sans-serif
+        );
 
     font-size:
-        clamp(42px, 9vw, 90px);
+        clamp(
+            42px,
+            9vw,
+            90px
+        );
 
-    line-height:
-        .85;
+    font-weight: 500;
 
-    letter-spacing:
-        -.06em;
+    line-height: .9;
+
+    letter-spacing: -.05em;
+
+    text-decoration: none;
 
     transition:
         color .3s ease,
-        transform .4s var(--ease);
+        transform .4s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        );
 
 }
 
 
-.mobile-menu nav a:hover {
+/* =====================================================
+   MOBILE HOVER / ACTIVE
+===================================================== */
+
+.mobile-menu nav a:hover,
+.mobile-menu nav a.active {
 
     color:
-        var(--red);
+        var(--red, #ff2020);
 
     transform:
-        translateX(15px);
+        translateX(12px);
 
 }
 
+
+/* =====================================================
+   MOBILE BACKGROUND
+===================================================== */
 
 .mobile-menu-background {
 
-    position:
-        absolute;
+    position: absolute;
 
-    inset:
-        0;
+    inset: 0;
 
-    display:
-        flex;
+    display: flex;
 
-    align-items:
-        center;
+    align-items: center;
 
-    justify-content:
-        center;
+    justify-content: center;
 
-    overflow:
-        hidden;
+    overflow: hidden;
 
-    pointer-events:
-        none;
+    pointer-events: none;
 
 }
 
 
 .mobile-menu-background span {
 
-    white-space:
-        nowrap;
+    white-space: nowrap;
+
+    color: transparent;
 
     font-family:
-        var(--display);
+        var(
+            --display,
+            "Oswald",
+            Arial,
+            sans-serif
+        );
 
-    font-size:
-        25vw;
+    font-size: 25vw;
 
-    color:
-        transparent;
+    font-weight: 600;
+
+    line-height: 1;
 
     -webkit-text-stroke:
-        1px rgba(255,32,32,.08);
+        1px
+        rgba(
+            255,
+            32,
+            32,
+            .08
+        );
+
+    opacity: .7;
+
+}
+
+
+/* =====================================================
+   MENU OPEN
+===================================================== */
+
+body.menu-open {
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .desktop-nav {
+
+        gap: 18px;
+
+    }
+
+
+    .desktop-nav a {
+
+        font-size: 9px;
+
+    }
+
+
+    .header-right {
+
+        gap: 15px;
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE NAVIGATION
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .desktop-nav {
+
+        display: none;
+
+    }
+
+
+    .language-switcher {
+
+        display: none;
+
+    }
+
+
+    .menu-button {
+
+        display: block;
+
+    }
 
 }
 
@@ -526,40 +707,79 @@
    MOBILE
 ===================================================== */
 
-@media (max-width: 1000px) {
-
-    .desktop-nav {
-
-        display:
-            none;
-
-    }
-
-
-    .menu-button {
-
-        display:
-            block;
-
-    }
-
-}
-
-
 @media (max-width: 600px) {
 
     .site-header {
 
-        height:
-            75px;
+        height: 75px;
+
+        padding-left: 20px;
+
+        padding-right: 20px;
 
     }
 
 
     .site-logo {
 
+        font-size: 16px;
+
+    }
+
+
+    .logo-dot {
+
+        width: 5px;
+        height: 5px;
+
+        flex-basis: 5px;
+
+    }
+
+
+    .mobile-menu nav {
+
+        width:
+            calc(
+                100% - 40px
+            );
+
+    }
+
+
+    .mobile-menu nav a {
+
         font-size:
-            11px;
+            clamp(
+                40px,
+                13vw,
+                65px
+            );
+
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .logo-dot {
+
+        animation: none;
+
+    }
+
+
+    .desktop-nav a,
+    .mobile-menu,
+    .mobile-menu nav a,
+    .menu-button span {
+
+        transition: none;
 
     }
 

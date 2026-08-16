@@ -1,446 +1,665 @@
+/* =====================================================
+   SKILLS PAGE JS
+   SELİN ATEŞ
+===================================================== */
+
 document.addEventListener("DOMContentLoaded", () => {
 
+    /* =================================================
+       GSAP CONTROL
+    ================================================== */
 
-    /* =====================================================
-       CURSOR
-    ===================================================== */
-
-    const cursor =
-        document.querySelector(".cursor");
-
-    const glow =
-        document.querySelector(".cursor-glow");
-
-
-    if (
-        cursor &&
-        glow &&
-        window.matchMedia("(pointer:fine)").matches
-    ) {
-
-        let mouseX = 0;
-        let mouseY = 0;
-
-        let glowX = 0;
-        let glowY = 0;
-
-
-        window.addEventListener(
-            "mousemove",
-            (event) => {
-
-                mouseX =
-                    event.clientX;
-
-                mouseY =
-                    event.clientY;
-
-
-                cursor.style.transform =
-                    `translate(
-                        ${mouseX}px,
-                        ${mouseY}px
-                    )`;
-
-            }
-        );
-
-
-        function animateGlow() {
-
-            glowX +=
-                (mouseX - glowX) * 0.08;
-
-            glowY +=
-                (mouseY - glowY) * 0.08;
-
-
-            glow.style.transform =
-                `translate(
-                    ${glowX - 40}px,
-                    ${glowY - 40}px
-                )`;
-
-
-            requestAnimationFrame(
-                animateGlow
-            );
-
-        }
-
-
-        animateGlow();
-
+    if (typeof gsap === "undefined") {
+        console.warn("GSAP yüklenemedi.");
+        return;
     }
 
 
-    /* =====================================================
-       SKILL ITEMS
-    ===================================================== */
-
-    const items =
-        document.querySelectorAll(
-            ".skill-item"
-        );
-
-
-    items.forEach(
-        (item) => {
-
-
-            /*
-             * MOBİL
-             *
-             * Dokununca açılır.
-             */
-
-            item.addEventListener(
-                "click",
-                () => {
-
-                    if (
-                        window.innerWidth <= 700
-                    ) {
-
-                        const wasOpen =
-                            item.classList.contains(
-                                "open"
-                            );
-
-
-                        items.forEach(
-                            (other) => {
-
-                                other.classList.remove(
-                                    "open"
-                                );
-
-                            }
-                        );
-
-
-                        if (!wasOpen) {
-
-                            item.classList.add(
-                                "open"
-                            );
-
-                        }
-
-                    }
-
-                }
-            );
-
-
-            /*
-             * MASAÜSTÜ
-             *
-             * Mouse üzerine geldiğinde
-             * aktif olur.
-             */
-
-            item.addEventListener(
-                "mouseenter",
-                () => {
-
-                    if (
-                        window.innerWidth > 700
-                    ) {
-
-                        items.forEach(
-                            (other) => {
-
-                                other.classList.remove(
-                                    "open"
-                                );
-
-                            }
-                        );
-
-
-                        item.classList.add(
-                            "open"
-                        );
-
-                    }
-
-                }
-            );
-
-        }
-    );
-
-
-    /* =====================================================
-       SCROLL REVEAL
-    ===================================================== */
-
-    const observer =
-        new IntersectionObserver(
-            (entries) => {
-
-                entries.forEach(
-                    (entry) => {
-
-                        if (
-                            entry.isIntersecting
-                        ) {
-
-                            entry.target.classList.add(
-                                "visible"
-                            );
-
-                        }
-
-                    }
-                );
-
-            },
-            {
-                threshold: 0.15
-            }
-        );
-
-
-    items.forEach(
-        (item, index) => {
-
-            item.style.opacity = "0";
-
-            item.style.transform =
-                "translateY(35px)";
-
-
-            item.style.transition =
-                `
-                opacity .7s ease ${index * .05}s,
-                transform .7s ease ${index * .05}s,
-                min-height .45s ease,
-                padding .45s ease,
-                background .45s ease,
-                border-color .45s ease
-                `;
-
-
-            observer.observe(item);
-
-        }
-    );
-
-
-    /*
-     * visible sınıfı için JS tarafından
-     * doğrudan stilleri değiştiriyoruz.
-     */
-
-    const visibleObserver =
-        new IntersectionObserver(
-            (entries) => {
-
-                entries.forEach(
-                    (entry) => {
-
-                        if (
-                            entry.isIntersecting
-                        ) {
-
-                            entry.target.style.opacity =
-                                "1";
-
-                            entry.target.style.transform =
-                                "translateY(0)";
-
-                        }
-
-                    }
-                );
-
-            },
-            {
-                threshold: 0.12
-            }
-        );
-
-
-    items.forEach(
-        item => {
-
-            visibleObserver.observe(
-                item
-            );
-
-        }
-    );
-
-
-    /* =====================================================
-       COUNTER
-    ===================================================== */
-
-    const counter =
-        document.querySelector(
-            "#skillCounter"
-        );
-
-
-    if (counter) {
-
-        const counterObserver =
-            new IntersectionObserver(
-                (entries) => {
-
-                    entries.forEach(
-                        (entry) => {
-
-                            if (
-                                entry.isIntersecting
-                            ) {
-
-                                const number =
-                                    entry.target
-                                        .dataset
-                                        .number;
-
-
-                                counter.textContent =
-                                    `${number} / 11`;
-
-                            }
-
-                        }
-                    );
-
-                },
-                {
-                    threshold: 0.55
-                }
-            );
-
-
-        items.forEach(
-            item => {
-
-                counterObserver.observe(
-                    item
-                );
-
-            }
-        );
-
+    if (typeof ScrollTrigger !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
     }
 
 
-    /* =====================================================
+
+    /* =================================================
        HERO ANIMATION
-    ===================================================== */
+    ================================================== */
 
-    const title =
-        document.querySelector(
-            ".hero-title"
-        );
-
-
-    const description =
-        document.querySelector(
-            ".hero-description"
-        );
+    const heroNumber = document.querySelector(".skills-hero-number");
+    const heroLabel = document.querySelector(".skills-hero-label");
+    const heroTitle = document.querySelector(".skills-hero h1");
+    const heroText = document.querySelector(".skills-hero-content p");
+    const heroBottom = document.querySelector(".skills-hero-bottom");
+    const heroScroll = document.querySelector(".skills-scroll");
 
 
-    if (title) {
+    const heroTimeline = gsap.timeline({
+        defaults: {
+            ease: "power4.out"
+        }
+    });
 
-        title.animate(
-            [
-                {
-                    opacity: 0,
-                    transform:
-                        "translateY(80px)"
-                },
 
-                {
-                    opacity: 1,
-                    transform:
-                        "translateY(0)"
-                }
+    if (heroNumber) {
 
-            ],
+        heroTimeline.from(
+            heroNumber,
             {
-                duration: 1100,
-                easing:
-                    "cubic-bezier(.16,1,.3,1)",
-                fill:
-                    "forwards"
+                opacity: 0,
+                x: -30,
+                duration: 0.8
+            },
+            0
+        );
+
+    }
+
+
+    if (heroLabel) {
+
+        heroTimeline.from(
+            heroLabel,
+            {
+                opacity: 0,
+                y: 25,
+                duration: 0.8
+            },
+            0.15
+        );
+
+    }
+
+
+    if (heroTitle) {
+
+        heroTimeline.from(
+            heroTitle,
+            {
+                opacity: 0,
+                y: 100,
+                skewY: 5,
+                duration: 1.2
+            },
+            0.25
+        );
+
+    }
+
+
+    if (heroText) {
+
+        heroTimeline.from(
+            heroText,
+            {
+                opacity: 0,
+                y: 30,
+                duration: 0.8
+            },
+            0.65
+        );
+
+    }
+
+
+    if (heroBottom) {
+
+        heroTimeline.from(
+            heroBottom,
+            {
+                opacity: 0,
+                duration: 0.8
+            },
+            0.9
+        );
+
+    }
+
+
+    if (heroScroll) {
+
+        heroTimeline.from(
+            heroScroll,
+            {
+                opacity: 0,
+                y: 15,
+                duration: 0.7
+            },
+            1
+        );
+
+    }
+
+
+
+    /* =================================================
+       HERO PARALLAX
+    ================================================== */
+
+    if (typeof ScrollTrigger !== "undefined") {
+
+        if (heroTitle) {
+
+            gsap.to(
+                heroTitle,
+                {
+                    y: -100,
+                    opacity: 0.15,
+
+                    scrollTrigger: {
+                        trigger: ".skills-hero",
+                        start: "top top",
+                        end: "bottom top",
+                        scrub: 1
+                    }
+                }
+            );
+
+        }
+
+
+        if (heroText) {
+
+            gsap.to(
+                heroText,
+                {
+                    y: -45,
+                    opacity: 0,
+
+                    scrollTrigger: {
+                        trigger: ".skills-hero",
+                        start: "top top",
+                        end: "65% top",
+                        scrub: 1
+                    }
+                }
+            );
+
+        }
+
+    }
+
+
+
+    /* =================================================
+       SKILLS SECTION
+    ================================================== */
+
+    const skillsSection = document.querySelector(".skills-section");
+
+    if (skillsSection && typeof ScrollTrigger !== "undefined") {
+
+        gsap.from(
+            ".skills-section-top",
+            {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+
+                scrollTrigger: {
+                    trigger: skillsSection,
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                }
             }
         );
 
     }
 
 
-    if (description) {
 
-        description.animate(
-            [
+    /* =================================================
+       SKILL ITEMS
+    ================================================== */
+
+    const skillItems = document.querySelectorAll(".skill-item");
+
+
+    skillItems.forEach((item, index) => {
+
+        const number = item.querySelector(".skill-number");
+        const name = item.querySelector(".skill-name");
+        const type = item.querySelector(".skill-type");
+        const logo = item.querySelector(".skill-logo");
+        const arrow = item.querySelector(".skill-arrow");
+
+
+        /* =============================================
+           SCROLL REVEAL
+        ============================================== */
+
+        if (typeof ScrollTrigger !== "undefined") {
+
+            gsap.from(
+                item,
                 {
                     opacity: 0,
-                    transform:
-                        "translateY(30px)"
-                },
+                    y: 70,
+                    duration: 0.9,
 
-                {
-                    opacity: 1,
-                    transform:
-                        "translateY(0)"
+                    ease: "power3.out",
+
+                    delay: index * 0.02,
+
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 88%",
+                        toggleActions: "play none none reverse"
+                    }
                 }
+            );
 
-            ],
-            {
-                duration: 900,
-                delay: 350,
-                easing:
-                    "cubic-bezier(.16,1,.3,1)",
-                fill:
-                    "forwards"
+        }
+
+
+
+        /* =============================================
+           HOVER
+        ============================================== */
+
+        item.addEventListener("mouseenter", () => {
+
+            gsap.to(
+                item,
+                {
+                    x: 8,
+                    duration: 0.5,
+                    ease: "power3.out"
+                }
+            );
+
+
+            if (number) {
+
+                gsap.to(
+                    number,
+                    {
+                        x: 5,
+                        duration: 0.4,
+                        color: "#ff2020",
+                        ease: "power3.out"
+                    }
+                );
+
             }
-        );
-
-    }
 
 
-    /* =====================================================
-       DIŞARI TIKLAYINCA MOBİL KAPAT
-    ===================================================== */
+            if (name) {
 
-    document.addEventListener(
-        "click",
-        (event) => {
+                gsap.to(
+                    name,
+                    {
+                        x: 12,
+                        duration: 0.55,
+                        ease: "power3.out"
+                    }
+                );
 
-            if (
-                window.innerWidth > 700
-            ) {
+            }
+
+
+            if (type) {
+
+                gsap.to(
+                    type,
+                    {
+                        x: 5,
+                        duration: 0.45,
+                        color: "rgba(255,255,255,.65)",
+                        ease: "power3.out"
+                    }
+                );
+
+            }
+
+
+            if (logo) {
+
+                gsap.to(
+                    logo,
+                    {
+                        rotation: 0,
+                        scale: 1.05,
+                        duration: 0.6,
+                        ease: "back.out(1.5)"
+                    }
+                );
+
+            }
+
+
+            if (arrow) {
+
+                gsap.to(
+                    arrow,
+                    {
+                        rotation: 45,
+                        scale: 1.08,
+                        duration: 0.45,
+                        ease: "power3.out"
+                    }
+                );
+
+            }
+
+        });
+
+
+
+        /* =============================================
+           HOVER LEAVE
+        ============================================== */
+
+        item.addEventListener("mouseleave", () => {
+
+            gsap.to(
+                item,
+                {
+                    x: 0,
+                    duration: 0.55,
+                    ease: "power3.out"
+                }
+            );
+
+
+            if (number) {
+
+                gsap.to(
+                    number,
+                    {
+                        x: 0,
+                        color: "rgba(255,255,255,.25)",
+                        duration: 0.45,
+                        ease: "power3.out"
+                    }
+                );
+
+            }
+
+
+            if (name) {
+
+                gsap.to(
+                    name,
+                    {
+                        x: 0,
+                        duration: 0.5,
+                        ease: "power3.out"
+                    }
+                );
+
+            }
+
+
+            if (type) {
+
+                gsap.to(
+                    type,
+                    {
+                        x: 0,
+                        color: "rgba(255,255,255,.28)",
+                        duration: 0.4,
+                        ease: "power3.out"
+                    }
+                );
+
+            }
+
+
+            if (logo) {
+
+                gsap.to(
+                    logo,
+                    {
+                        rotation: -5,
+                        scale: 0.82,
+                        duration: 0.5,
+                        ease: "power3.out"
+                    }
+                );
+
+            }
+
+
+            if (arrow) {
+
+                gsap.to(
+                    arrow,
+                    {
+                        rotation: 0,
+                        scale: 1,
+                        duration: 0.4,
+                        ease: "power3.out"
+                    }
+                );
+
+            }
+
+        });
+
+
+
+        /* =============================================
+           MOUSE PARALLAX ON LOGO
+        ============================================== */
+
+        item.addEventListener("mousemove", (event) => {
+
+            if (!logo) {
                 return;
             }
 
 
-            if (
-                !event.target.closest(
-                    ".skill-item"
-                )
-            ) {
+            const rect = item.getBoundingClientRect();
 
-                items.forEach(
-                    item => {
 
-                        item.classList.remove(
-                            "open"
-                        );
+            const mouseX =
+                event.clientX - rect.left;
 
+
+            const mouseY =
+                event.clientY - rect.top;
+
+
+            const centerX =
+                rect.width / 2;
+
+
+            const centerY =
+                rect.height / 2;
+
+
+            const moveX =
+                (mouseX - centerX) / 18;
+
+
+            const moveY =
+                (mouseY - centerY) / 18;
+
+
+            gsap.to(
+                logo,
+                {
+                    x: moveX,
+                    y: moveY,
+                    duration: 0.4,
+                    ease: "power2.out"
+                }
+            );
+
+        });
+
+
+
+        item.addEventListener("mouseleave", () => {
+
+            if (!logo) {
+                return;
+            }
+
+
+            gsap.to(
+                logo,
+                {
+                    x: 0,
+                    y: 0,
+                    duration: 0.5,
+                    ease: "power3.out"
+                }
+            );
+
+        });
+
+    });
+
+
+
+    /* =================================================
+       SKILLS END REVEAL
+    ================================================== */
+
+    const skillsEnd = document.querySelector(".skills-end");
+
+
+    if (
+        skillsEnd &&
+        typeof ScrollTrigger !== "undefined"
+    ) {
+
+        const endNumber =
+            skillsEnd.querySelector(".skills-end-number");
+
+        const endLabel =
+            skillsEnd.querySelector(":scope > span");
+
+        const endTitle =
+            skillsEnd.querySelector("h2");
+
+        const endText =
+            skillsEnd.querySelector("p");
+
+
+        const endTimeline =
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: skillsEnd,
+                    start: "top 75%",
+                    toggleActions:
+                        "play none none reverse"
+                }
+            });
+
+
+        if (endNumber) {
+
+            endTimeline.from(
+                endNumber,
+                {
+                    opacity: 0,
+                    y: 20,
+                    duration: 0.5
+                }
+            );
+
+        }
+
+
+        if (endLabel) {
+
+            endTimeline.from(
+                endLabel,
+                {
+                    opacity: 0,
+                    x: -25,
+                    duration: 0.6
+                },
+                "-=.25"
+            );
+
+        }
+
+
+        if (endTitle) {
+
+            endTimeline.from(
+                endTitle,
+                {
+                    opacity: 0,
+                    y: 90,
+                    skewY: 4,
+                    duration: 1
+                },
+                "-=.2"
+            );
+
+        }
+
+
+        if (endText) {
+
+            endTimeline.from(
+                endText,
+                {
+                    opacity: 0,
+                    y: 25,
+                    duration: 0.7
+                },
+                "-=.5"
+            );
+
+        }
+
+    }
+
+
+
+    /* =================================================
+       CURSOR GLOW
+    ================================================== */
+
+    const cursorGlow =
+        document.querySelector(".cursor-glow");
+
+
+    if (cursorGlow) {
+
+        document.addEventListener(
+            "mousemove",
+            (event) => {
+
+                gsap.to(
+                    cursorGlow,
+                    {
+                        x: event.clientX,
+                        y: event.clientY,
+                        duration: 0.35,
+                        ease: "power3.out"
                     }
                 );
+
+            }
+        );
+
+    }
+
+
+
+    /* =================================================
+       REFRESH SCROLLTRIGGER
+    ================================================== */
+
+    window.addEventListener(
+        "load",
+        () => {
+
+            if (
+                typeof ScrollTrigger !== "undefined"
+            ) {
+
+                ScrollTrigger.refresh();
 
             }
 
         }
     );
-
 
 });

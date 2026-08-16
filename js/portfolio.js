@@ -1,219 +1,898 @@
-/* =========================================================
+/* =====================================================
    SELİN ATEŞ — PORTFOLIO
-   ========================================================= */
+   PROJECT SYSTEM
+===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       GSAP KONTROLÜ
+       GSAP
     ===================================================== */
 
-    if (
-        typeof gsap === "undefined" ||
-        typeof ScrollTrigger === "undefined"
-    ) {
+    const useGSAP =
+        typeof gsap !== "undefined" &&
+        typeof ScrollTrigger !== "undefined";
 
-        console.error(
-            "GSAP veya ScrollTrigger yüklenemedi."
-        );
 
-        return;
+    if (useGSAP) {
+
+        gsap.registerPlugin(ScrollTrigger);
+
     }
-
-
-    gsap.registerPlugin(ScrollTrigger);
 
 
 
     /* =====================================================
-       PROJE VERİLERİ
-
-       ŞU AN GERÇEK PROJELER:
-
-       01 — NOVAE
-       02 — PRODUCT PACKAGING
-
-       Daha sonra yeni projeleri buraya ekleyeceğiz.
+       PROJECT DATA
     ===================================================== */
 
     const projects = [
 
-
         /* =================================================
-           PROJE 01 — NOVAE
+           01 — NOVAE
         ================================================= */
 
         {
-            id: 1,
-
             title: "NOVAE",
 
             category: "branding",
 
-            categoryName: "MARKA KİMLİĞİ",
+            categoryName:
+                "MARKA KİMLİĞİ / DİJİTAL TASARIM",
 
-            description:
-                "Modern ve teknoloji odaklı bir marka için geliştirilen görsel kimlik ve dijital tasarım çalışması.",
+            image:
+                "../novae/images/hero.jpg",
 
-            /*
-                Görselleri daha sonra ekleyeceğiz.
-
-                Örnek:
-
-                image1:
-                "../assets/images/novae-01.jpg",
-
-                image2:
-                "../assets/images/novae-02.jpg"
-            */
-
-            image1: "",
-
-            image2: "",
-
-            /*
-                NOVAE klasörü şu an "novae".
-                Daha sonra canlıya almadan önce
-                "proje-01" olarak değiştireceğiz.
-            */
-
-            caseStudy: "../novae/"
+            slug:
+                "novae"
         },
 
 
         /* =================================================
-           PROJE 02 — PRODUCT PACKAGING
+           02
         ================================================= */
 
         {
-            id: 2,
-
             title: "PRODUCT PACKAGING",
 
             category: "packaging",
 
-            categoryName: "AMBALAJ & ETİKET",
+            categoryName:
+                "AMBALAJ / ÜRÜN TASARIMI",
 
-            description:
-                "Ürünün görsel iletişimini güçlendirmek amacıyla geliştirilen ambalaj ve etiket tasarımı.",
+            image:
+                "../assets/images/project-02.jpg",
 
-            /*
-                Görselleri daha sonra ekleyeceğiz.
-            */
+            slug:
+                "proje-02"
+        },
 
-            image1: "",
 
-            image2: "",
+        /* =================================================
+           03
+        ================================================= */
 
-            /*
-                Proje 02 klasörü:
-                /proje-02/
-            */
+        {
+            title: "PROJECT 03",
 
-            caseStudy: "../proje-02/"
+            category: "digital",
+
+            categoryName:
+                "DİJİTAL TASARIM",
+
+            image:
+                "../assets/images/project-03.jpg",
+
+            slug:
+                "proje-03"
+        },
+
+
+        /* =================================================
+           04
+        ================================================= */
+
+        {
+            title: "PROJECT 04",
+
+            category: "social",
+
+            categoryName:
+                "SOSYAL MEDYA",
+
+            image:
+                "../assets/images/project-04.jpg",
+
+            slug:
+                "proje-04"
+        },
+
+
+        /* =================================================
+           05
+        ================================================= */
+
+        {
+            title: "PROJECT 05",
+
+            category: "branding",
+
+            categoryName:
+                "MARKA KİMLİĞİ",
+
+            image:
+                "../assets/images/project-05.jpg",
+
+            slug:
+                "proje-05"
+        },
+
+
+        /* =================================================
+           06
+        ================================================= */
+
+        {
+            title: "PROJECT 06",
+
+            category: "uiux",
+
+            categoryName:
+                "UI / UX",
+
+            image:
+                "../assets/images/project-06.jpg",
+
+            slug:
+                "proje-06"
+        },
+
+
+        /* =================================================
+           07
+        ================================================= */
+
+        {
+            title: "PROJECT 07",
+
+            category: "print",
+
+            categoryName:
+                "BASKI / ÜRETİM",
+
+            image:
+                "../assets/images/project-07.jpg",
+
+            slug:
+                "proje-07"
+        },
+
+
+        /* =================================================
+           08
+        ================================================= */
+
+        {
+            title: "PROJECT 08",
+
+            category: "digital",
+
+            categoryName:
+                "DİJİTAL TASARIM",
+
+            image:
+                "../assets/images/project-08.jpg",
+
+            slug:
+                "proje-08"
+        },
+
+
+        /* =================================================
+           09
+        ================================================= */
+
+        {
+            title: "PROJECT 09",
+
+            category: "social",
+
+            categoryName:
+                "SOSYAL MEDYA",
+
+            image:
+                "../assets/images/project-09.jpg",
+
+            slug:
+                "proje-09"
+        },
+
+
+        /* =================================================
+           10
+        ================================================= */
+
+        {
+            title: "PROJECT 10",
+
+            category: "branding",
+
+            categoryName:
+                "MARKA KİMLİĞİ",
+
+            image:
+                "../assets/images/project-10.jpg",
+
+            slug:
+                "proje-10"
+        },
+
+
+        /* =================================================
+           11
+        ================================================= */
+
+        {
+            title: "PROJECT 11",
+
+            category: "packaging",
+
+            categoryName:
+                "AMBALAJ",
+
+            image:
+                "../assets/images/project-11.jpg",
+
+            slug:
+                "proje-11"
+        },
+
+
+        /* =================================================
+           12
+        ================================================= */
+
+        {
+            title: "PROJECT 12",
+
+            category: "digital",
+
+            categoryName:
+                "DİJİTAL TASARIM",
+
+            image:
+                "../assets/images/project-12.jpg",
+
+            slug:
+                "proje-12"
+        },
+
+
+        /* =================================================
+           13
+        ================================================= */
+
+        {
+            title: "PROJECT 13",
+
+            category: "branding",
+
+            categoryName:
+                "MARKA KİMLİĞİ",
+
+            image:
+                "../assets/images/project-13.jpg",
+
+            slug:
+                "proje-13"
+        },
+
+
+        /* =================================================
+           14
+        ================================================= */
+
+        {
+            title: "PROJECT 14",
+
+            category: "uiux",
+
+            categoryName:
+                "UI / UX",
+
+            image:
+                "../assets/images/project-14.jpg",
+
+            slug:
+                "proje-14"
+        },
+
+
+        /* =================================================
+           15
+        ================================================= */
+
+        {
+            title: "PROJECT 15",
+
+            category: "social",
+
+            categoryName:
+                "SOSYAL MEDYA",
+
+            image:
+                "../assets/images/project-15.jpg",
+
+            slug:
+                "proje-15"
+        },
+
+
+        /* =================================================
+           16
+        ================================================= */
+
+        {
+            title: "PROJECT 16",
+
+            category: "print",
+
+            categoryName:
+                "BASKI",
+
+            image:
+                "../assets/images/project-16.jpg",
+
+            slug:
+                "proje-16"
+        },
+
+
+        /* =================================================
+           17
+        ================================================= */
+
+        {
+            title: "PROJECT 17",
+
+            category: "digital",
+
+            categoryName:
+                "DİJİTAL TASARIM",
+
+            image:
+                "../assets/images/project-17.jpg",
+
+            slug:
+                "proje-17"
+        },
+
+
+        /* =================================================
+           18
+        ================================================= */
+
+        {
+            title: "PROJECT 18",
+
+            category: "branding",
+
+            categoryName:
+                "MARKA KİMLİĞİ",
+
+            image:
+                "../assets/images/project-18.jpg",
+
+            slug:
+                "proje-18"
+        },
+
+
+        /* =================================================
+           19
+        ================================================= */
+
+        {
+            title: "PROJECT 19",
+
+            category: "packaging",
+
+            categoryName:
+                "AMBALAJ",
+
+            image:
+                "../assets/images/project-19.jpg",
+
+            slug:
+                "proje-19"
+        },
+
+
+        /* =================================================
+           20
+        ================================================= */
+
+        {
+            title: "PROJECT 20",
+
+            category: "social",
+
+            categoryName:
+                "SOSYAL MEDYA",
+
+            image:
+                "../assets/images/project-20.jpg",
+
+            slug:
+                "proje-20"
+        },
+
+
+        /* =================================================
+           21
+        ================================================= */
+
+        {
+            title: "PROJECT 21",
+
+            category: "branding",
+
+            categoryName:
+                "MARKA KİMLİĞİ",
+
+            image:
+                "../assets/images/project-21.jpg",
+
+            slug:
+                "proje-21"
+        },
+
+
+        /* =================================================
+           22
+        ================================================= */
+
+        {
+            title: "PROJECT 22",
+
+            category: "digital",
+
+            categoryName:
+                "DİJİTAL TASARIM",
+
+            image:
+                "../assets/images/project-22.jpg",
+
+            slug:
+                "proje-22"
+        },
+
+
+        /* =================================================
+           23
+        ================================================= */
+
+        {
+            title: "PROJECT 23",
+
+            category: "uiux",
+
+            categoryName:
+                "UI / UX",
+
+            image:
+                "../assets/images/project-23.jpg",
+
+            slug:
+                "proje-23"
+        },
+
+
+        /* =================================================
+           24
+        ================================================= */
+
+        {
+            title: "PROJECT 24",
+
+            category: "print",
+
+            categoryName:
+                "BASKI",
+
+            image:
+                "../assets/images/project-24.jpg",
+
+            slug:
+                "proje-24"
+        },
+
+
+        /* =================================================
+           25
+        ================================================= */
+
+        {
+            title: "PROJECT 25",
+
+            category: "social",
+
+            categoryName:
+                "SOSYAL MEDYA",
+
+            image:
+                "../assets/images/project-25.jpg",
+
+            slug:
+                "proje-25"
+        },
+
+
+        /* =================================================
+           26
+        ================================================= */
+
+        {
+            title: "PROJECT 26",
+
+            category: "branding",
+
+            categoryName:
+                "MARKA KİMLİĞİ",
+
+            image:
+                "../assets/images/project-26.jpg",
+
+            slug:
+                "proje-26"
+        },
+
+
+        /* =================================================
+           27
+        ================================================= */
+
+        {
+            title: "PROJECT 27",
+
+            category: "packaging",
+
+            categoryName:
+                "AMBALAJ",
+
+            image:
+                "../assets/images/project-27.jpg",
+
+            slug:
+                "proje-27"
+        },
+
+
+        /* =================================================
+           28
+        ================================================= */
+
+        {
+            title: "PROJECT 28",
+
+            category: "digital",
+
+            categoryName:
+                "DİJİTAL TASARIM",
+
+            image:
+                "../assets/images/project-28.jpg",
+
+            slug:
+                "proje-28"
+        },
+
+
+        /* =================================================
+           29
+        ================================================= */
+
+        {
+            title: "PROJECT 29",
+
+            category: "branding",
+
+            categoryName:
+                "MARKA KİMLİĞİ",
+
+            image:
+                "../assets/images/project-29.jpg",
+
+            slug:
+                "proje-29"
+        },
+
+
+        /* =================================================
+           30
+        ================================================= */
+
+        {
+            title: "PROJECT 30",
+
+            category: "social",
+
+            categoryName:
+                "SOSYAL MEDYA",
+
+            image:
+                "../assets/images/project-30.jpg",
+
+            slug:
+                "proje-30"
+        },
+
+
+        /* =================================================
+           31
+        ================================================= */
+
+        {
+            title: "PROJECT 31",
+
+            category: "uiux",
+
+            categoryName:
+                "UI / UX",
+
+            image:
+                "../assets/images/project-31.jpg",
+
+            slug:
+                "proje-31"
+        },
+
+
+        /* =================================================
+           32
+        ================================================= */
+
+        {
+            title: "PROJECT 32",
+
+            category: "print",
+
+            categoryName:
+                "BASKI",
+
+            image:
+                "../assets/images/project-32.jpg",
+
+            slug:
+                "proje-32"
+        },
+
+
+        /* =================================================
+           33
+        ================================================= */
+
+        {
+            title: "PROJECT 33",
+
+            category: "digital",
+
+            categoryName:
+                "DİJİTAL TASARIM",
+
+            image:
+                "../assets/images/project-33.jpg",
+
+            slug:
+                "proje-33"
+        },
+
+
+        /* =================================================
+           34
+        ================================================= */
+
+        {
+            title: "PROJECT 34",
+
+            category: "branding",
+
+            categoryName:
+                "MARKA KİMLİĞİ",
+
+            image:
+                "../assets/images/project-34.jpg",
+
+            slug:
+                "proje-34"
+        },
+
+
+        /* =================================================
+           35
+        ================================================= */
+
+        {
+            title: "PROJECT 35",
+
+            category: "packaging",
+
+            categoryName:
+                "AMBALAJ",
+
+            image:
+                "../assets/images/project-35.jpg",
+
+            slug:
+                "proje-35"
+        },
+
+
+        /* =================================================
+           36
+        ================================================= */
+
+        {
+            title: "PROJECT 36",
+
+            category: "social",
+
+            categoryName:
+                "SOSYAL MEDYA",
+
+            image:
+                "../assets/images/project-36.jpg",
+
+            slug:
+                "proje-36"
+        },
+
+
+        /* =================================================
+           37
+        ================================================= */
+
+        {
+            title: "PROJECT 37",
+
+            category: "digital",
+
+            categoryName:
+                "DİJİTAL TASARIM",
+
+            image:
+                "../assets/images/project-37.jpg",
+
+            slug:
+                "proje-37"
+        },
+
+
+        /* =================================================
+           38
+        ================================================= */
+
+        {
+            title: "PROJECT 38",
+
+            category: "branding",
+
+            categoryName:
+                "MARKA KİMLİĞİ",
+
+            image:
+                "../assets/images/project-38.jpg",
+
+            slug:
+                "proje-38"
+        },
+
+
+        /* =================================================
+           39
+        ================================================= */
+
+        {
+            title: "PROJECT 39",
+
+            category: "uiux",
+
+            categoryName:
+                "UI / UX",
+
+            image:
+                "../assets/images/project-39.jpg",
+
+            slug:
+                "proje-39"
+        },
+
+
+        /* =================================================
+           40
+        ================================================= */
+
+        {
+            title: "PROJECT 40",
+
+            category: "print",
+
+            categoryName:
+                "BASKI",
+
+            image:
+                "../assets/images/project-40.jpg",
+
+            slug:
+                "proje-40"
         }
-
 
     ];
 
 
 
     /* =====================================================
-       DOM
+       ELEMENTS
     ===================================================== */
 
     const container =
-        document.querySelector(
-            "#portfolioProjects"
+        document.getElementById(
+            "portfolioProjects"
         );
 
 
-    const counter =
-        document.querySelector(
-            "#projectCounter"
+    const visibleCounter =
+        document.getElementById(
+            "visibleProjectCount"
         );
 
 
+    const projectCounter =
+        document.getElementById(
+            "projectCounter"
+        );
 
-    /* =====================================================
-       KONTROL
-    ===================================================== */
+
+    const filterButtons =
+        document.querySelectorAll(
+            ".filter-button"
+        );
+
 
     if (!container) {
 
         console.error(
-            "#portfolioProjects bulunamadı."
+            "portfolioProjects bulunamadı."
         );
 
         return;
-    }
-
-
-
-    /* =====================================================
-       BOŞ GÖRSEL OLUŞTUR
-    ===================================================== */
-
-    function createImage(
-        image,
-        label
-    ) {
-
-
-        /*
-            Eğer görsel varsa
-            gerçek resmi göster.
-        */
-
-        if (image) {
-
-            return `
-
-                <img
-                    src="${image}"
-                    alt="${label}"
-                    loading="lazy"
-                >
-
-            `;
-
-        }
-
-
-        /*
-            Görsel henüz yoksa
-            boş tasarım alanı göster.
-        */
-
-        return `
-
-            <div class="empty-image">
-
-                <span>
-                    ${label}
-                </span>
-
-                <small>
-                    GÖRSEL EKLENECEK
-                </small>
-
-            </div>
-
-        `;
 
     }
 
 
 
     /* =====================================================
-       PROJE OLUŞTUR
+       NUMBER FORMAT
     ===================================================== */
 
-    function createProject(
-        project
-    ) {
+    function formatNumber(value) {
 
+        return String(value)
+            .padStart(2, "0");
+
+    }
+
+
+
+    /* =====================================================
+       CREATE PROJECT CARD
+    ===================================================== */
+
+    function createProjectCard(
+        project,
+        index
+    ) {
 
         const article =
             document.createElement(
@@ -225,206 +904,66 @@ document.addEventListener("DOMContentLoaded", () => {
             "portfolio-project";
 
 
-        article.dataset.id =
-            project.id;
-
-
         article.dataset.category =
             project.category;
 
 
-        const number =
-            String(
-                project.id
-            ).padStart(
-                2,
-                "0"
-            );
-
-
-
         article.innerHTML = `
 
+            <a
+                href="../${project.slug}/"
+                class="project-link"
+                aria-label="${project.title}"
+            >
 
-            <!-- =========================================
-                 ARKA PLAN NUMARASI
-            ========================================== -->
+                <div class="project-image-wrap">
 
-            <div class="project-bg-number">
+                    <img
+                        class="project-image"
+                        src="${project.image}"
+                        alt="${project.title}"
+                        loading="${
+                            index < 4
+                                ? "eager"
+                                : "lazy"
+                        }"
+                    >
 
-                ${number}
-
-            </div>
-
-
-
-            <!-- =========================================
-                 PROJE META
-            ========================================== -->
-
-            <div class="project-meta">
-
-
-                <span>
-
-                    ${number}
-
-                </span>
+                </div>
 
 
-                <span>
-
-                    ${project.categoryName}
-
-                </span>
+                <div class="project-info">
 
 
-            </div>
+                    <span class="project-number">
+                        ${formatNumber(index + 1)}
+                    </span>
 
 
+                    <div class="project-main">
 
-            <!-- =========================================
-                 GÖRSELLER
-            ========================================== -->
-
-            <div class="project-visuals">
-
-
-                <!-- GÖRSEL 01 -->
-
-                <div
-                    class="
-                        project-visual
-                        project-visual-one
-                    "
-                >
+                        <h3>
+                            ${project.title}
+                        </h3>
 
 
-                    ${createImage(
-                        project.image1,
-                        "GÖRSEL 01"
-                    )}
+                        <div class="project-category">
 
+                            ${project.categoryName}
 
-                    <div class="visual-glow"></div>
-
-
-                    <div class="visual-corner">
-
-                        IMAGE 01
+                        </div>
 
                     </div>
 
 
-                </div>
-
-
-
-                <!-- GÖRSEL 02 -->
-
-                <div
-                    class="
-                        project-visual
-                        project-visual-two
-                    "
-                >
-
-
-                    ${createImage(
-                        project.image2,
-                        "GÖRSEL 02"
-                    )}
-
-
-                    <div class="visual-glow"></div>
-
-
-                    <div class="visual-corner">
-
-                        IMAGE 02
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-
-            <!-- =========================================
-                 PROJE BİLGİLERİ
-            ========================================== -->
-
-            <div class="project-info">
-
-
-                <div>
-
-
-                    <span class="project-category">
-
-                        ${project.categoryName}
-
-                    </span>
-
-
-                    <h2>
-
-                        ${project.title}
-
-                    </h2>
-
-
-                    <p>
-
-                        ${project.description}
-
-                    </p>
-
-
-                </div>
-
-
-
-                <!-- =====================================
-                     CASE STUDY BUTONU
-                ====================================== -->
-
-                <a
-                    href="${project.caseStudy}"
-                    class="case-study-link"
-                >
-
-
-                    <span>
-                        CASE STUDY
-                    </span>
-
-
-                    <span>
+                    <span class="project-arrow">
                         ↗
                     </span>
 
 
-                </a>
+                </div>
 
-
-            </div>
-
-
-
-            <!-- =========================================
-                 ALT ÇİZGİ
-            ========================================== -->
-
-            <div class="project-line">
-
-                <span></span>
-
-            </div>
-
+            </a>
 
         `;
 
@@ -436,393 +975,139 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       PROJELERİ RENDER ET
+       RENDER
     ===================================================== */
 
     function renderProjects(
         filter = "all"
     ) {
 
-
-        /*
-            Eski projeleri temizle.
-        */
-
         container.innerHTML = "";
 
 
-        /*
-            Filtreleme.
-        */
+        let filteredProjects;
 
-        const filtered =
-            projects.filter(
-                project => {
 
-                    return (
-                        filter === "all" ||
+        if (filter === "all") {
+
+            filteredProjects =
+                projects;
+
+        } else {
+
+            filteredProjects =
+                projects.filter(
+                    project =>
                         project.category === filter
-                    );
-
-                }
-            );
-
-
-        /*
-            Projeleri ekle.
-        */
-
-        filtered.forEach(
-            project => {
-
-                container.appendChild(
-                    createProject(
-                        project
-                    )
                 );
 
-            }
-        );
-
-
-        /*
-            Proje animasyonlarını
-            yeniden başlat.
-        */
-
-        initAnimations();
-
-
-        /*
-            Sayaç.
-        */
-
-        updateCounter();
-
-    }
-
-
-
-    /* =====================================================
-       SAYAÇ
-    ===================================================== */
-
-    function updateCounter(
-        activeId = 1
-    ) {
-
-
-        if (!counter) {
-            return;
         }
 
 
-        const total =
-            String(
-                projects.length
-            ).padStart(
-                2,
-                "0"
-            );
-
-
-        const current =
-            String(
-                activeId
-            ).padStart(
-                2,
-                "0"
-            );
-
-
-        counter.textContent =
-            `${current} / ${total}`;
-
-    }
-
-
-
-    /* =====================================================
-       AKTİF PROJE
-    ===================================================== */
-
-    function activateProject(
-        project
-    ) {
-
-
-        document
-            .querySelectorAll(
-                ".portfolio-project"
-            )
-            .forEach(
-                item => {
-
-                    item.classList.remove(
-                        "is-active"
-                    );
-
-                }
-            );
-
-
-        project.classList.add(
-            "is-active"
-        );
-
-
-        const id =
-            project.dataset.id;
-
-
-        updateCounter(
-            Number(id)
-        );
-
-    }
-
-
-
-    /* =====================================================
-       ANİMASYONLAR
-    ===================================================== */
-
-    function initAnimations() {
-
-
-        const projectElements =
-            document.querySelectorAll(
-                ".portfolio-project"
-            );
-
-
-        projectElements.forEach(
+        filteredProjects.forEach(
             project => {
 
-
-                const imageOne =
-                    project.querySelector(
-                        ".project-visual-one"
+                const originalIndex =
+                    projects.indexOf(
+                        project
                     );
 
 
-                const imageTwo =
-                    project.querySelector(
-                        ".project-visual-two"
+                const card =
+                    createProjectCard(
+                        project,
+                        originalIndex
                     );
 
 
-                const bgNumber =
-                    project.querySelector(
-                        ".project-bg-number"
-                    );
-
-
-                const info =
-                    project.querySelector(
-                        ".project-info"
-                    );
-
-
-
-                /* =========================================
-                   PROJE GİRİŞ ANİMASYONU
-                ========================================== */
-
-                gsap.fromTo(
-
-                    project,
-
-                    {
-                        opacity: 0,
-                        y: 100
-                    },
-
-                    {
-                        opacity: 1,
-                        y: 0,
-
-                        duration: 1.1,
-
-                        ease:
-                            "power4.out",
-
-                        scrollTrigger: {
-
-                            trigger:
-                                project,
-
-                            start:
-                                "top 90%",
-
-                            toggleActions:
-                                "play none none reverse"
-
-                        }
-
-                    }
-
+                container.appendChild(
+                    card
                 );
 
+            }
+        );
 
 
-                /* =========================================
-                   GÖRSEL 01 PARALLAX
-                ========================================== */
+        /* =================================================
+           COUNTERS
+        ================================================= */
 
-                if (imageOne) {
+        if (visibleCounter) {
+
+            visibleCounter.textContent =
+                filteredProjects.length;
+
+        }
 
 
-                    gsap.to(
+        if (projectCounter) {
 
-                        imageOne,
+            projectCounter.textContent =
+                `01 / ${formatNumber(projects.length)}`;
 
-                        {
+        }
 
-                            y: -80,
 
-                            scrollTrigger: {
+        setupProjectAnimations();
 
-                                trigger:
-                                    project,
-
-                                start:
-                                    "top bottom",
-
-                                end:
-                                    "bottom top",
-
-                                scrub:
-                                    1.2
-
-                            }
-
-                        }
-
-                    );
-
-                }
+    }
 
 
 
-                /* =========================================
-                   GÖRSEL 02 PARALLAX
-                ========================================== */
+    /* =====================================================
+       PROJECT ANIMATIONS
+    ===================================================== */
 
-                if (imageTwo) {
+    function setupProjectAnimations() {
 
-
-                    gsap.to(
-
-                        imageTwo,
-
-                        {
-
-                            y: 100,
-
-                            scrollTrigger: {
-
-                                trigger:
-                                    project,
-
-                                start:
-                                    "top bottom",
-
-                                end:
-                                    "bottom top",
-
-                                scrub:
-                                    1.6
-
-                            }
-
-                        }
-
-                    );
-
-                }
+        const cards =
+            container.querySelectorAll(
+                ".portfolio-project"
+            );
 
 
+        /* =================================================
+           GSAP SCROLL REVEAL
+        ================================================= */
 
-                /* =========================================
-                   BÜYÜK NUMARA
-                ========================================== */
+        if (useGSAP) {
 
-                if (bgNumber) {
-
-
-                    gsap.to(
-
-                        bgNumber,
-
-                        {
-
-                            y: -120,
-
-                            scrollTrigger: {
-
-                                trigger:
-                                    project,
-
-                                start:
-                                    "top bottom",
-
-                                end:
-                                    "bottom top",
-
-                                scrub:
-                                    1.8
-
-                            }
-
-                        }
-
-                    );
-
-                }
-
-
-
-                /* =========================================
-                   PROJE BİLGİSİ
-                ========================================== */
-
-                if (info) {
-
+            cards.forEach(
+                (card, index) => {
 
                     gsap.fromTo(
 
-                        info,
+                        card,
 
                         {
-
-                            y: 50,
-
-                            opacity: 0
-
+                            opacity: 0,
+                            y: 90,
+                            scale: .97
                         },
 
                         {
-
-                            y: 0,
-
                             opacity: 1,
+                            y: 0,
+                            scale: 1,
 
-                            duration: .8,
+                            duration: 1,
+
+                            delay:
+                                (index % 2) * .08,
 
                             ease:
-                                "power3.out",
+                                "power4.out",
 
                             scrollTrigger: {
 
                                 trigger:
-                                    project,
+                                    card,
 
                                 start:
-                                    "top 65%",
+                                    "top 88%",
 
-                                toggleActions:
-                                    "play none none reverse"
+                                once:
+                                    true
 
                             }
 
@@ -830,142 +1115,803 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     );
 
+
+
+                    /* =====================================
+                       IMAGE PARALLAX
+                    ===================================== */
+
+                    const image =
+                        card.querySelector(
+                            ".project-image"
+                        );
+
+
+                    if (image) {
+
+                        gsap.fromTo(
+
+                            image,
+
+                            {
+                                yPercent: -3,
+                                scale: 1.03
+                            },
+
+                            {
+                                yPercent: 4,
+                                scale: 1.08,
+
+                                ease:
+                                    "none",
+
+                                scrollTrigger: {
+
+                                    trigger:
+                                        card,
+
+                                    start:
+                                        "top bottom",
+
+                                    end:
+                                        "bottom top",
+
+                                    scrub:
+                                        1.2
+
+                                }
+
+                            }
+
+                        );
+
+                    }
+
                 }
+            );
+
+        }
 
 
 
-                /* =========================================
-                   AKTİF PROJE
-                ========================================== */
+        /* =================================================
+           MOUSE HOVER
+        ================================================= */
 
-                ScrollTrigger.create({
+        cards.forEach(
+            card => {
 
-                    trigger:
-                        project,
-
-                    start:
-                        "top center",
-
-                    end:
-                        "bottom center",
+                const image =
+                    card.querySelector(
+                        ".project-image"
+                    );
 
 
-                    onEnter:
-                        () => {
-
-                            activateProject(
-                                project
-                            );
-
-                        },
+                const arrow =
+                    card.querySelector(
+                        ".project-arrow"
+                    );
 
 
-                    onEnterBack:
-                        () => {
+                card.addEventListener(
+                    "mouseenter",
+                    () => {
 
-                            activateProject(
-                                project
-                            );
+                        if (
+                            window.innerWidth <= 700
+                        ) {
+
+                            return;
 
                         }
 
-                });
+
+                        if (!useGSAP) {
+
+                            return;
+
+                        }
 
 
-            }
+                        if (image) {
 
-        );
+                            gsap.to(
+                                image,
+                                {
 
+                                    scale: 1.09,
 
-        ScrollTrigger.refresh();
+                                    duration: .8,
 
-    }
+                                    ease:
+                                        "power3.out",
 
-
-
-    /* =====================================================
-       FİLTRELER
-    ===================================================== */
-
-    document
-        .querySelectorAll(
-            ".filter-button"
-        )
-        .forEach(
-            button => {
-
-
-                button.addEventListener(
-                    "click",
-                    () => {
-
-
-                        /*
-                            Aktif butonu değiştir.
-                        */
-
-                        document
-                            .querySelectorAll(
-                                ".filter-button"
-                            )
-                            .forEach(
-                                item => {
-
-                                    item.classList.remove(
-                                        "active"
-                                    );
+                                    overwrite:
+                                        "auto"
 
                                 }
                             );
 
+                        }
 
-                        button.classList.add(
-                            "active"
+
+                        if (arrow) {
+
+                            gsap.to(
+                                arrow,
+                                {
+
+                                    x: 6,
+
+                                    y: -6,
+
+                                    duration: .45,
+
+                                    ease:
+                                        "power3.out",
+
+                                    overwrite:
+                                        "auto"
+
+                                }
+                            );
+
+                        }
+
+                    }
+                );
+
+
+                card.addEventListener(
+                    "mouseleave",
+                    () => {
+
+                        if (
+                            window.innerWidth <= 700
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        if (!useGSAP) {
+
+                            return;
+
+                        }
+
+
+                        if (image) {
+
+                            gsap.to(
+                                image,
+                                {
+
+                                    scale: 1.04,
+
+                                    duration: .8,
+
+                                    ease:
+                                        "power3.out",
+
+                                    overwrite:
+                                        "auto"
+
+                                }
+                            );
+
+                        }
+
+
+                        if (arrow) {
+
+                            gsap.to(
+                                arrow,
+                                {
+
+                                    x: 0,
+
+                                    y: 0,
+
+                                    duration: .5,
+
+                                    ease:
+                                        "power3.out",
+
+                                    overwrite:
+                                        "auto"
+
+                                }
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /* =================================================
+           IMAGE ERROR
+        ================================================= */
+
+        cards.forEach(
+            card => {
+
+                const image =
+                    card.querySelector(
+                        ".project-image"
+                    );
+
+
+                if (!image) {
+
+                    return;
+
+                }
+
+
+                image.addEventListener(
+                    "error",
+                    () => {
+
+                        image.style.opacity =
+                            "0";
+
+
+                        image.parentElement.style.background =
+                            "linear-gradient(135deg, #101010, #181818)";
+
+                    },
+                    {
+                        once: true
+                    }
+                );
+
+            }
+        );
+
+
+        if (useGSAP) {
+
+            ScrollTrigger.refresh();
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       FILTER SYSTEM
+    ===================================================== */
+
+    filterButtons.forEach(
+        button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    const filter =
+                        button.dataset.filter;
+
+
+                    filterButtons.forEach(
+                        item => {
+
+                            item.classList.remove(
+                                "active"
+                            );
+
+                        }
+                    );
+
+
+                    button.classList.add(
+                        "active"
+                    );
+
+
+                    if (useGSAP) {
+
+                        gsap.to(
+                            container,
+                            {
+
+                                opacity: 0,
+
+                                y: 20,
+
+                                duration: .25,
+
+                                ease:
+                                    "power2.out",
+
+                                onComplete: () => {
+
+                                    renderProjects(
+                                        filter
+                                    );
+
+
+                                    gsap.to(
+                                        container,
+                                        {
+
+                                            opacity: 1,
+
+                                            y: 0,
+
+                                            duration: .7,
+
+                                            ease:
+                                                "power4.out"
+
+                                        }
+                                    );
+
+                                }
+
+                            }
                         );
 
-
-                        /*
-                            Filtreyi al.
-                        */
-
-                        const filter =
-                            button.dataset.filter;
-
-
-                        /*
-                            Projeleri yeniden oluştur.
-                        */
+                    } else {
 
                         renderProjects(
                             filter
                         );
 
-
-                        /*
-                            Sayfanın üstüne dön.
-                        */
-
-                        window.scrollTo({
-
-                            top: 0,
-
-                            behavior:
-                                "smooth"
-
-                        });
-
                     }
 
-                );
+                }
+            );
 
-            }
-
-        );
+        }
+    );
 
 
 
     /* =====================================================
-       CURSOR
+       SCROLL PROGRESS
+    ===================================================== */
+
+    if (useGSAP) {
+
+        const progress =
+            document.createElement(
+                "div"
+            );
+
+
+        progress.className =
+            "portfolio-scroll-progress";
+
+
+        document.body.appendChild(
+            progress
+        );
+
+
+        gsap.to(
+            progress,
+            {
+
+                scaleY: 1,
+
+                ease:
+                    "none",
+
+                scrollTrigger: {
+
+                    start:
+                        "top top",
+
+                    end:
+                        "max",
+
+                    scrub:
+                        true
+
+                }
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       BACKGROUND ELEMENTS
+    ===================================================== */
+
+    const backgroundText =
+        document.querySelector(
+            ".portfolio-bg-text"
+        );
+
+
+    const backgroundGlow =
+        document.querySelector(
+            ".portfolio-glow"
+        );
+
+
+    const backgroundGrid =
+        document.querySelector(
+            ".portfolio-grid"
+        );
+
+
+
+    if (useGSAP) {
+
+
+        /* ================================================
+           BIG BACKGROUND TEXT
+        ================================================ */
+
+        if (backgroundText) {
+
+            gsap.to(
+                backgroundText,
+                {
+
+                    xPercent: -8,
+
+                    yPercent: 12,
+
+                    rotation: -3,
+
+                    ease:
+                        "none",
+
+                    scrollTrigger: {
+
+                        start:
+                            "top top",
+
+                        end:
+                            "max",
+
+                        scrub:
+                            1.5
+
+                    }
+
+                }
+            );
+
+        }
+
+
+
+        /* ================================================
+           GLOW
+        ================================================ */
+
+        if (backgroundGlow) {
+
+            gsap.to(
+                backgroundGlow,
+                {
+
+                    x: -150,
+
+                    y: 300,
+
+                    scale: 1.35,
+
+                    ease:
+                        "none",
+
+                    scrollTrigger: {
+
+                        start:
+                            "top top",
+
+                        end:
+                            "max",
+
+                        scrub:
+                            2
+
+                    }
+
+                }
+            );
+
+        }
+
+
+
+        /* ================================================
+           GRID
+        ================================================ */
+
+        if (backgroundGrid) {
+
+            gsap.to(
+                backgroundGrid,
+                {
+
+                    backgroundPosition:
+                        "0 180px",
+
+                    ease:
+                        "none",
+
+                    scrollTrigger: {
+
+                        start:
+                            "top top",
+
+                        end:
+                            "max",
+
+                        scrub:
+                            1
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       HERO ANIMATION
+    ===================================================== */
+
+    const hero =
+        document.querySelector(
+            ".portfolio-hero"
+        );
+
+
+    const heroTitle =
+        document.querySelector(
+            ".portfolio-hero-title"
+        );
+
+
+    const heroLabel =
+        document.querySelector(
+            ".portfolio-hero-label"
+        );
+
+
+    const heroBottom =
+        document.querySelector(
+            ".portfolio-hero-bottom"
+        );
+
+
+
+    if (useGSAP) {
+
+        const timeline =
+            gsap.timeline();
+
+
+        if (heroLabel) {
+
+            timeline.from(
+                heroLabel,
+                {
+
+                    opacity: 0,
+
+                    y: 25,
+
+                    duration: .7,
+
+                    ease:
+                        "power3.out"
+
+                }
+            );
+
+        }
+
+
+        if (heroTitle) {
+
+            timeline.from(
+                heroTitle,
+                {
+
+                    opacity: 0,
+
+                    y: 100,
+
+                    duration: 1.1,
+
+                    ease:
+                        "power4.out"
+
+                },
+                "-=.35"
+            );
+
+        }
+
+
+        if (heroBottom) {
+
+            timeline.from(
+                heroBottom,
+                {
+
+                    opacity: 0,
+
+                    y: 35,
+
+                    duration: .7,
+
+                    ease:
+                        "power3.out"
+
+                },
+                "-=.45"
+            );
+
+        }
+
+
+        if (
+            hero &&
+            heroTitle
+        ) {
+
+            gsap.to(
+                heroTitle,
+                {
+
+                    yPercent: -13,
+
+                    ease:
+                        "none",
+
+                    scrollTrigger: {
+
+                        trigger:
+                            hero,
+
+                        start:
+                            "top top",
+
+                        end:
+                            "bottom top",
+
+                        scrub:
+                            1.2
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       END SECTION
+    ===================================================== */
+
+    const endSection =
+        document.querySelector(
+            ".portfolio-end"
+        );
+
+
+    const endBackground =
+        document.querySelector(
+            ".portfolio-end-bg"
+        );
+
+
+    const endContent =
+        document.querySelector(
+            ".portfolio-end-content"
+        );
+
+
+
+    if (
+        useGSAP &&
+        endSection
+    ) {
+
+
+        if (endContent) {
+
+            gsap.from(
+                endContent,
+                {
+
+                    opacity: 0,
+
+                    y: 80,
+
+                    duration: 1,
+
+                    ease:
+                        "power4.out",
+
+                    scrollTrigger: {
+
+                        trigger:
+                            endSection,
+
+                        start:
+                            "top 75%",
+
+                        once:
+                            true
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        if (endBackground) {
+
+            gsap.to(
+                endBackground,
+                {
+
+                    xPercent: 10,
+
+                    yPercent: -8,
+
+                    rotation: 4,
+
+                    ease:
+                        "none",
+
+                    scrollTrigger: {
+
+                        trigger:
+                            endSection,
+
+                        start:
+                            "top bottom",
+
+                        end:
+                            "bottom top",
+
+                        scrub:
+                            1.5
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       CUSTOM CURSOR
     ===================================================== */
 
     const cursor =
@@ -984,210 +1930,111 @@ document.addEventListener("DOMContentLoaded", () => {
         cursor &&
         cursorGlow &&
         window.matchMedia(
-            "(pointer:fine)"
+            "(pointer: fine)"
         ).matches
     ) {
-
 
         let mouseX = 0;
 
         let mouseY = 0;
 
+        let cursorX = 0;
+
+        let cursorY = 0;
 
         let glowX = 0;
 
         let glowY = 0;
 
 
-
         window.addEventListener(
             "mousemove",
             event => {
 
-
                 mouseX =
                     event.clientX;
-
 
                 mouseY =
                     event.clientY;
 
-
-                gsap.to(
-
-                    cursor,
-
-                    {
-
-                        x:
-                            mouseX,
-
-                        y:
-                            mouseY,
-
-                        duration:
-                            .08,
-
-                        ease:
-                            "power2.out"
-
-                    }
-
-                );
-
-
             }
-
         );
 
 
+        function animateCursor() {
 
-        function animateGlow() {
+            cursorX +=
+                (
+                    mouseX -
+                    cursorX
+                ) * .28;
+
+
+            cursorY +=
+                (
+                    mouseY -
+                    cursorY
+                ) * .28;
 
 
             glowX +=
                 (
                     mouseX -
                     glowX
-                ) * .08;
+                ) * .10;
 
 
             glowY +=
                 (
                     mouseY -
                     glowY
-                ) * .08;
+                ) * .10;
 
 
-            gsap.set(
+            cursor.style.transform =
+                `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
 
-                cursorGlow,
 
-                {
-
-                    x:
-                        glowX,
-
-                    y:
-                        glowY
-
-                }
-
-            );
+            cursorGlow.style.transform =
+                `translate(${glowX}px, ${glowY}px) translate(-50%, -50%)`;
 
 
             requestAnimationFrame(
-                animateGlow
+                animateCursor
             );
 
         }
 
 
-        animateGlow();
+        animateCursor();
 
     }
 
 
 
     /* =====================================================
-       CASE STUDY HOVER
+       INITIAL RENDER
     ===================================================== */
 
-    document.addEventListener(
-        "mouseenter",
-        event => {
-
-
-            const link =
-                event.target.closest(
-                    ".case-study-link"
-                );
-
-
-            if (!link) {
-                return;
-            }
-
-
-            gsap.to(
-
-                link,
-
-                {
-
-                    scale:
-                        1.04,
-
-                    y:
-                        -4,
-
-                    duration:
-                        .3,
-
-                    ease:
-                        "power2.out"
-
-                }
-
-            );
-
-        },
-
-        true
-
-    );
-
-
-
-    document.addEventListener(
-        "mouseleave",
-        event => {
-
-
-            const link =
-                event.target.closest(
-                    ".case-study-link"
-                );
-
-
-            if (!link) {
-                return;
-            }
-
-
-            gsap.to(
-
-                link,
-
-                {
-
-                    scale:
-                        1,
-
-                    y:
-                        0,
-
-                    duration:
-                        .3
-
-                }
-
-            );
-
-        },
-
-        true
-
-    );
+    renderProjects("all");
 
 
 
     /* =====================================================
-       BAŞLAT
+       REFRESH
     ===================================================== */
 
-    renderProjects(
-        "all"
+    window.addEventListener(
+        "load",
+        () => {
+
+            if (useGSAP) {
+
+                ScrollTrigger.refresh();
+
+            }
+
+        }
     );
 
 

@@ -1,610 +1,230 @@
 /* =====================================================
-   HOME JS
-   GSAP + SCROLLTRIGGER
+   SELİN ATEŞ
+   HOME HERO
+   VIDEO FADE SYSTEM + MOBILE MENU
 ===================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
 
 
-    if (
-        typeof gsap === "undefined"
-    ) {
+        /* =================================================
+           VIDEO
+        ================================================= */
 
-        console.warn(
-            "GSAP yüklenemedi."
-        );
-
-        return;
-
-    }
+        const video =
+            document.querySelector(
+                "#heroVideo"
+            );
 
 
-    gsap.registerPlugin(
-        ScrollTrigger
-    );
+        if (video) {
 
 
-    /* =================================================
-       HERO INTRO
-    ================================================= */
+            let fadeFrame = null;
 
-    const heroTimeline =
-        gsap.timeline({
-
-            defaults: {
-
-                ease:
-                    "power4.out"
-
-            }
-
-        });
+            let fadingOut = false;
 
 
-    heroTimeline
+            /* =============================================
+               CANCEL FADE
+            ============================================== */
 
-        .from(
-            ".hero-top",
-            {
+            function cancelFade() {
 
-                opacity:
-                    0,
+                if (fadeFrame !== null) {
 
-                y:
-                    -20,
+                    cancelAnimationFrame(
+                        fadeFrame
+                    );
 
-                duration:
-                    .8
-
-            }
-        )
-
-
-        .from(
-            ".hero-kicker",
-            {
-
-                opacity:
-                    0,
-
-                x:
-                    -30,
-
-                duration:
-                    .8
-
-            },
-            "-=.4"
-        )
-
-
-        .from(
-            ".hero-letter",
-            {
-
-                opacity:
-                    0,
-
-                y:
-                    100,
-
-                rotate:
-                    index =>
-                        index % 2 === 0
-                            ? -5
-                            : 5,
-
-                stagger:
-                    .04,
-
-                duration:
-                    1
-
-            },
-            "-=.5"
-        )
-
-
-        .from(
-            ".hero-description",
-            {
-
-                opacity:
-                    0,
-
-                y:
-                    25,
-
-                duration:
-                    .7
-
-            },
-            "-=.5"
-        )
-
-
-        .from(
-            ".hero-scroll",
-            {
-
-                opacity:
-                    0,
-
-                duration:
-                    .6
-
-            },
-            "-=.3"
-        );
-
-
-
-    /* =================================================
-       HERO SCROLL
-    ================================================= */
-
-    const hero =
-        document.querySelector(
-            ".hero"
-        );
-
-
-    if (hero) {
-
-
-        gsap.to(
-            ".hero-name",
-            {
-
-                y:
-                    -110,
-
-                scale:
-                    .82,
-
-                scrollTrigger: {
-
-                    trigger:
-                        hero,
-
-                    start:
-                        "top top",
-
-                    end:
-                        "bottom top",
-
-                    scrub:
-                        1
+                    fadeFrame = null;
 
                 }
 
             }
-        );
 
 
-        gsap.to(
-            ".hero-grid",
-            {
+            /* =============================================
+               ANIMATE OPACITY
+            ============================================== */
 
-                yPercent:
-                    -15,
+            function animateOpacity(
+                targetOpacity,
+                duration = 500
+            ) {
 
-                xPercent:
-                    4,
+                cancelFade();
 
-                scrollTrigger: {
 
-                    trigger:
-                        hero,
+                const startOpacity =
+                    parseFloat(
+                        getComputedStyle(
+                            video
+                        ).opacity
+                    ) || 0;
 
-                    start:
-                        "top top",
 
-                    end:
-                        "bottom top",
+                const startTime =
+                    performance.now();
 
-                    scrub:
-                        1
 
-                }
+                function frame(
+                    currentTime
+                ) {
 
-            }
-        );
+                    const progress =
+                        Math.min(
+                            (
+                                currentTime -
+                                startTime
+                            ) / duration,
+                            1
+                        );
 
 
-        gsap.to(
-            ".hero-red-glow",
-            {
+                    const eased =
+                        progress *
+                        (2 - progress);
 
-                x:
-                    -150,
 
-                y:
-                    180,
+                    const opacity =
+                        startOpacity +
+                        (
+                            targetOpacity -
+                            startOpacity
+                        ) *
+                        eased;
 
-                scale:
-                    1.4,
 
-                scrollTrigger: {
+                    video.style.opacity =
+                        opacity;
 
-                    trigger:
-                        hero,
 
-                    start:
-                        "top top",
+                    if (progress < 1) {
 
-                    end:
-                        "bottom top",
+                        fadeFrame =
+                            requestAnimationFrame(
+                                frame
+                            );
 
-                    scrub:
-                        1
+                    } else {
 
-                }
-
-            }
-        );
-
-
-        gsap.to(
-            ".hero-description",
-            {
-
-                y:
-                    -100,
-
-                opacity:
-                    0,
-
-                scrollTrigger: {
-
-                    trigger:
-                        hero,
-
-                    start:
-                        "top top",
-
-                    end:
-                        "60% top",
-
-                    scrub:
-                        1
-
-                }
-
-            }
-        );
-
-
-        gsap.to(
-            ".hero-kicker",
-            {
-
-                y:
-                    -80,
-
-                opacity:
-                    0,
-
-                scrollTrigger: {
-
-                    trigger:
-                        hero,
-
-                    start:
-                        "top top",
-
-                    end:
-                        "55% top",
-
-                    scrub:
-                        1
-
-                }
-
-            }
-        );
-
-
-        gsap.to(
-            ".hero-side-word",
-            {
-
-                x:
-                    100,
-
-                opacity:
-                    0,
-
-                scrollTrigger: {
-
-                    trigger:
-                        hero,
-
-                    start:
-                        "top top",
-
-                    end:
-                        "bottom top",
-
-                    scrub:
-                        1
-
-                }
-
-            }
-        );
-
-
-    }
-
-
-
-    /* =================================================
-       BRAND MARQUEE PARALLAX
-    ================================================= */
-
-    gsap.to(
-        ".brand-track",
-        {
-
-            xPercent:
-                -20,
-
-            ease:
-                "none",
-
-            scrollTrigger: {
-
-                trigger:
-                    ".brand-marquee",
-
-                start:
-                    "top bottom",
-
-                end:
-                    "bottom top",
-
-                scrub:
-                    1
-
-            }
-
-        }
-    );
-
-
-
-    /* =================================================
-       ABOUT
-    ================================================= */
-
-    const about =
-        document.querySelector(
-            ".about-section"
-        );
-
-
-    if (about) {
-
-
-        gsap.from(
-            ".about-title",
-            {
-
-                x:
-                    -100,
-
-                opacity:
-                    0,
-
-                duration:
-                    1,
-
-                scrollTrigger: {
-
-                    trigger:
-                        about,
-
-                    start:
-                        "top 70%",
-
-                    toggleActions:
-                        "play none none reverse"
-
-                }
-
-            }
-        );
-
-
-        gsap.from(
-            ".about-text",
-            {
-
-                x:
-                    80,
-
-                opacity:
-                    0,
-
-                duration:
-                    1,
-
-                delay:
-                    .15,
-
-                scrollTrigger: {
-
-                    trigger:
-                        about,
-
-                    start:
-                        "top 70%",
-
-                    toggleActions:
-                        "play none none reverse"
-
-                }
-
-            }
-        );
-
-
-        gsap.to(
-            ".about-background-text",
-            {
-
-                x:
-                    -250,
-
-                ease:
-                    "none",
-
-                scrollTrigger: {
-
-                    trigger:
-                        about,
-
-                    start:
-                        "top bottom",
-
-                    end:
-                        "bottom top",
-
-                    scrub:
-                        1
-
-                }
-
-            }
-        );
-
-
-        gsap.to(
-            ".about-brand",
-            {
-
-                x:
-                    100,
-
-                ease:
-                    "none",
-
-                scrollTrigger: {
-
-                    trigger:
-                        about,
-
-                    start:
-                        "top bottom",
-
-                    end:
-                        "bottom top",
-
-                    scrub:
-                        1
-
-                }
-
-            }
-        );
-
-    }
-
-
-
-    /* =================================================
-       PROJECTS
-    ================================================= */
-
-    gsap.utils
-        .toArray(
-            ".project-card"
-        )
-        .forEach(
-            (card, index) => {
-
-
-                gsap.from(
-                    card,
-                    {
-
-                        y:
-                            100,
-
-                        opacity:
-                            0,
-
-                        duration:
-                            1,
-
-                        delay:
-                            index * .08,
-
-                        ease:
-                            "power4.out",
-
-                        scrollTrigger: {
-
-                            trigger:
-                                card,
-
-                            start:
-                                "top 85%",
-
-                            toggleActions:
-                                "play none none reverse"
-
-                        }
+                        fadeFrame = null;
 
                     }
-                );
 
+                }
+
+
+                fadeFrame =
+                    requestAnimationFrame(
+                        frame
+                    );
 
             }
-        );
 
 
+            /* =============================================
+               FADE IN
+            ============================================== */
 
-    /* =================================================
-       EXPERIENCE
-    ================================================= */
+            function fadeIn() {
 
-    const experienceItems =
-        gsap.utils.toArray(
-            ".experience-item"
-        );
+                animateOpacity(
+                    1,
+                    500
+                );
 
-
-    experienceItems.forEach(
-        (item, index) => {
+            }
 
 
-            gsap.from(
-                item,
+            /* =============================================
+               FADE OUT
+            ============================================== */
+
+            function fadeOut() {
+
+                if (fadingOut) {
+                    return;
+                }
+
+
+                fadingOut = true;
+
+
+                animateOpacity(
+                    0,
+                    500
+                );
+
+            }
+
+
+            /* =============================================
+               INITIAL PLAY
+            ============================================== */
+
+            video.addEventListener(
+                "loadeddata",
+                () => {
+
+                    video.style.opacity =
+                        0;
+
+                    video.play()
+                        .then(
+                            () => {
+
+                                fadeIn();
+
+                            }
+                        )
+                        .catch(
+                            () => {
+
+                                fadeIn();
+
+                            }
+                        );
+
+                },
                 {
+                    once: true
+                }
+            );
 
-                    x:
-                        index % 2 === 0
-                            ? -100
-                            : 100,
 
-                    opacity:
-                        0,
+            /* =============================================
+               TIME UPDATE
+            ============================================== */
 
-                    duration:
-                        .8,
+            video.addEventListener(
+                "timeupdate",
+                () => {
 
-                    scrollTrigger: {
+                    if (
+                        !video.duration ||
+                        !isFinite(
+                            video.duration
+                        )
+                    ) {
+                        return;
+                    }
 
-                        trigger:
-                            item,
 
-                        start:
-                            "top 85%",
+                    const remaining =
+                        video.duration -
+                        video.currentTime;
 
-                        toggleActions:
-                            "play none none reverse"
+
+                    if (
+                        remaining <= .55 &&
+                        !fadingOut
+                    ) {
+
+                        fadeOut();
 
                     }
 
@@ -612,312 +232,240 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
+            /* =============================================
+               ENDED
+            ============================================== */
+
+            video.addEventListener(
+                "ended",
+                () => {
+
+                    cancelFade();
+
+
+                    video.style.opacity =
+                        0;
+
+
+                    setTimeout(
+                        () => {
+
+                            video.currentTime =
+                                0;
+
+
+                            fadingOut =
+                                false;
+
+
+                            const playPromise =
+                                video.play();
+
+
+                            if (
+                                playPromise &&
+                                typeof playPromise.then ===
+                                "function"
+                            ) {
+
+                                playPromise
+                                    .catch(
+                                        () => {}
+                                    );
+
+                            }
+
+
+                            fadeIn();
+
+                        },
+                        100
+                    );
+
+                }
+            );
+
+
+            /* =============================================
+               FALLBACK
+            ============================================== */
+
+            video.addEventListener(
+                "error",
+                () => {
+
+                    video.style.opacity =
+                        1;
+
+                }
+            );
+
         }
-    );
 
 
 
-    /* =================================================
-       EDUCATION
-    ================================================= */
+        /* =================================================
+           MOBILE MENU
+        ================================================= */
 
-    gsap.from(
-        ".education-header",
-        {
+        const menuButton =
+            document.querySelector(
+                ".glass-menu-button"
+            );
 
-            y:
-                80,
 
-            opacity:
-                0,
+        const mobileMenu =
+            document.querySelector(
+                ".glass-mobile-menu"
+            );
 
-            duration:
-                1,
 
-            scrollTrigger: {
+        if (
+            menuButton &&
+            mobileMenu
+        ) {
 
-                trigger:
-                    ".education-section",
 
-                start:
-                    "top 70%",
+            function openMenu() {
 
-                toggleActions:
-                    "play none none reverse"
+                menuButton.classList.add(
+                    "active"
+                );
+
+                mobileMenu.classList.add(
+                    "active"
+                );
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "true"
+                );
+
+                document.body.classList.add(
+                    "menu-open"
+                );
 
             }
 
-        }
-    );
+
+            function closeMenu() {
+
+                menuButton.classList.remove(
+                    "active"
+                );
+
+                mobileMenu.classList.remove(
+                    "active"
+                );
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                document.body.classList.remove(
+                    "menu-open"
+                );
+
+            }
 
 
-    gsap.utils
-        .toArray(
-            ".education-item"
-        )
-        .forEach(
-            (item, index) => {
+            menuButton.addEventListener(
+                "click",
+                () => {
+
+                    if (
+                        mobileMenu.classList.contains(
+                            "active"
+                        )
+                    ) {
+
+                        closeMenu();
+
+                    } else {
+
+                        openMenu();
+
+                    }
+
+                }
+            );
 
 
-                gsap.from(
-                    item,
-                    {
+            mobileMenu
+                .querySelectorAll("a")
+                .forEach(
+                    link => {
 
-                        x:
-                            100,
-
-                        opacity:
-                            0,
-
-                        duration:
-                            .8,
-
-                        delay:
-                            index * .15,
-
-                        scrollTrigger: {
-
-                            trigger:
-                                item,
-
-                            start:
-                                "top 85%",
-
-                            toggleActions:
-                                "play none none reverse"
-
-                        }
+                        link.addEventListener(
+                            "click",
+                            closeMenu
+                        );
 
                     }
                 );
 
-            }
-        );
 
+            document.addEventListener(
+                "keydown",
+                event => {
 
+                    if (
+                        event.key === "Escape"
+                    ) {
 
-    /* =================================================
-       SERVICES
-    ================================================= */
-
-    gsap.utils
-        .toArray(
-            ".service-item"
-        )
-        .forEach(
-            (item, index) => {
-
-
-                gsap.from(
-                    item,
-                    {
-
-                        x:
-                            index % 2 === 0
-                                ? -70
-                                : 70,
-
-                        opacity:
-                            0,
-
-                        duration:
-                            .8,
-
-                        scrollTrigger: {
-
-                            trigger:
-                                item,
-
-                            start:
-                                "top 90%",
-
-                            toggleActions:
-                                "play none none reverse"
-
-                        }
+                        closeMenu();
 
                     }
-                );
 
-            }
-        );
-
-
-
-    /* =================================================
-       CONTACT
-    ================================================= */
-
-    gsap.from(
-        ".contact-title",
-        {
-
-            y:
-                100,
-
-            opacity:
-                0,
-
-            duration:
-                1.2,
-
-            scrollTrigger: {
-
-                trigger:
-                    ".contact-section",
-
-                start:
-                    "top 70%",
-
-                toggleActions:
-                    "play none none reverse"
-
-            }
+                }
+            );
 
         }
-    );
 
 
-    gsap.from(
-        ".contact-email",
-        {
 
-            y:
-                40,
+        /* =================================================
+           BUTTON HOVER
+        ================================================= */
 
-            opacity:
-                0,
-
-            duration:
-                .8,
-
-            scrollTrigger: {
-
-                trigger:
-                    ".contact-section",
-
-                start:
-                    "top 60%",
-
-                toggleActions:
-                    "play none none reverse"
-
-            }
-
-        }
-    );
+        const primaryButton =
+            document.querySelector(
+                ".glass-primary-button"
+            );
 
 
-    /* =================================================
-       CONTACT BACKGROUND
-    ================================================= */
+        if (primaryButton) {
 
-    gsap.to(
-        ".contact-background",
-        {
+            primaryButton.addEventListener(
+                "mouseenter",
+                () => {
 
-            x:
-                -300,
+                    primaryButton
+                        .classList
+                        .add(
+                            "hovered"
+                        );
 
-            ease:
-                "none",
+                }
+            );
 
-            scrollTrigger: {
 
-                trigger:
-                    ".contact-section",
+            primaryButton.addEventListener(
+                "mouseleave",
+                () => {
 
-                start:
-                    "top bottom",
+                    primaryButton
+                        .classList
+                        .remove(
+                            "hovered"
+                        );
 
-                end:
-                    "bottom top",
-
-                scrub:
-                    1
-
-            }
+                }
+            );
 
         }
-    );
 
 
-
-    /* =================================================
-       GENERAL SECTION BACKGROUND TEXT
-    ================================================= */
-
-    gsap.to(
-        ".section-background-name",
-        {
-
-            x:
-                300,
-
-            ease:
-                "none",
-
-            scrollTrigger: {
-
-                trigger:
-                    ".experience-section",
-
-                start:
-                    "top bottom",
-
-                end:
-                    "bottom top",
-
-                scrub:
-                    1
-
-            }
-
-        }
-    );
-
-
-    gsap.to(
-        ".education-brand",
-        {
-
-            x:
-                -120,
-
-            ease:
-                "none",
-
-            scrollTrigger: {
-
-                trigger:
-                    ".education-section",
-
-                start:
-                    "top bottom",
-
-                end:
-                    "bottom top",
-
-                scrub:
-                    1
-
-            }
-
-        }
-    );
-
-
-    /* =================================================
-       REFRESH
-    ================================================= */
-
-    window.addEventListener(
-        "load",
-        () => {
-
-            ScrollTrigger.refresh();
-
-        }
-    );
-
-});
+    }
+);

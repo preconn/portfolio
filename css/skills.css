@@ -1,187 +1,36 @@
+/* =====================================================
+   SKILLS PAGE
+   SELİN ATEŞ
+===================================================== */
+
 :root {
+    --skills-black: #030303;
+    --skills-white: #ffffff;
+    --skills-red: #ff2020;
 
-    --black: #050505;
-    --black-2: #0a0a0a;
+    --skills-gray: rgba(255,255,255,.42);
+    --skills-light: rgba(255,255,255,.68);
+    --skills-line: rgba(255,255,255,.09);
 
-    --white: #f3f3f3;
-    --gray: #666;
-    --gray-2: #333;
+    --skills-mono: "DM Mono", monospace;
+    --skills-sans: "Figtree", sans-serif;
+    --skills-serif: "Instrument Serif", serif;
 
-    --line: #1c1c1c;
-
-    --red: #ff2018;
-
-    --display: "Oswald", sans-serif;
-    --body: "Inter", sans-serif;
-    --mono: "DM Mono", monospace;
-
-}
-
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-
-html {
-    scroll-behavior: smooth;
-}
-
-
-body {
-
-    background: var(--black);
-
-    color: var(--white);
-
-    font-family: var(--body);
-
-    overflow-x: hidden;
-
-}
-
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-
-::selection {
-    background: var(--red);
-    color: white;
+    --skills-ease: cubic-bezier(.16,1,.3,1);
 }
 
 
 /* =====================================================
-   CURSOR
+   PAGE
 ===================================================== */
 
-.cursor {
+.skills-page {
+    position: relative;
 
-    position: fixed;
+    background: var(--skills-black);
+    color: var(--skills-white);
 
-    width: 7px;
-    height: 7px;
-
-    background: var(--red);
-
-    border-radius: 50%;
-
-    pointer-events: none;
-
-    z-index: 99999;
-
-    box-shadow:
-        0 0 10px var(--red),
-        0 0 25px rgba(255, 32, 24, .6);
-
-}
-
-
-.cursor-glow {
-
-    position: fixed;
-
-    width: 80px;
-    height: 80px;
-
-    border: 1px solid rgba(255, 32, 24, .18);
-
-    border-radius: 50%;
-
-    pointer-events: none;
-
-    z-index: 99998;
-
-}
-
-
-/* =====================================================
-   HEADER
-===================================================== */
-
-.skills-header {
-
-    position: fixed;
-
-    top: 0;
-    left: 0;
-    right: 0;
-
-    height: 82px;
-
-    padding: 0 45px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    z-index: 9000;
-
-    background: rgba(5, 5, 5, .9);
-
-    backdrop-filter: blur(18px);
-
-    border-bottom: 1px solid rgba(255,255,255,.06);
-
-}
-
-
-.skills-logo {
-
-    font-family: var(--display);
-
-    font-size: 20px;
-
-    letter-spacing: -.02em;
-
-}
-
-
-.header-center {
-
-    display: flex;
-
-    gap: 30px;
-
-    font-family: var(--mono);
-
-    font-size: 7px;
-
-    color: #555;
-
-}
-
-
-.header-right {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 25px;
-
-    font-family: var(--mono);
-
-    font-size: 7px;
-
-    color: #666;
-
-}
-
-
-.header-right a {
-    transition: .3s ease;
-}
-
-
-.header-right a:hover {
-    color: var(--red);
+    overflow: hidden;
 }
 
 
@@ -190,220 +39,482 @@ a {
 ===================================================== */
 
 .skills-hero {
-
     position: relative;
 
     min-height: 100vh;
 
-    padding: 140px 8vw 80px;
+    padding:
+        170px
+        6vw
+        100px;
 
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
 
     overflow: hidden;
-
-    border-bottom: 1px solid var(--line);
-
 }
 
 
 .skills-hero::before {
-
     content: "";
 
     position: absolute;
 
-    inset: 0;
+    width: 700px;
+    height: 700px;
 
-    background-image:
+    right: -300px;
+    top: 5%;
 
-        linear-gradient(
-            rgba(255,255,255,.018) 1px,
-            transparent 1px
-        ),
+    border: 1px solid rgba(255,255,255,.07);
 
-        linear-gradient(
-            90deg,
-            rgba(255,255,255,.018) 1px,
-            transparent 1px
-        );
+    border-radius: 50%;
 
-    background-size: 100px 100px;
+    box-shadow:
+        0 0 0 90px rgba(255,255,255,.008),
+        0 0 0 180px rgba(255,255,255,.005),
+        0 0 100px rgba(255,32,32,.035);
+
+    animation:
+        skillsOrbit 20s linear infinite;
 
     pointer-events: none;
-
 }
 
 
 .skills-hero::after {
-
     content: "";
 
     position: absolute;
 
-    width: 450px;
-    height: 450px;
+    width: 400px;
+    height: 400px;
 
-    right: -180px;
-    top: 25%;
+    left: -250px;
+    bottom: -250px;
 
-    background: var(--red);
+    border: 1px solid rgba(255,32,32,.08);
 
-    filter: blur(200px);
+    border-radius: 50%;
 
-    opacity: .055;
+    pointer-events: none;
+}
+
+
+@keyframes skillsOrbit {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 
 }
 
 
-.hero-number {
+/* =====================================================
+   HERO NUMBER
+===================================================== */
 
+.skills-hero-number {
     position: absolute;
 
-    left: 45px;
-    top: 115px;
+    top: 145px;
+    left: 6vw;
 
-    font-family: var(--mono);
+    font-family: var(--skills-mono);
+
+    font-size: 9px;
+
+    letter-spacing: .12em;
+
+    color: rgba(255,255,255,.35);
+}
+
+
+.skills-hero-number::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 28px;
+    height: 1px;
+
+    margin-right: 12px;
+
+    vertical-align: middle;
+
+    background: var(--skills-red);
+
+    box-shadow:
+        0 0 10px rgba(255,32,32,.7);
+}
+
+
+/* =====================================================
+   HERO LABEL
+===================================================== */
+
+.skills-hero-label {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: max-content;
+
+    margin-bottom: 35px;
+
+    padding: 8px 14px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    border-radius: 999px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    font-family: var(--skills-mono);
 
     font-size: 8px;
 
-    color: var(--red);
+    letter-spacing: .12em;
+
+    color: rgba(255,255,255,.45);
+}
+
+
+.skills-hero-label span {
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: var(--skills-red);
+
+    box-shadow:
+        0 0 14px rgba(255,32,32,.9);
+
+    animation:
+        skillsPulse 1.6s infinite;
+}
+
+
+@keyframes skillsPulse {
+
+    0%,
+    100% {
+        transform: scale(.8);
+        opacity: .45;
+    }
+
+    50% {
+        transform: scale(1.35);
+        opacity: 1;
+    }
 
 }
 
 
-.hero-label {
+/* =====================================================
+   HERO CONTENT
+===================================================== */
 
-    position: absolute;
-
-    right: 8vw;
-    top: 115px;
-
-    font-family: var(--mono);
-
-    font-size: 7px;
-
-    color: #555;
-
-}
-
-
-.hero-title {
+.skills-hero-content {
 
     position: relative;
 
     z-index: 2;
 
-    font-family: var(--display);
+    width: 100%;
 
-    font-size: clamp(85px, 15vw, 220px);
+    max-width: 1300px;
 
-    line-height: .68;
+    margin: 0 auto;
+}
+
+
+.skills-hero h1 {
+
+    margin: 0;
+
+    font-family: var(--skills-sans);
+
+    font-size:
+        clamp(
+            75px,
+            14vw,
+            210px
+        );
 
     font-weight: 500;
 
-    letter-spacing: -.055em;
+    line-height: .74;
 
+    letter-spacing: -.085em;
+
+    text-transform: uppercase;
 }
 
 
-.hero-title .red {
-    color: var(--red);
+.skills-hero h1 em {
+
+    font-family: var(--skills-serif);
+
+    font-size: 1.05em;
+
+    font-style: italic;
+
+    font-weight: 400;
+
+    color: rgba(255,255,255,.88);
 }
 
 
-.hero-description {
+.skills-hero h1 em::after {
 
-    position: relative;
+    content: "";
 
-    z-index: 2;
+    display: inline-block;
 
-    max-width: 430px;
+    width: 7px;
+    height: 7px;
 
-    margin-top: 65px;
+    margin-left: 7px;
 
-    color: #666;
+    border-radius: 50%;
 
-    font-size: 12px;
+    background: var(--skills-red);
+
+    box-shadow:
+        0 0 15px rgba(255,32,32,.8);
+}
+
+
+.skills-hero-content p {
+
+    max-width: 470px;
+
+    margin:
+        65px
+        0
+        0;
+
+    padding: 20px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,255,255,.018);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    font-family: var(--skills-sans);
+
+    font-size: 14px;
 
     line-height: 1.8;
 
+    color: rgba(255,255,255,.43);
 }
 
 
-.hero-bottom {
+/* =====================================================
+   HERO BOTTOM
+===================================================== */
+
+.skills-hero-bottom {
 
     position: absolute;
 
-    left: 8vw;
-    right: 8vw;
-
+    left: 6vw;
+    right: 6vw;
     bottom: 30px;
 
     display: flex;
 
     justify-content: space-between;
 
-    font-family: var(--mono);
+    font-family: var(--skills-mono);
 
     font-size: 7px;
 
-    color: #555;
+    letter-spacing: .12em;
 
-}
-
-
-.hero-bottom span:last-child {
-    color: var(--red);
+    color: rgba(255,255,255,.28);
 }
 
 
 /* =====================================================
-   LIST SECTION
+   SCROLL
 ===================================================== */
 
-.skills-list-section {
+.skills-scroll {
 
-    padding: 120px 8vw 160px;
+    position: absolute;
 
-}
+    left: 50%;
+    bottom: 25px;
 
+    transform: translateX(-50%);
 
-.list-header {
-
-    display: grid;
-
-    grid-template-columns:
-        80px
-        110px
-        1fr
-        150px
-        30px;
+    display: flex;
 
     align-items: center;
 
-    padding: 0 25px 20px;
+    gap: 12px;
 
-    border-bottom: 1px solid var(--line);
-
-    font-family: var(--mono);
+    font-family: var(--skills-mono);
 
     font-size: 7px;
 
-    color: #444;
+    letter-spacing: .12em;
+
+    color: rgba(255,255,255,.28);
+}
+
+
+.skills-scroll strong {
+
+    font-size: 16px;
+
+    font-weight: 400;
+
+    color: rgba(255,255,255,.7);
+
+    animation:
+        skillsArrow 1.5s infinite;
+}
+
+
+@keyframes skillsArrow {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: .4;
+    }
+
+    50% {
+        transform: translateY(6px);
+        opacity: 1;
+    }
 
 }
 
 
-.list-header span:nth-child(2) {
-    display: none;
+/* =====================================================
+   SKILLS SECTION
+===================================================== */
+
+.skills-section {
+
+    position: relative;
+
+    margin:
+        0
+        5vw
+        80px;
+
+    padding:
+        55px
+        5vw
+        90px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.09);
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,.018);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.05),
+        0 30px 100px rgba(0,0,0,.22);
 }
 
+
+.skills-section::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.25),
+            transparent
+        );
+}
+
+
+/* =====================================================
+   SECTION TOP
+===================================================== */
+
+.skills-section-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding-bottom: 25px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.08);
+
+    font-family: var(--skills-mono);
+
+    font-size: 7px;
+
+    letter-spacing: .12em;
+
+    color: rgba(255,255,255,.3);
+}
+
+
+/* =====================================================
+   SKILLS LIST
+===================================================== */
 
 .skills-list {
+
+    position: relative;
+
     width: 100%;
 }
 
@@ -416,35 +527,45 @@ a {
 
     position: relative;
 
+    min-height: 145px;
+
     display: grid;
 
     grid-template-columns:
-        80px
-        110px
-        1fr
-        150px
-        30px;
+        70px
+        minmax(0,1fr)
+        170px
+        100px
+        45px;
 
     align-items: center;
 
-    min-height: 145px;
+    gap: 20px;
 
-    padding: 20px 25px;
-
-    border-bottom: 1px solid var(--line);
-
-    overflow: hidden;
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.075);
 
     cursor: pointer;
 
     transition:
-        min-height .45s ease,
-        padding .45s ease,
-        background .45s ease,
-        border-color .45s ease;
-
+        padding .6s var(--skills-ease),
+        transform .6s var(--skills-ease),
+        background .4s ease;
 }
 
+
+.skill-item:first-child {
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.075);
+}
+
+
+/* =====================================================
+   HOVER BACKGROUND
+===================================================== */
 
 .skill-item::before {
 
@@ -452,22 +573,47 @@ a {
 
     position: absolute;
 
-    left: 0;
-    top: 0;
+    left: -5vw;
+    right: -5vw;
 
-    width: 3px;
-    height: 100%;
+    top: 7px;
+    bottom: 7px;
 
-    background: var(--red);
+    border-radius: 18px;
 
-    transform: scaleY(0);
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.015),
+            rgba(255,255,255,.04),
+            rgba(255,32,32,.025)
+        );
 
-    transform-origin: bottom;
+    opacity: 0;
 
-    transition: transform .45s ease;
+    transform:
+        scaleX(.96);
 
+    transition:
+        opacity .5s ease,
+        transform .6s var(--skills-ease);
+
+    pointer-events: none;
 }
 
+
+.skill-item:hover::before {
+
+    opacity: 1;
+
+    transform:
+        scaleX(1);
+}
+
+
+/* =====================================================
+   RED LINE
+===================================================== */
 
 .skill-item::after {
 
@@ -475,54 +621,34 @@ a {
 
     position: absolute;
 
-    width: 250px;
-    height: 250px;
+    left: -5vw;
 
-    right: -150px;
-    top: -100px;
+    top: 0;
+    bottom: 0;
 
-    background: var(--red);
-
-    filter: blur(100px);
-
-    opacity: 0;
-
-    transition: opacity .5s ease;
-
-}
-
-
-.skill-item:hover,
-.skill-item.open {
-
-    min-height: 210px;
+    width: 2px;
 
     background:
-        linear-gradient(
-            90deg,
-            rgba(255,32,24,.035),
-            transparent
-        );
+        var(--skills-red);
 
-    border-bottom-color:
-        rgba(255,32,24,.25);
+    box-shadow:
+        0 0 18px
+        rgba(255,32,32,.65);
 
+    transform:
+        scaleY(0);
+
+    transform-origin: center;
+
+    transition:
+        transform .5s var(--skills-ease);
 }
 
 
-.skill-item:hover::before,
-.skill-item.open::before {
+.skill-item:hover::after {
 
-    transform: scaleY(1);
-
-}
-
-
-.skill-item:hover::after,
-.skill-item.open::after {
-
-    opacity: .08;
-
+    transform:
+        scaleY(1);
 }
 
 
@@ -536,20 +662,95 @@ a {
 
     z-index: 2;
 
-    font-family: var(--mono);
+    font-family: var(--skills-mono);
 
     font-size: 9px;
 
-    color: #444;
+    color: rgba(255,255,255,.25);
 
+    transition:
+        color .4s ease;
 }
 
 
-.skill-item:hover .skill-number,
-.skill-item.open .skill-number {
+.skill-item:hover .skill-number {
 
-    color: var(--red);
+    color: var(--skills-red);
+}
 
+
+/* =====================================================
+   SKILL NAME
+===================================================== */
+
+.skill-name {
+
+    position: relative;
+
+    z-index: 2;
+
+    font-family: var(--skills-sans);
+
+    font-size:
+        clamp(
+            32px,
+            4vw,
+            62px
+        );
+
+    font-weight: 500;
+
+    line-height: .9;
+
+    letter-spacing: -.055em;
+
+    white-space: nowrap;
+
+    color: rgba(255,255,255,.82);
+
+    transition:
+        transform .6s var(--skills-ease),
+        color .4s ease;
+}
+
+
+.skill-item:hover .skill-name {
+
+    transform:
+        translateX(15px);
+
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   TYPE
+===================================================== */
+
+.skill-type {
+
+    position: relative;
+
+    z-index: 2;
+
+    font-family: var(--skills-mono);
+
+    font-size: 7px;
+
+    line-height: 1.5;
+
+    letter-spacing: .1em;
+
+    color: rgba(255,255,255,.28);
+
+    transition:
+        color .4s ease;
+}
+
+
+.skill-item:hover .skill-type {
+
+    color: rgba(255,255,255,.55);
 }
 
 
@@ -563,179 +764,76 @@ a {
 
     z-index: 2;
 
-    width: 70px;
-    height: 70px;
+    width: 78px;
+    height: 78px;
 
     display: flex;
 
     align-items: center;
     justify-content: center;
 
-    border: 1px solid #242424;
+    border:
+        1px solid
+        rgba(255,255,255,.08);
 
-    background: #080808;
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    opacity: .38;
+
+    transform:
+        scale(.82)
+        rotate(-5deg);
 
     transition:
-        transform .45s ease,
-        border-color .45s ease;
-
+        opacity .5s ease,
+        transform .7s var(--skills-ease),
+        background .4s ease,
+        border-color .4s ease,
+        box-shadow .5s ease;
 }
 
 
 .skill-logo img {
 
-    width: 48px;
-    height: 48px;
+    display: block;
+
+    width: 52px;
+    height: 52px;
 
     object-fit: contain;
 
-    display: block;
-
-}
-
-
-.skill-item:hover .skill-logo,
-.skill-item.open .skill-logo {
-
-    border-color:
-        rgba(255,32,24,.45);
-
-    transform:
-        scale(1.08);
-
-}
-
-
-/* =====================================================
-   NAME
-===================================================== */
-
-.skill-name {
-
-    position: relative;
-
-    z-index: 2;
-
-}
-
-
-.skill-name h2 {
-
-    font-family: var(--display);
-
-    font-size: clamp(32px, 4vw, 58px);
-
-    line-height: .8;
-
-    font-weight: 500;
-
-    letter-spacing: -.035em;
-
-}
-
-
-.skill-name h2 strong {
-
-    color: var(--red);
-
-    font-weight: 500;
-
-}
-
-
-/* =====================================================
-   DETAIL
-===================================================== */
-
-.skill-detail {
-
-    max-width: 600px;
-
-    margin-top: 0;
-
-    max-height: 0;
-
-    overflow: hidden;
-
-    opacity: 0;
-
-    transform: translateY(-10px);
-
     transition:
-        max-height .45s ease,
-        margin-top .45s ease,
-        opacity .35s ease,
-        transform .45s ease;
-
+        transform .7s var(--skills-ease);
 }
 
 
-.skill-item:hover .skill-detail,
-.skill-item.open .skill-detail {
-
-    max-height: 100px;
-
-    margin-top: 20px;
+.skill-item:hover .skill-logo {
 
     opacity: 1;
 
-    transform: translateY(0);
+    transform:
+        scale(1)
+        rotate(0deg);
 
+    background:
+        rgba(255,255,255,.055);
+
+    border-color:
+        rgba(255,255,255,.18);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25),
+        0 0 30px rgba(255,255,255,.035);
 }
 
 
-.skill-detail span {
+.skill-item:hover .skill-logo img {
 
-    font-size: 12px;
-
-    letter-spacing: 3px;
-
-    color: var(--red);
-
-}
-
-
-.skill-detail p {
-
-    margin-top: 8px;
-
-    max-width: 520px;
-
-    font-size: 10px;
-
-    line-height: 1.6;
-
-    color: #666;
-
-}
-
-
-/* =====================================================
-   LEVEL
-===================================================== */
-
-.skill-level {
-
-    position: relative;
-
-    z-index: 2;
-
-    font-family: var(--mono);
-
-    font-size: 8px;
-
-    color: #555;
-
-    transition: color .3s ease;
-
-}
-
-
-.skill-item:hover .skill-level,
-.skill-item.open .skill-level {
-
-    color: var(--red);
-
+    transform:
+        scale(1.12);
 }
 
 
@@ -749,228 +847,217 @@ a {
 
     z-index: 2;
 
-    font-size: 17px;
-
-    color: #333;
-
-    transition:
-        transform .4s ease,
-        color .4s ease;
-
-}
-
-
-.skill-item:hover .skill-arrow,
-.skill-item.open .skill-arrow {
-
-    color: var(--red);
-
-    transform:
-        translate(4px, -4px);
-
-}
-
-
-/* =====================================================
-   STATEMENT
-===================================================== */
-
-.skills-statement {
-
-    min-height: 85vh;
-
-    padding: 150px 8vw;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    border-top: 1px solid var(--line);
-
-    border-bottom: 1px solid var(--line);
-
-}
-
-
-.skills-statement > span {
-
-    font-family: var(--mono);
-
-    font-size: 8px;
-
-    color: var(--red);
-
-}
-
-
-.skills-statement h2 {
-
-    margin-top: 35px;
-
-    font-family: var(--display);
-
-    font-size: clamp(80px, 13vw, 200px);
-
-    line-height: .67;
-
-    font-weight: 500;
-
-    letter-spacing: -.05em;
-
-}
-
-
-.skills-statement h2 strong {
-
-    color: var(--red);
-
-    font-weight: 500;
-
-}
-
-
-.skills-statement p {
-
-    max-width: 450px;
-
-    margin-top: 55px;
-
-    color: #666;
-
-    font-size: 12px;
-
-    line-height: 1.8;
-
-}
-
-
-/* =====================================================
-   FINAL
-===================================================== */
-
-.skills-final {
-
-    min-height: 75vh;
-
-    padding: 150px 8vw;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-}
-
-
-.skills-final > span {
-
-    font-family: var(--mono);
-
-    font-size: 8px;
-
-    color: var(--red);
-
-}
-
-
-.skills-final h2 {
-
-    margin-top: 35px;
-
-    font-family: var(--display);
-
-    font-size: clamp(80px, 13vw, 210px);
-
-    line-height: .67;
-
-    font-weight: 500;
-
-    letter-spacing: -.05em;
-
-}
-
-
-.skills-final h2 strong {
-
-    color: var(--red);
-
-    font-weight: 500;
-
-}
-
-
-.final-buttons {
-
-    display: flex;
-
-    gap: 12px;
-
-    margin-top: 60px;
-
-}
-
-
-.final-button {
-
-    min-width: 220px;
-
-    padding: 20px;
+    width: 40px;
+    height: 40px;
 
     display: flex;
 
     align-items: center;
+    justify-content: center;
 
-    justify-content: space-between;
+    border:
+        1px solid
+        rgba(255,255,255,.1);
 
-    background: var(--red);
+    border-radius: 50%;
 
-    border: 1px solid var(--red);
+    background:
+        rgba(255,255,255,.025);
 
-    font-family: var(--mono);
+    color: rgba(255,255,255,.4);
+
+    font-size: 14px;
+
+    transition:
+        transform .6s var(--skills-ease),
+        background .3s ease,
+        border-color .3s ease,
+        color .3s ease;
+}
+
+
+.skill-item:hover .skill-arrow {
+
+    transform:
+        rotate(45deg);
+
+    background:
+        var(--skills-red);
+
+    border-color:
+        var(--skills-red);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 0 25px
+        rgba(255,32,32,.3);
+}
+
+
+/* =====================================================
+   SKILLS END
+===================================================== */
+
+.skills-end {
+
+    position: relative;
+
+    min-height: 90vh;
+
+    margin:
+        0
+        5vw
+        80px;
+
+    padding:
+        100px
+        6vw;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        rgba(255,255,255,.09);
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,.018);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+
+.skills-end::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    right: -300px;
+    bottom: -300px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.06);
+
+    border-radius: 50%;
+
+    animation:
+        skillsOrbit 22s linear infinite;
+}
+
+
+.skills-end-number {
+
+    position: absolute;
+
+    top: 35px;
+    right: 40px;
+
+    font-family: var(--skills-mono);
 
     font-size: 8px;
 
-    transition: .4s ease;
-
+    color: rgba(255,255,255,.28);
 }
 
 
-.final-button span {
-    font-size: 17px;
+.skills-end > span {
+
+    position: relative;
+
+    z-index: 2;
+
+    font-family: var(--skills-mono);
+
+    font-size: 8px;
+
+    letter-spacing: .12em;
+
+    color: var(--skills-red);
 }
 
 
-.final-button:hover {
+.skills-end h2 {
 
-    transform: translateY(-5px);
+    position: relative;
 
-    box-shadow:
-        0 20px 50px
-        rgba(255,32,24,.18);
+    z-index: 2;
 
+    margin:
+        35px
+        0
+        0;
+
+    font-family: var(--skills-sans);
+
+    font-size:
+        clamp(
+            65px,
+            10vw,
+            155px
+        );
+
+    font-weight: 500;
+
+    line-height: .72;
+
+    letter-spacing: -.08em;
 }
 
 
-.final-button.secondary {
+.skills-end h2 em {
 
-    background: transparent;
+    font-family: var(--skills-serif);
 
-    border-color: #333;
+    font-style: italic;
 
+    font-weight: 400;
 }
 
 
-.final-button.secondary:hover {
+.skills-end h2 span {
 
-    color: var(--red);
+    color: var(--skills-red);
 
-    border-color: var(--red);
+    text-shadow:
+        0 0 30px
+        rgba(255,32,32,.2);
+}
 
-    box-shadow: none;
 
+.skills-end p {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 450px;
+
+    margin:
+        55px
+        0
+        0;
+
+    font-family: var(--skills-sans);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: rgba(255,255,255,.4);
 }
 
 
@@ -978,9 +1065,17 @@ a {
    FOOTER
 ===================================================== */
 
-.skills-footer {
+.skills-page + .footer {
 
-    padding: 25px 45px;
+    margin:
+        0
+        5vw;
+
+    min-height: 100px;
+
+    padding:
+        25px
+        0;
 
     display: flex;
 
@@ -988,58 +1083,17 @@ a {
 
     justify-content: space-between;
 
-    border-top: 1px solid var(--line);
+    border-top:
+        1px solid
+        rgba(255,255,255,.08);
 
-    font-family: var(--mono);
+    font-family: var(--skills-mono);
 
     font-size: 7px;
 
-    color: #555;
+    letter-spacing: .1em;
 
-}
-
-
-.skills-footer a:hover {
-    color: var(--red);
-}
-
-
-/* =====================================================
-   TABLET
-===================================================== */
-
-@media (max-width: 900px) {
-
-    .list-header {
-
-        grid-template-columns:
-            50px
-            85px
-            1fr
-            120px
-            20px;
-
-    }
-
-
-    .skill-item {
-
-        grid-template-columns:
-            50px
-            85px
-            1fr
-            120px
-            20px;
-
-    }
-
-
-    .skill-name h2 {
-
-        font-size: 38px;
-
-    }
-
+    color: rgba(255,255,255,.28);
 }
 
 
@@ -1047,1046 +1101,260 @@ a {
    MOBILE
 ===================================================== */
 
-@media (max-width: 700px) {
-
-
-    .skills-header {
-
-        height: 70px;
-
-        padding: 0 20px;
-
-    }
-
-
-    .header-center {
-        display: none;
-    }
-
-
-    .header-right {
-
-        gap: 12px;
-
-    }
-
+@media (max-width: 900px) {
 
     .skills-hero {
 
-        min-height: 90vh;
+        min-height: 100svh;
 
         padding:
-            110px 20px 70px;
-
+            130px
+            20px
+            90px;
     }
 
 
-    .hero-number {
+    .skills-hero-number {
+
+        top: 105px;
 
         left: 20px;
-
     }
 
 
-    .hero-label {
+    .skills-hero h1 {
 
-        right: 20px;
-
+        font-size:
+            clamp(
+                62px,
+                17vw,
+                120px
+            );
     }
 
 
-    .hero-title {
+    .skills-hero-content p {
 
-        font-size: 21vw;
+        margin-top: 45px;
 
+        font-size: 13px;
     }
 
 
-    .hero-description {
-
-        max-width: 330px;
-
-        margin-top: 50px;
-
-    }
-
-
-    .hero-bottom {
+    .skills-hero-bottom {
 
         left: 20px;
         right: 20px;
-
     }
 
 
-    .skills-list-section {
-
-        padding:
-            80px 20px 100px;
-
-    }
-
-
-    .list-header {
-
-        display: grid;
-
-        grid-template-columns:
-            35px
-            55px
-            1fr
-            80px;
-
-        padding:
-            0 12px 15px;
-
-    }
-
-
-    .list-header span:nth-child(2) {
-
-        display: block;
-
-    }
-
-
-    .list-header span:nth-child(3) {
+    .skills-scroll {
 
         display: none;
-
     }
 
 
-    .list-header span:nth-child(4) {
+    .skills-section,
+    .skills-end {
 
-        display: block;
+        margin:
+            0
+            15px
+            50px;
 
+        padding:
+            50px
+            20px
+            65px;
+
+        border-radius: 24px;
     }
 
 
-    .list-header span:nth-child(5) {
+    .skills-section-top {
 
-        display: none;
-
+        gap: 20px;
     }
 
 
     .skill-item {
 
+        min-height: 115px;
+
         grid-template-columns:
             35px
+            minmax(0,1fr)
             55px
-            1fr
-            80px;
+            32px;
 
-        min-height: 105px;
-
-        padding:
-            15px 12px;
-
+        gap: 10px;
     }
 
 
-    .skill-item:hover,
-    .skill-item.open {
+    .skill-number {
 
-        min-height: 190px;
+        font-size: 7px;
+    }
 
+
+    .skill-name {
+
+        font-size:
+            clamp(
+                24px,
+                7vw,
+                42px
+            );
+
+        white-space: normal;
+    }
+
+
+    .skill-type {
+
+        display: none;
     }
 
 
     .skill-logo {
 
-        width: 48px;
-        height: 48px;
+        width: 52px;
+        height: 52px;
 
+        border-radius: 13px;
+
+        opacity: .7;
+
+        transform: scale(.9);
     }
 
 
     .skill-logo img {
 
-        width: 32px;
-        height: 32px;
-
-    }
-
-
-    .skill-name h2 {
-
-        font-size: 26px;
-
-        line-height: .82;
-
-    }
-
-
-    .skill-level {
-
-        font-size: 7px;
-
-        text-align: right;
-
+        width: 34px;
+        height: 34px;
     }
 
 
     .skill-arrow {
 
-        display: none;
+        width: 30px;
+        height: 30px;
 
+        font-size: 11px;
     }
 
 
-    .skill-detail {
+    .skill-item:hover .skill-name {
 
-        padding-right: 10px;
-
+        transform: translateX(5px);
     }
 
 
-    .skill-item:hover .skill-detail,
-    .skill-item.open .skill-detail {
-
-        max-height: 120px;
-
-        margin-top: 15px;
-
-    }
-
-
-    .skill-detail span {
-
-        font-size: 10px;
-
-    }
-
-
-    .skill-detail p {
-
-        font-size: 9px;
-
-    }
-
-
-    .skills-statement {
+    .skills-end {
 
         min-height: 75vh;
-
-        padding:
-            100px 20px;
-
     }
 
 
-    .skills-statement h2 {
+    .skills-end h2 {
 
-        font-size: 20vw;
-
+        font-size:
+            clamp(
+                55px,
+                15vw,
+                105px
+            );
     }
 
 
-    .skills-final {
+    .skills-page + .footer {
 
-        min-height: 70vh;
-
-        padding:
-            100px 20px;
-
-    }
-
-
-    .skills-final h2 {
-
-        font-size: 20vw;
-
-    }
-
-
-    .final-buttons {
-
-        flex-direction: column;
-
-        margin-top: 45px;
-
-    }
-
-
-    .final-button {
-
-        width: 100%;
-
-    }
-
-
-    .skills-footer {
-
-        padding: 20px;
+        margin:
+            0
+            20px;
 
         flex-direction: column;
 
         align-items: flex-start;
 
-        gap: 12px;
-
-    }
-
-
-    .cursor,
-    .cursor-glow {
-
-        display: none;
-
+        gap: 14px;
     }
 
 }
 
 
 /* =====================================================
-   VERY SMALL MOBILE
+   SMALL MOBILE
 ===================================================== */
 
-@media (max-width: 400px) {
+@media (max-width: 500px) {
+
+    .skills-section {
+
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
 
     .skill-item {
 
         grid-template-columns:
-            30px
-            48px
-            1fr
-            70px;
+            25px
+            minmax(0,1fr)
+            45px
+            28px;
 
-    }
-
-
-    .skill-name h2 {
-
-        font-size: 23px;
-
-    }
-
-
-    .skill-level {
-
-        font-size: 6px;
-
-    }
-
-}
-
-/* =====================================================
-   YAZI / LİSTE DÜZELTMESİ
-===================================================== */
-
-.skill-item {
-    min-height: 175px;
-    padding: 28px 30px;
-    column-gap: 30px;
-}
-
-.skill-name {
-    min-width: 0;
-    padding-right: 30px;
-}
-
-.skill-name h2 {
-    font-size: clamp(28px, 3.2vw, 48px);
-    line-height: 0.95;
-    white-space: normal;
-}
-
-.skill-name h2 strong {
-    display: inline;
-}
-
-.skill-level {
-    white-space: nowrap;
-    padding-left: 20px;
-}
-
-.skill-detail {
-    position: relative;
-    width: 100%;
-    margin-top: 0;
-}
-
-.skill-item:hover .skill-detail,
-.skill-item.open .skill-detail {
-    margin-top: 18px;
-    max-height: 130px;
-}
-
-.skill-detail p {
-    max-width: 500px;
-    padding-right: 20px;
-}
-
-.skill-arrow {
-    margin-left: auto;
-}
-
-
-/* =====================================================
-   TABLET
-===================================================== */
-
-@media (max-width: 900px) {
-
-    .skill-item {
-        grid-template-columns:
-            55px
-            85px
-            minmax(0, 1fr)
-            110px
-            25px;
-
-        column-gap: 20px;
-        min-height: 165px;
-    }
-
-    .skill-name h2 {
-        font-size: 34px;
-    }
-
-    .skill-level {
-        font-size: 7px;
-        padding-left: 10px;
-    }
-
-}
-
-
-/* =====================================================
-   MOBİL
-===================================================== */
-
-@media (max-width: 700px) {
-
-    .skill-item {
-
-        display: grid;
-
-        grid-template-columns:
-            30px
-            55px
-            minmax(0, 1fr);
-
-        grid-template-rows:
-            auto auto;
-
-        column-gap: 15px;
-
-        min-height: 115px;
-
-        padding:
-            18px 12px;
-
-    }
-
-
-    .skill-number {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-
-    .skill-logo {
-        grid-column: 2;
-        grid-row: 1;
-
-        width: 50px;
-        height: 50px;
+        gap: 7px;
     }
 
 
     .skill-name {
-        grid-column: 3;
-        grid-row: 1;
 
-        padding-right: 0;
+        font-size: 21px;
 
+        letter-spacing: -.04em;
     }
 
-
-    .skill-name h2 {
-
-        font-size: 25px;
-
-        line-height: 0.95;
-
-    }
-
-
-    .skill-level {
-
-        grid-column: 3;
-        grid-row: 2;
-
-        justify-self: start;
-
-        padding-left: 0;
-
-        margin-top: 10px;
-
-        font-size: 7px;
-
-    }
-
-
-    .skill-arrow {
-        display: none;
-    }
-
-
-    .skill-detail {
-
-        grid-column: 3;
-
-        width: 100%;
-
-    }
-
-
-    .skill-item:hover .skill-detail,
-    .skill-item.open .skill-detail {
-
-        margin-top: 15px;
-
-        max-height: 150px;
-
-    }
-
-
-    .skill-detail p {
-
-        font-size: 9px;
-
-        line-height: 1.7;
-
-        padding-right: 0;
-
-    }
-
-
-    .skill-detail span {
-
-        font-size: 10px;
-
-    }
-
-
-    .skill-item:hover,
-    .skill-item.open {
-
-        min-height: 220px;
-
-    }
-
-}
-
-/* =====================================================
-   LİSTE YERLEŞİM DÜZELTMESİ
-   Yazılar aynı kalır, sadece boşluklar düzeltilir
-===================================================== */
-
-.skill-item {
-    min-height: 170px;
-    padding: 25px 30px;
-
-    grid-template-columns:
-        60px
-        90px
-        minmax(0, 1fr)
-        130px
-        30px;
-
-    column-gap: 25px;
-}
-
-
-/* Uygulama adı */
-
-.skill-name {
-    min-width: 0;
-    width: 100%;
-    padding-right: 20px;
-}
-
-
-.skill-name h2 {
-    font-size: clamp(28px, 3.2vw, 50px);
-    line-height: 1;
-    letter-spacing: -0.025em;
-
-    /* Kelimeler birbirine girmez */
-    word-break: normal;
-    overflow-wrap: normal;
-}
-
-
-/* Kırmızı ikinci kelime */
-
-.skill-name h2 strong {
-    display: inline;
-}
-
-
-/* Seviye alanı */
-
-.skill-level {
-    min-width: 0;
-
-    white-space: nowrap;
-
-    text-align: right;
-
-    padding-left: 10px;
-}
-
-
-/* Ok */
-
-.skill-arrow {
-    width: 30px;
-    text-align: right;
-}
-
-
-/* Açıklama */
-
-.skill-detail {
-    position: relative;
-
-    width: 100%;
-
-    max-width: 600px;
-
-    margin-top: 0;
-
-    padding-right: 20px;
-}
-
-
-.skill-item:hover .skill-detail,
-.skill-item.open .skill-detail {
-    margin-top: 18px;
-    max-height: 120px;
-}
-
-
-/* Açıklama yazısı */
-
-.skill-detail p {
-    max-width: 500px;
-
-    margin-top: 8px;
-
-    font-size: 10px;
-
-    line-height: 1.7;
-
-    white-space: normal;
-}
-
-
-/* =====================================================
-   TABLET
-===================================================== */
-
-@media (max-width: 1000px) {
-
-    .skill-item {
-
-        grid-template-columns:
-            50px
-            75px
-            minmax(0, 1fr)
-            110px
-            25px;
-
-        column-gap: 18px;
-
-    }
-
-
-    .skill-name h2 {
-        font-size: 36px;
-    }
-
-}
-
-
-/* =====================================================
-   MOBİL
-===================================================== */
-
-@media (max-width: 700px) {
-
-    .skill-item {
-
-        display: grid;
-
-        grid-template-columns:
-            32px
-            55px
-            minmax(0, 1fr);
-
-        grid-template-rows:
-            auto
-            auto
-            auto;
-
-        column-gap: 14px;
-
-        min-height: 115px;
-
-        padding: 18px 12px;
-
-    }
-
-
-    /* Numara */
-
-    .skill-number {
-
-        grid-column: 1;
-        grid-row: 1;
-
-    }
-
-
-    /* Logo */
 
     .skill-logo {
 
-        grid-column: 2;
-        grid-row: 1;
-
-        width: 50px;
-        height: 50px;
-
+        width: 44px;
+        height: 44px;
     }
 
 
     .skill-logo img {
 
-        width: 32px;
-        height: 32px;
-
-    }
-
-
-    /* İsim */
-
-    .skill-name {
-
-        grid-column: 3;
-        grid-row: 1;
-
-        padding-right: 5px;
-
-    }
-
-
-    .skill-name h2 {
-
-        font-size: 25px;
-
-        line-height: 1;
-
-        word-break: normal;
-
-    }
-
-
-    /* Seviye */
-
-    .skill-level {
-
-        grid-column: 3;
-        grid-row: 2;
-
-        justify-self: start;
-
-        padding-left: 0;
-
-        margin-top: 8px;
-
-        text-align: left;
-
-        font-size: 7px;
-
-    }
-
-
-    /* Detay */
-
-    .skill-detail {
-
-        grid-column: 3;
-
-        grid-row: 3;
-
-        width: 100%;
-
-        padding-right: 0;
-
-    }
-
-
-    .skill-item:hover .skill-detail,
-    .skill-item.open .skill-detail {
-
-        margin-top: 14px;
-
-        max-height: 150px;
-
-    }
-
-
-    .skill-detail p {
-
-        font-size: 9px;
-
-        line-height: 1.7;
-
-        max-width: 100%;
-
-        padding-right: 5px;
-
-    }
-
-
-    .skill-detail span {
-
-        font-size: 10px;
-
-    }
-
-
-    .skill-item:hover,
-    .skill-item.open {
-
-        min-height: 215px;
-
+        width: 29px;
+        height: 29px;
     }
 
 
     .skill-arrow {
 
-        display: none;
-
+        width: 27px;
+        height: 27px;
     }
 
 }
 
 
 /* =====================================================
-   ÇOK KÜÇÜK TELEFON
+   REDUCED MOTION
 ===================================================== */
 
-@media (max-width: 400px) {
+@media (prefers-reduced-motion: reduce) {
 
-    .skill-item {
+    *,
+    *::before,
+    *::after {
 
-        grid-template-columns:
-            28px
-            48px
-            minmax(0, 1fr);
+        animation-duration: .01ms !important;
 
-        column-gap: 12px;
+        animation-iteration-count: 1 !important;
 
-    }
-
-
-    .skill-logo {
-
-        width: 45px;
-        height: 45px;
-
-    }
-
-
-    .skill-logo img {
-
-        width: 28px;
-        height: 28px;
-
-    }
-
-
-    .skill-name h2 {
-
-        font-size: 22px;
-
-    }
-
-}
-
-/* =====================================================
-   ARAÇLAR DEĞİŞİR / İŞLER KALIR BÖLÜMÜ
-   ===================================================== */
-
-.skills-statement {
-    min-height: 70vh;
-    padding: 140px 8vw;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    overflow: hidden;
-}
-
-
-/* Üst küçük başlık */
-
-.skills-statement > span {
-    display: block;
-
-    margin-bottom: 40px;
-
-    font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 0.15em;
-
-    color: var(--red);
-}
-
-
-/* ANA YAZI */
-
-.skills-statement h2 {
-
-    margin: 0;
-
-    max-width: 1100px;
-
-    font-family: var(--display);
-
-    /*
-       Önceden 13vw idi.
-       Fazla büyüktü.
-    */
-    font-size: clamp(65px, 9vw, 145px);
-
-    /*
-       Satırların birbirine girmesini
-       engelliyoruz.
-    */
-    line-height: 0.85;
-
-    font-weight: 500;
-
-    letter-spacing: -0.045em;
-
-    white-space: normal;
-
-}
-
-
-/* KIRMIZI KELİME */
-
-.skills-statement h2 strong {
-
-    display: inline;
-
-    color: var(--red);
-
-    font-weight: 500;
-
-}
-
-
-/* AÇIKLAMA */
-
-.skills-statement p {
-
-    max-width: 480px;
-
-    margin-top: 55px;
-
-    font-family: var(--body);
-
-    font-size: 12px;
-
-    line-height: 1.8;
-
-    color: #666;
-
-}
-
-
-/* =====================================================
-   TABLET
-===================================================== */
-
-@media (max-width: 900px) {
-
-    .skills-statement {
-
-        padding:
-            120px 6vw;
-
-    }
-
-
-    .skills-statement h2 {
-
-        font-size:
-            clamp(60px, 10vw, 100px);
-
-        line-height: 0.88;
-
-    }
-
-}
-
-
-/* =====================================================
-   MOBİL
-===================================================== */
-
-@media (max-width: 700px) {
-
-    .skills-statement {
-
-        min-height: 65vh;
-
-        padding:
-            100px 20px;
-
-    }
-
-
-    .skills-statement > span {
-
-        margin-bottom: 30px;
-
-        font-size: 8px;
-
-    }
-
-
-    .skills-statement h2 {
-
-        font-size: 17vw;
-
-        line-height: 0.88;
-
-        letter-spacing: -0.035em;
-
-    }
-
-
-    .skills-statement p {
-
-        margin-top: 40px;
-
-        max-width: 330px;
-
-        font-size: 11px;
-
-        line-height: 1.7;
-
+        transition-duration: .01ms !important;
     }
 
 }

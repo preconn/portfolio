@@ -10,10 +10,17 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Selin Ateş — Portfolio</title>
+    <meta
+        name="description"
+        content="Selin Ateş — Grafik Tasarım, Marka Kimliği ve Dijital Tasarım Portfolyosu."
+    >
+
+    <title>Selin Ateş — Selected Works</title>
 
 
-    <!-- FONTS -->
+    <!-- =====================================================
+         FONTS
+    ====================================================== -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -24,12 +31,14 @@
     >
 
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet"
     >
 
 
-    <!-- PORTFOLIO CSS -->
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
 
     <link
         rel="stylesheet"
@@ -53,18 +62,47 @@
 
 
 <!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="portfolio-background">
+
+    <div class="portfolio-grid"></div>
+
+    <div class="portfolio-glow"></div>
+
+    <div class="portfolio-bg-text">
+        WORKS
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
      HEADER
 ===================================================== -->
 
 <header class="portfolio-header">
 
+
+    <!-- LOGO -->
+
     <a
         href="../index.html"
         class="portfolio-logo"
+        aria-label="Selin Ateş ana sayfa"
     >
+
+        <span class="portfolio-logo-dot"></span>
+
         SELİN ATEŞ
+
     </a>
 
+
+
+    <!-- CENTER -->
 
     <div class="portfolio-header-center">
 
@@ -79,6 +117,9 @@
     </div>
 
 
+
+    <!-- RIGHT -->
+
     <div class="portfolio-header-right">
 
         <span id="projectCounter">
@@ -86,35 +127,46 @@
         </span>
 
         <a href="../index.html">
-            ← ANA SAYFA
+            ANA SAYFA ↗
         </a>
 
     </div>
+
 
 </header>
 
 
 
 <!-- =====================================================
-     INTRO
+     HERO / INTRO
 ===================================================== -->
 
-<section class="portfolio-intro">
+<section
+    class="portfolio-hero"
+    id="portfolioHero"
+>
 
 
-    <div class="intro-number">
+    <div class="portfolio-hero-index">
         00
     </div>
 
 
-    <div class="intro-content">
 
-        <span class="intro-label">
-            PORTFOLYO / 40 İŞ
-        </span>
+    <div class="portfolio-hero-content">
 
 
-        <h1>
+        <div class="portfolio-hero-label">
+
+            <span></span>
+
+            SELECTED WORKS / 40 PROJECTS
+
+        </div>
+
+
+
+        <h1 class="portfolio-hero-title">
 
             TASARLADIĞIM
 
@@ -126,36 +178,46 @@
 
             <br>
 
-            GÖRDÜĞÜN
+            GÖRSEL
 
             <br>
 
             <span>
-                İZLER.
+                DENEYİMLER.
             </span>
 
         </h1>
 
 
-        <p>
 
-            Farklı disiplinlerden seçilmiş
-            görsel çalışmalar.
-
-        </p>
-
-    </div>
+        <div class="portfolio-hero-bottom">
 
 
-    <div class="intro-scroll">
+            <p>
 
-        <span>
-            SCROLL TO EXPLORE
-        </span>
+                Marka kimliği, dijital tasarım,
+                sosyal medya, ambalaj, baskı
+                ve kullanıcı deneyimi alanlarından
+                seçilmiş çalışmalar.
 
-        <strong>
-            ↓
-        </strong>
+            </p>
+
+
+            <div class="portfolio-scroll">
+
+                <span>
+                    SCROLL TO EXPLORE
+                </span>
+
+                <strong>
+                    ↓
+                </strong>
+
+            </div>
+
+
+        </div>
+
 
     </div>
 
@@ -165,72 +227,122 @@
 
 
 <!-- =====================================================
-     FILTER
+     FILTER AREA
 ===================================================== -->
 
-<section class="portfolio-filter">
-
-    <button
-        class="filter-button active"
-        data-filter="all"
-    >
-        TÜMÜ
-    </button>
+<section
+    class="portfolio-controls"
+    aria-label="Portfolyo filtreleri"
+>
 
 
-    <button
-        class="filter-button"
-        data-filter="branding"
-    >
-        MARKA
-    </button>
+    <div class="portfolio-filter-label">
+
+        <span>
+            01
+        </span>
+
+        <span>
+            FILTER WORKS
+        </span>
+
+    </div>
 
 
-    <button
-        class="filter-button"
-        data-filter="digital"
-    >
-        DİJİTAL
-    </button>
+
+    <div class="portfolio-filter">
 
 
-    <button
-        class="filter-button"
-        data-filter="social"
-    >
-        SOSYAL MEDYA
-    </button>
+        <button
+            class="filter-button active"
+            data-filter="all"
+            type="button"
+        >
+            TÜMÜ
+        </button>
 
 
-    <button
-        class="filter-button"
-        data-filter="packaging"
-    >
-        AMBALAJ
-    </button>
+        <button
+            class="filter-button"
+            data-filter="branding"
+            type="button"
+        >
+            MARKA
+        </button>
 
 
-    <button
-        class="filter-button"
-        data-filter="uiux"
-    >
-        UI / UX
-    </button>
+        <button
+            class="filter-button"
+            data-filter="digital"
+            type="button"
+        >
+            DİJİTAL
+        </button>
 
 
-    <button
-        class="filter-button"
-        data-filter="print"
-    >
-        BASKI
-    </button>
+        <button
+            class="filter-button"
+            data-filter="social"
+            type="button"
+        >
+            SOSYAL MEDYA
+        </button>
+
+
+        <button
+            class="filter-button"
+            data-filter="packaging"
+            type="button"
+        >
+            AMBALAJ
+        </button>
+
+
+        <button
+            class="filter-button"
+            data-filter="uiux"
+            type="button"
+        >
+            UI / UX
+        </button>
+
+
+        <button
+            class="filter-button"
+            data-filter="print"
+            type="button"
+        >
+            BASKI
+        </button>
+
+
+    </div>
+
+
+
+    <div class="portfolio-count">
+
+        <span>
+            SHOWING
+        </span>
+
+        <strong id="visibleProjectCount">
+            40
+        </strong>
+
+        <span>
+            / 40
+        </span>
+
+    </div>
+
 
 </section>
 
 
 
 <!-- =====================================================
-     PROJECTS
+     PROJECT AREA
 ===================================================== -->
 
 <main
@@ -238,50 +350,115 @@
     id="portfolioProjects"
 >
 
+
+    <!--
+
+        PROJELER JAVASCRIPT TARAFINDAN
+        OTOMATİK OLARAK OLUŞTURULACAK.
+
+        01 — NOVAE
+        02 — PRODUCT PACKAGING
+        03 — PROJE 03
+        ...
+        40 — PROJE 40
+
+    -->
+
+
 </main>
 
 
 
 <!-- =====================================================
-     END
+     END / CTA
 ===================================================== -->
 
 <section class="portfolio-end">
 
+
+    <div class="portfolio-end-bg">
+        40
+    </div>
+
+
+    <div class="portfolio-end-content">
+
+
+        <span class="portfolio-end-label">
+            40 / 40 — END OF SELECTED WORKS
+        </span>
+
+
+        <h2>
+
+            DAHA
+
+            <br>
+
+            <span>
+                FAZLASI
+            </span>
+
+            VAR.
+
+        </h2>
+
+
+        <p>
+
+            Yeni bir marka, dijital deneyim
+            veya yaratıcı bir proje üzerinde
+            birlikte çalışalım.
+
+        </p>
+
+
+        <a
+            href="../contact/"
+            class="portfolio-contact"
+        >
+
+            <span>
+                BİR PROJE BAŞLATALIM
+            </span>
+
+            <strong>
+                ↗
+            </strong>
+
+        </a>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="portfolio-footer">
+
+
     <span>
-        40 / 40
+        SELİN ATEŞ
     </span>
 
 
-    <h2>
-
-        DAHA
-
-        <br>
-
-        <span>
-            FAZLASI
-        </span>
-
-        VAR.
-
-    </h2>
+    <span>
+        GRAPHIC DESIGN / DIGITAL / WEB
+    </span>
 
 
-    <a
-        href="../index.html#contact"
-        class="portfolio-contact"
-    >
-
-        BİR PROJE BAŞLATALIM
-
-        <span>
-            ↗
-        </span>
-
+    <a href="../index.html">
+        ANA SAYFA ↗
     </a>
 
-</section>
+
+</footer>
 
 
 
@@ -299,7 +476,10 @@
 ></script>
 
 
-<!-- PORTFOLIO JS -->
+
+<!-- =====================================================
+     PORTFOLIO JS
+===================================================== -->
 
 <script src="../js/portfolio.js"></script>
 
