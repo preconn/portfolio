@@ -2142,3 +2142,158 @@ img {
     }
 
 }
+
+/* =====================================================
+   BEHANCE PROJECT VISUAL
+===================================================== */
+
+.project-visual {
+    position: relative;
+
+    width: 100%;
+    height: min(58vw, 720px);
+
+    overflow: hidden;
+
+    background: #080808;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: 24px;
+}
+
+
+.project-visual iframe {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+
+    background: #080808;
+
+    transform: scale(1);
+
+    transition:
+        transform .8s
+        cubic-bezier(.16,1,.3,1);
+}
+
+
+/* =====================================================
+   OVERLAY
+===================================================== */
+
+.project-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    padding: 25px;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.8),
+            transparent 45%
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity .5s ease;
+
+    pointer-events: none;
+}
+
+
+.project-overlay span {
+
+    font-family:
+        "DM Mono",
+        monospace;
+
+    font-size: 8px;
+
+    letter-spacing: .12em;
+
+    color: white;
+}
+
+
+.project-overlay strong {
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(255,255,255,.25);
+
+    border-radius: 50%;
+
+    font-size: 15px;
+
+    font-weight: 400;
+
+    color: white;
+
+    background:
+        rgba(255,255,255,.08);
+
+    backdrop-filter: blur(10px);
+}
+
+
+.project-link:hover
+.project-visual iframe {
+
+    transform:
+        scale(1.025);
+
+}
+
+
+.project-link:hover
+.project-overlay {
+
+    opacity: 1;
+
+}
+
+/* =====================================================
+   PORTFOLIO IMAGE SIZE — 1920 × 1080
+===================================================== */
+
+.project-image-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    position: relative;
+}
+
+.project-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}

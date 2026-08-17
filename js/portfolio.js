@@ -1,835 +1,268 @@
-/* =====================================================
-   SELİN ATEŞ — PORTFOLIO
-   PROJECT SYSTEM
-===================================================== */
-
 document.addEventListener("DOMContentLoaded", () => {
 
-
     /* =====================================================
-       GSAP
-    ===================================================== */
-
-    const useGSAP =
-        typeof gsap !== "undefined" &&
-        typeof ScrollTrigger !== "undefined";
-
-
-    if (useGSAP) {
-
-        gsap.registerPlugin(ScrollTrigger);
-
-    }
-
-
-
-    /* =====================================================
+       SELİN ATEŞ — PORTFOLIO
        PROJECT DATA
     ===================================================== */
 
     const projects = [
 
-        /* =================================================
-           01 — NOVAE
-        ================================================= */
-
         {
-            title: "NOVAE",
-
-            category: "branding",
-
-            categoryName:
-                "MARKA KİMLİĞİ / DİJİTAL TASARIM",
-
-            image:
-                "../novae/images/hero.jpg",
-
-            slug:
-                "novae"
+            id: 1,
+            title: "Portfolio Site",
+            titleItalic: "",
+            category: "WEB / DIGITAL DESIGN",
+            filter: "digital",
+            year: "2026",
+            image: "../assets/portfolio/01-portfolio-site.png",
+            link: "https://www.behance.net/gallery/253375173/Portfolio-Site"
         },
 
-
-        /* =================================================
-           02
-        ================================================= */
-
         {
-            title: "PRODUCT PACKAGING",
-
-            category: "packaging",
-
-            categoryName:
-                "AMBALAJ / ÜRÜN TASARIMI",
-
-            image:
-                "../assets/images/project-02.jpg",
-
-            slug:
-                "proje-02"
+            id: 2,
+            title: "Social Media",
+            titleItalic: "Posts",
+            category: "SOCIAL MEDIA DESIGN",
+            filter: "social",
+            year: "2026",
+            image: "../assets/portfolio/02-social-media-posts.png",
+            link: "https://www.behance.net/gallery/246064935/Social-Media-Posts"
         },
 
-
-        /* =================================================
-           03
-        ================================================= */
-
         {
-            title: "PROJECT 03",
-
-            category: "digital",
-
-            categoryName:
-                "DİJİTAL TASARIM",
-
-            image:
-                "../assets/images/project-03.jpg",
-
-            slug:
-                "proje-03"
+            id: 3,
+            title: "Product Packaging",
+            titleItalic: "Design",
+            category: "PACKAGING / LABEL DESIGN",
+            filter: "packaging",
+            year: "2026",
+            image: "../assets/portfolio/03-packaging-01.png",
+            link: "https://www.behance.net/gallery/245807967/Product-Packaging-Label-Design"
         },
 
-
-        /* =================================================
-           04
-        ================================================= */
-
         {
-            title: "PROJECT 04",
-
-            category: "social",
-
-            categoryName:
-                "SOSYAL MEDYA",
-
-            image:
-                "../assets/images/project-04.jpg",
-
-            slug:
-                "proje-04"
+            id: 4,
+            title: "Product Packaging",
+            titleItalic: "Design",
+            category: "PACKAGING / LABEL DESIGN",
+            filter: "packaging",
+            year: "2026",
+            image: "../assets/portfolio/04-packaging-02.png",
+            link: "https://www.behance.net/gallery/245807119/Product-Packaging-Label-Design"
         },
 
-
-        /* =================================================
-           05
-        ================================================= */
-
         {
-            title: "PROJECT 05",
-
-            category: "branding",
-
-            categoryName:
-                "MARKA KİMLİĞİ",
-
-            image:
-                "../assets/images/project-05.jpg",
-
-            slug:
-                "proje-05"
+            id: 5,
+            title: "Brand Identity",
+            titleItalic: "Animated Logo",
+            category: "BRAND IDENTITY / LOGO",
+            filter: "branding",
+            year: "2026",
+            image: "../assets/portfolio/05-brand-identity.png",
+            link: "https://www.behance.net/gallery/232022431/Brand-Identity-Animated-Logo-Design"
         },
 
-
-        /* =================================================
-           06
-        ================================================= */
-
         {
-            title: "PROJECT 06",
-
-            category: "uiux",
-
-            categoryName:
-                "UI / UX",
-
-            image:
-                "../assets/images/project-06.jpg",
-
-            slug:
-                "proje-06"
+            id: 6,
+            title: "Creative",
+            titleItalic: "Motion",
+            category: "MOTION / VIDEO",
+            filter: "motion",
+            year: "2026",
+            image: "../assets/portfolio/06-creative-motion.png",
+            link: "https://www.behance.net/gallery/240071519/Creative-Motion-Videos"
         },
 
-
-        /* =================================================
-           07
-        ================================================= */
-
         {
-            title: "PROJECT 07",
-
-            category: "print",
-
-            categoryName:
-                "BASKI / ÜRETİM",
-
-            image:
-                "../assets/images/project-07.jpg",
-
-            slug:
-                "proje-07"
+            id: 7,
+            title: "Animation",
+            titleItalic: "Video",
+            category: "ANIMATION / VIDEO",
+            filter: "motion",
+            year: "2026",
+            image: "../assets/portfolio/07-animation-video.png",
+            link: "https://www.behance.net/gallery/240086539/Animation-Video"
         },
 
-
-        /* =================================================
-           08
-        ================================================= */
-
         {
-            title: "PROJECT 08",
-
-            category: "digital",
-
-            categoryName:
-                "DİJİTAL TASARIM",
-
-            image:
-                "../assets/images/project-08.jpg",
-
-            slug:
-                "proje-08"
+            id: 8,
+            title: "Window",
+            titleItalic: "Wrap Design",
+            category: "WINDOW / APPLICATION DESIGN",
+            filter: "print",
+            year: "2026",
+            image: "../assets/portfolio/08-window-wrap.png",
+            link: "https://www.behance.net/gallery/240086811/Window-Wrap-Design"
         },
 
-
-        /* =================================================
-           09
-        ================================================= */
-
         {
-            title: "PROJECT 09",
-
-            category: "social",
-
-            categoryName:
-                "SOSYAL MEDYA",
-
-            image:
-                "../assets/images/project-09.jpg",
-
-            slug:
-                "proje-09"
+            id: 9,
+            title: "Graphic Design",
+            titleItalic: "Portfolio",
+            category: "GRAPHIC DESIGN",
+            filter: "branding",
+            year: "2026",
+            image: "../assets/portfolio/09-graphic-design.png",
+            link: "https://www.behance.net/gallery/230989063/Graphic-Design-Portfolio"
         },
 
-
-        /* =================================================
-           10
-        ================================================= */
-
         {
-            title: "PROJECT 10",
-
-            category: "branding",
-
-            categoryName:
-                "MARKA KİMLİĞİ",
-
-            image:
-                "../assets/images/project-10.jpg",
-
-            slug:
-                "proje-10"
+            id: 10,
+            title: "Social Media",
+            titleItalic: "Design",
+            category: "SOCIAL MEDIA DESIGN",
+            filter: "social",
+            year: "2026",
+            image: "../assets/portfolio/10-social-media-01.png",
+            link: "https://www.behance.net/gallery/240086241/Social-Media-Design"
         },
 
-
-        /* =================================================
-           11
-        ================================================= */
-
         {
-            title: "PROJECT 11",
-
-            category: "packaging",
-
-            categoryName:
-                "AMBALAJ",
-
-            image:
-                "../assets/images/project-11.jpg",
-
-            slug:
-                "proje-11"
+            id: 11,
+            title: "Social Media",
+            titleItalic: "Design",
+            category: "SOCIAL MEDIA DESIGN",
+            filter: "social",
+            year: "2026",
+            image: "../assets/portfolio/11-social-media-02.png",
+            link: "https://www.behance.net/gallery/240084929/Social-Media-Design"
         },
 
-
-        /* =================================================
-           12
-        ================================================= */
-
         {
-            title: "PROJECT 12",
-
-            category: "digital",
-
-            categoryName:
-                "DİJİTAL TASARIM",
-
-            image:
-                "../assets/images/project-12.jpg",
-
-            slug:
-                "proje-12"
+            id: 12,
+            title: "Trailer",
+            titleItalic: "",
+            category: "TRAILER / MOTION DESIGN",
+            filter: "motion",
+            year: "2026",
+            image: "../assets/portfolio/12-trailer.png",
+            link: "https://www.behance.net/gallery/219422573/Trailer"
         },
 
-
-        /* =================================================
-           13
-        ================================================= */
-
         {
-            title: "PROJECT 13",
-
-            category: "branding",
-
-            categoryName:
-                "MARKA KİMLİĞİ",
-
-            image:
-                "../assets/images/project-13.jpg",
-
-            slug:
-                "proje-13"
+            id: 13,
+            title: "Logo",
+            titleItalic: "Design",
+            category: "LOGO / BRANDING",
+            filter: "branding",
+            year: "2026",
+            image: "../assets/portfolio/13-logo-design-01.png",
+            link: "https://www.behance.net/gallery/219762169/Logo-Design"
         },
 
-
-        /* =================================================
-           14
-        ================================================= */
-
         {
-            title: "PROJECT 14",
-
-            category: "uiux",
-
-            categoryName:
-                "UI / UX",
-
-            image:
-                "../assets/images/project-14.jpg",
-
-            slug:
-                "proje-14"
+            id: 14,
+            title: "Cover",
+            titleItalic: "Design",
+            category: "COVER / GRAPHIC DESIGN",
+            filter: "print",
+            year: "2026",
+            image: "../assets/portfolio/14-cover-design.png",
+            link: "https://www.behance.net/gallery/219426743/Cover-Design"
         },
 
-
-        /* =================================================
-           15
-        ================================================= */
-
         {
-            title: "PROJECT 15",
-
-            category: "social",
-
-            categoryName:
-                "SOSYAL MEDYA",
-
-            image:
-                "../assets/images/project-15.jpg",
-
-            slug:
-                "proje-15"
+            id: 15,
+            title: "Logo",
+            titleItalic: "Design",
+            category: "LOGO / BRANDING",
+            filter: "branding",
+            year: "2026",
+            image: "../assets/portfolio/15-logo-design-02.png",
+            link: "https://www.behance.net/gallery/219754753/Logo-Design"
         },
 
-
-        /* =================================================
-           16
-        ================================================= */
-
         {
-            title: "PROJECT 16",
-
-            category: "print",
-
-            categoryName:
-                "BASKI",
-
-            image:
-                "../assets/images/project-16.jpg",
-
-            slug:
-                "proje-16"
+            id: 16,
+            title: "Social Media",
+            titleItalic: "Design",
+            category: "SOCIAL MEDIA DESIGN",
+            filter: "social",
+            year: "2026",
+            image: "../assets/portfolio/16-social-media-03.png",
+            link: "https://www.behance.net/gallery/240085963/Social-Media-Design"
         },
 
-
-        /* =================================================
-           17
-        ================================================= */
-
         {
-            title: "PROJECT 17",
-
-            category: "digital",
-
-            categoryName:
-                "DİJİTAL TASARIM",
-
-            image:
-                "../assets/images/project-17.jpg",
-
-            slug:
-                "proje-17"
+            id: 17,
+            title: "Social Media",
+            titleItalic: "Design",
+            category: "SOCIAL MEDIA DESIGN",
+            filter: "social",
+            year: "2026",
+            image: "../assets/portfolio/17-social-media-04.png",
+            link: "https://www.behance.net/gallery/240084777/Social-Media-Design"
         },
 
-
-        /* =================================================
-           18
-        ================================================= */
-
         {
-            title: "PROJECT 18",
-
-            category: "branding",
-
-            categoryName:
-                "MARKA KİMLİĞİ",
-
-            image:
-                "../assets/images/project-18.jpg",
-
-            slug:
-                "proje-18"
+            id: 18,
+            title: "Social Media",
+            titleItalic: "Design",
+            category: "SOCIAL MEDIA DESIGN",
+            filter: "social",
+            year: "2026",
+            image: "../assets/portfolio/18-social-media-05.png",
+            link: "https://www.behance.net/gallery/240082867/Social-Media-Design"
         },
 
-
-        /* =================================================
-           19
-        ================================================= */
-
         {
-            title: "PROJECT 19",
-
-            category: "packaging",
-
-            categoryName:
-                "AMBALAJ",
-
-            image:
-                "../assets/images/project-19.jpg",
-
-            slug:
-                "proje-19"
+            id: 19,
+            title: "Patisev",
+            titleItalic: "Flyer Series",
+            category: "FLYER / SOCIAL RESPONSIBILITY",
+            filter: "print",
+            year: "2026",
+            image: "../assets/portfolio/19-patisev-flyer.png",
+            link: "https://www.behance.net/gallery/231707841/Flyer-Design-Series-for-Patisev-Animal-Shelter"
         },
 
-
-        /* =================================================
-           20
-        ================================================= */
-
         {
-            title: "PROJECT 20",
-
-            category: "social",
-
-            categoryName:
-                "SOSYAL MEDYA",
-
-            image:
-                "../assets/images/project-20.jpg",
-
-            slug:
-                "proje-20"
+            id: 20,
+            title: "Logo",
+            titleItalic: "Design",
+            category: "LOGO / BRANDING",
+            filter: "branding",
+            year: "2026",
+            image: "../assets/portfolio/20-logo-design-03.png",
+            link: "https://www.behance.net/gallery/219759577/Logo-Design"
         },
 
-
-        /* =================================================
-           21
-        ================================================= */
-
         {
-            title: "PROJECT 21",
-
-            category: "branding",
-
-            categoryName:
-                "MARKA KİMLİĞİ",
-
-            image:
-                "../assets/images/project-21.jpg",
-
-            slug:
-                "proje-21"
+            id: 21,
+            title: "Logo",
+            titleItalic: "Design",
+            category: "LOGO / BRANDING",
+            filter: "branding",
+            year: "2026",
+            image: "../assets/portfolio/21-logo-design-04.png",
+            link: "https://www.behance.net/gallery/219755783/Logo-Design"
         },
 
-
-        /* =================================================
-           22
-        ================================================= */
+    
 
         {
-            title: "PROJECT 22",
-
-            category: "digital",
-
-            categoryName:
-                "DİJİTAL TASARIM",
-
-            image:
-                "../assets/images/project-22.jpg",
-
-            slug:
-                "proje-22"
+            id: 23,
+            title: "Logo",
+            titleItalic: "Design",
+            category: "LOGO / BRANDING",
+            filter: "branding",
+            year: "2026",
+            image: "../assets/portfolio/23-logo-design-06.png",
+            link: "https://www.behance.net/gallery/219760045/Logo-Design"
         },
 
-
-        /* =================================================
-           23
-        ================================================= */
-
         {
-            title: "PROJECT 23",
-
-            category: "uiux",
-
-            categoryName:
-                "UI / UX",
-
-            image:
-                "../assets/images/project-23.jpg",
-
-            slug:
-                "proje-23"
-        },
-
-
-        /* =================================================
-           24
-        ================================================= */
-
-        {
-            title: "PROJECT 24",
-
-            category: "print",
-
-            categoryName:
-                "BASKI",
-
-            image:
-                "../assets/images/project-24.jpg",
-
-            slug:
-                "proje-24"
-        },
-
-
-        /* =================================================
-           25
-        ================================================= */
-
-        {
-            title: "PROJECT 25",
-
-            category: "social",
-
-            categoryName:
-                "SOSYAL MEDYA",
-
-            image:
-                "../assets/images/project-25.jpg",
-
-            slug:
-                "proje-25"
-        },
-
-
-        /* =================================================
-           26
-        ================================================= */
-
-        {
-            title: "PROJECT 26",
-
-            category: "branding",
-
-            categoryName:
-                "MARKA KİMLİĞİ",
-
-            image:
-                "../assets/images/project-26.jpg",
-
-            slug:
-                "proje-26"
-        },
-
-
-        /* =================================================
-           27
-        ================================================= */
-
-        {
-            title: "PROJECT 27",
-
-            category: "packaging",
-
-            categoryName:
-                "AMBALAJ",
-
-            image:
-                "../assets/images/project-27.jpg",
-
-            slug:
-                "proje-27"
-        },
-
-
-        /* =================================================
-           28
-        ================================================= */
-
-        {
-            title: "PROJECT 28",
-
-            category: "digital",
-
-            categoryName:
-                "DİJİTAL TASARIM",
-
-            image:
-                "../assets/images/project-28.jpg",
-
-            slug:
-                "proje-28"
-        },
-
-
-        /* =================================================
-           29
-        ================================================= */
-
-        {
-            title: "PROJECT 29",
-
-            category: "branding",
-
-            categoryName:
-                "MARKA KİMLİĞİ",
-
-            image:
-                "../assets/images/project-29.jpg",
-
-            slug:
-                "proje-29"
-        },
-
-
-        /* =================================================
-           30
-        ================================================= */
-
-        {
-            title: "PROJECT 30",
-
-            category: "social",
-
-            categoryName:
-                "SOSYAL MEDYA",
-
-            image:
-                "../assets/images/project-30.jpg",
-
-            slug:
-                "proje-30"
-        },
-
-
-        /* =================================================
-           31
-        ================================================= */
-
-        {
-            title: "PROJECT 31",
-
-            category: "uiux",
-
-            categoryName:
-                "UI / UX",
-
-            image:
-                "../assets/images/project-31.jpg",
-
-            slug:
-                "proje-31"
-        },
-
-
-        /* =================================================
-           32
-        ================================================= */
-
-        {
-            title: "PROJECT 32",
-
-            category: "print",
-
-            categoryName:
-                "BASKI",
-
-            image:
-                "../assets/images/project-32.jpg",
-
-            slug:
-                "proje-32"
-        },
-
-
-        /* =================================================
-           33
-        ================================================= */
-
-        {
-            title: "PROJECT 33",
-
-            category: "digital",
-
-            categoryName:
-                "DİJİTAL TASARIM",
-
-            image:
-                "../assets/images/project-33.jpg",
-
-            slug:
-                "proje-33"
-        },
-
-
-        /* =================================================
-           34
-        ================================================= */
-
-        {
-            title: "PROJECT 34",
-
-            category: "branding",
-
-            categoryName:
-                "MARKA KİMLİĞİ",
-
-            image:
-                "../assets/images/project-34.jpg",
-
-            slug:
-                "proje-34"
-        },
-
-
-        /* =================================================
-           35
-        ================================================= */
-
-        {
-            title: "PROJECT 35",
-
-            category: "packaging",
-
-            categoryName:
-                "AMBALAJ",
-
-            image:
-                "../assets/images/project-35.jpg",
-
-            slug:
-                "proje-35"
-        },
-
-
-        /* =================================================
-           36
-        ================================================= */
-
-        {
-            title: "PROJECT 36",
-
-            category: "social",
-
-            categoryName:
-                "SOSYAL MEDYA",
-
-            image:
-                "../assets/images/project-36.jpg",
-
-            slug:
-                "proje-36"
-        },
-
-
-        /* =================================================
-           37
-        ================================================= */
-
-        {
-            title: "PROJECT 37",
-
-            category: "digital",
-
-            categoryName:
-                "DİJİTAL TASARIM",
-
-            image:
-                "../assets/images/project-37.jpg",
-
-            slug:
-                "proje-37"
-        },
-
-
-        /* =================================================
-           38
-        ================================================= */
-
-        {
-            title: "PROJECT 38",
-
-            category: "branding",
-
-            categoryName:
-                "MARKA KİMLİĞİ",
-
-            image:
-                "../assets/images/project-38.jpg",
-
-            slug:
-                "proje-38"
-        },
-
-
-        /* =================================================
-           39
-        ================================================= */
-
-        {
-            title: "PROJECT 39",
-
-            category: "uiux",
-
-            categoryName:
-                "UI / UX",
-
-            image:
-                "../assets/images/project-39.jpg",
-
-            slug:
-                "proje-39"
-        },
-
-
-        /* =================================================
-           40
-        ================================================= */
-
-        {
-            title: "PROJECT 40",
-
-            category: "print",
-
-            categoryName:
-                "BASKI",
-
-            image:
-                "../assets/images/project-40.jpg",
-
-            slug:
-                "proje-40"
+            id: 24,
+            title: "Business",
+            titleItalic: "Card",
+            category: "CORPORATE / PRINT DESIGN",
+            filter: "print",
+            year: "2026",
+            image: "../assets/portfolio/24-business-card.png",
+            link: "https://www.behance.net/gallery/219749937/Business-Card"
         }
 
     ];
-
 
 
     /* =====================================================
@@ -837,33 +270,19 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================================== */
 
     const container =
-        document.getElementById(
-            "portfolioProjects"
-        );
+        document.getElementById("portfolioProjects");
 
-
-    const visibleCounter =
-        document.getElementById(
-            "visibleProjectCount"
-        );
-
-
-    const projectCounter =
-        document.getElementById(
-            "projectCounter"
-        );
-
+    const visibleCount =
+        document.getElementById("visibleProjectCount");
 
     const filterButtons =
-        document.querySelectorAll(
-            ".filter-button"
-        );
+        document.querySelectorAll(".filter-button");
 
 
     if (!container) {
 
         console.error(
-            "portfolioProjects bulunamadı."
+            "portfolioProjects elementi bulunamadı."
         );
 
         return;
@@ -871,22 +290,56 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-
     /* =====================================================
-       NUMBER FORMAT
+       RENDER
     ===================================================== */
 
-    function formatNumber(value) {
+    function renderProjects(filter = "all") {
 
-        return String(value)
-            .padStart(2, "0");
+        container.innerHTML = "";
+
+
+        const filteredProjects =
+            filter === "all"
+                ? projects
+                : projects.filter(
+                    project =>
+                        project.filter === filter
+                );
+
+
+        if (visibleCount) {
+
+            visibleCount.textContent =
+                String(
+                    filteredProjects.length
+                ).padStart(2, "0");
+
+        }
+
+
+        filteredProjects.forEach(
+            (project, index) => {
+
+                const card =
+                    createProjectCard(
+                        project,
+                        index
+                    );
+
+                container.appendChild(card);
+
+            }
+        );
+
+
+        animateProjects();
 
     }
 
 
-
     /* =====================================================
-       CREATE PROJECT CARD
+       CREATE PROJECT
     ===================================================== */
 
     function createProjectCard(
@@ -895,9 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ) {
 
         const article =
-            document.createElement(
-                "article"
-            );
+            document.createElement("article");
 
 
         article.className =
@@ -905,67 +356,242 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         article.dataset.category =
+            project.filter;
+
+
+        article.dataset.project =
+            project.id;
+
+
+        /* =================================================
+           LINK
+        ================================================= */
+
+        const link =
+            document.createElement("a");
+
+
+        link.className =
+            "project-link";
+
+
+        link.href =
+            project.link;
+
+
+        link.target =
+            "_blank";
+
+
+        link.rel =
+            "noopener noreferrer";
+
+
+        /* =================================================
+           IMAGE WRAP
+        ================================================= */
+
+        const imageWrap =
+            document.createElement("div");
+
+
+        imageWrap.className =
+            "project-image-wrap";
+
+
+        /* =================================================
+           IMAGE
+        ================================================= */
+
+        const image =
+            document.createElement("img");
+
+
+        image.className =
+            "project-image";
+
+
+        image.src =
+            project.image;
+
+
+        image.alt =
+            project.title +
+            " " +
+            project.titleItalic;
+
+
+        image.loading =
+            index < 3
+                ? "eager"
+                : "lazy";
+
+
+        image.decoding =
+            "async";
+
+
+        /* =================================================
+           IMAGE ERROR
+        ================================================= */
+
+        image.addEventListener(
+            "error",
+            () => {
+
+                console.error(
+                    "Görsel yüklenemedi:",
+                    project.image
+                );
+
+
+                imageWrap.classList.add(
+                    "image-load-error"
+                );
+
+
+                image.alt =
+                    "Görsel bulunamadı: " +
+                    project.image;
+
+            }
+        );
+
+
+        imageWrap.appendChild(
+            image
+        );
+
+
+        /* =================================================
+           INFO
+        ================================================= */
+
+        const info =
+            document.createElement("div");
+
+
+        info.className =
+            "project-info";
+
+
+        /* NUMBER */
+
+        const number =
+            document.createElement("div");
+
+
+        number.className =
+            "project-number";
+
+
+        number.textContent =
+            String(project.id)
+                .padStart(2, "0");
+
+
+        /* MAIN */
+
+        const main =
+            document.createElement("div");
+
+
+        main.className =
+            "project-main";
+
+
+        const heading =
+            document.createElement("h3");
+
+
+        if (project.titleItalic) {
+
+            heading.innerHTML =
+                `${escapeHTML(project.title)}
+                <span>
+                    ${escapeHTML(project.titleItalic)}
+                </span>`;
+
+        } else {
+
+            heading.textContent =
+                project.title;
+
+        }
+
+
+        /* CATEGORY */
+
+        const category =
+            document.createElement("div");
+
+
+        category.className =
+            "project-category";
+
+
+        category.textContent =
             project.category;
 
 
-        article.innerHTML = `
-
-            <a
-                href="../${project.slug}/"
-                class="project-link"
-                aria-label="${project.title}"
-            >
-
-                <div class="project-image-wrap">
-
-                    <img
-                        class="project-image"
-                        src="${project.image}"
-                        alt="${project.title}"
-                        loading="${
-                            index < 4
-                                ? "eager"
-                                : "lazy"
-                        }"
-                    >
-
-                </div>
+        main.appendChild(
+            heading
+        );
 
 
-                <div class="project-info">
+        main.appendChild(
+            category
+        );
 
 
-                    <span class="project-number">
-                        ${formatNumber(index + 1)}
-                    </span>
+        /* ARROW */
+
+        const arrow =
+            document.createElement("div");
 
 
-                    <div class="project-main">
-
-                        <h3>
-                            ${project.title}
-                        </h3>
+        arrow.className =
+            "project-arrow";
 
 
-                        <div class="project-category">
-
-                            ${project.categoryName}
-
-                        </div>
-
-                    </div>
+        arrow.textContent =
+            "↗";
 
 
-                    <span class="project-arrow">
-                        ↗
-                    </span>
+        /* INFO APPEND */
+
+        info.appendChild(
+            number
+        );
 
 
-                </div>
+        info.appendChild(
+            main
+        );
 
-            </a>
 
-        `;
+        info.appendChild(
+            arrow
+        );
+
+
+        /* =================================================
+           LINK APPEND
+        ================================================= */
+
+        link.appendChild(
+            imageWrap
+        );
+
+
+        link.appendChild(
+            info
+        );
+
+
+        article.appendChild(
+            link
+        );
 
 
         return article;
@@ -973,127 +599,117 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-
     /* =====================================================
-       RENDER
+       FILTERS
     ===================================================== */
 
-    function renderProjects(
-        filter = "all"
-    ) {
+    filterButtons.forEach(
+        button => {
 
-        container.innerHTML = "";
+            button.addEventListener(
+                "click",
+                () => {
 
+                    filterButtons.forEach(
+                        item => {
 
-        let filteredProjects;
+                            item.classList.remove(
+                                "active"
+                            );
 
-
-        if (filter === "all") {
-
-            filteredProjects =
-                projects;
-
-        } else {
-
-            filteredProjects =
-                projects.filter(
-                    project =>
-                        project.category === filter
-                );
-
-        }
-
-
-        filteredProjects.forEach(
-            project => {
-
-                const originalIndex =
-                    projects.indexOf(
-                        project
+                        }
                     );
 
 
-                const card =
-                    createProjectCard(
-                        project,
-                        originalIndex
+                    button.classList.add(
+                        "active"
                     );
 
 
-                container.appendChild(
-                    card
-                );
-
-            }
-        );
+                    renderProjects(
+                        button.dataset.filter
+                    );
 
 
-        /* =================================================
-           COUNTERS
-        ================================================= */
+                    window.scrollTo({
 
-        if (visibleCounter) {
+                        top:
+                            document.querySelector(
+                                ".portfolio-controls"
+                            ).offsetTop,
 
-            visibleCounter.textContent =
-                filteredProjects.length;
+                        behavior:
+                            "smooth"
 
-        }
+                    });
 
-
-        if (projectCounter) {
-
-            projectCounter.textContent =
-                `01 / ${formatNumber(projects.length)}`;
+                }
+            );
 
         }
-
-
-        setupProjectAnimations();
-
-    }
-
+    );
 
 
     /* =====================================================
-       PROJECT ANIMATIONS
+       GSAP
     ===================================================== */
 
-    function setupProjectAnimations() {
+    function animateProjects() {
 
         const cards =
-            container.querySelectorAll(
+            document.querySelectorAll(
                 ".portfolio-project"
             );
 
 
-        /* =================================================
-           GSAP SCROLL REVEAL
-        ================================================= */
-
-        if (useGSAP) {
+        if (
+            typeof gsap ===
+            "undefined"
+        ) {
 
             cards.forEach(
-                (card, index) => {
+                card => {
 
-                    gsap.fromTo(
+                    card.style.opacity =
+                        "1";
 
+                    card.style.transform =
+                        "none";
+
+                }
+            );
+
+            return;
+
+        }
+
+
+        gsap.set(
+            cards,
+            {
+                opacity: 0,
+                y: 50
+            }
+        );
+
+
+        if (
+            typeof ScrollTrigger !==
+            "undefined"
+        ) {
+
+            cards.forEach(
+                card => {
+
+                    gsap.to(
                         card,
-
                         {
-                            opacity: 0,
-                            y: 90,
-                            scale: .97
-                        },
 
-                        {
                             opacity: 1,
+
                             y: 0,
-                            scale: 1,
 
                             duration: 1,
-
-                            delay:
-                                (index % 2) * .08,
 
                             ease:
                                 "power4.out",
@@ -1112,813 +728,104 @@ document.addEventListener("DOMContentLoaded", () => {
                             }
 
                         }
-
                     );
-
-
-
-                    /* =====================================
-                       IMAGE PARALLAX
-                    ===================================== */
-
-                    const image =
-                        card.querySelector(
-                            ".project-image"
-                        );
-
-
-                    if (image) {
-
-                        gsap.fromTo(
-
-                            image,
-
-                            {
-                                yPercent: -3,
-                                scale: 1.03
-                            },
-
-                            {
-                                yPercent: 4,
-                                scale: 1.08,
-
-                                ease:
-                                    "none",
-
-                                scrollTrigger: {
-
-                                    trigger:
-                                        card,
-
-                                    start:
-                                        "top bottom",
-
-                                    end:
-                                        "bottom top",
-
-                                    scrub:
-                                        1.2
-
-                                }
-
-                            }
-
-                        );
-
-                    }
 
                 }
             );
 
-        }
+        } else {
 
+            gsap.to(
+                cards,
+                {
 
+                    opacity: 1,
 
-        /* =================================================
-           MOUSE HOVER
-        ================================================= */
+                    y: 0,
 
-        cards.forEach(
-            card => {
+                    duration: .9,
 
-                const image =
-                    card.querySelector(
-                        ".project-image"
-                    );
+                    stagger: .08,
 
-
-                const arrow =
-                    card.querySelector(
-                        ".project-arrow"
-                    );
-
-
-                card.addEventListener(
-                    "mouseenter",
-                    () => {
-
-                        if (
-                            window.innerWidth <= 700
-                        ) {
-
-                            return;
-
-                        }
-
-
-                        if (!useGSAP) {
-
-                            return;
-
-                        }
-
-
-                        if (image) {
-
-                            gsap.to(
-                                image,
-                                {
-
-                                    scale: 1.09,
-
-                                    duration: .8,
-
-                                    ease:
-                                        "power3.out",
-
-                                    overwrite:
-                                        "auto"
-
-                                }
-                            );
-
-                        }
-
-
-                        if (arrow) {
-
-                            gsap.to(
-                                arrow,
-                                {
-
-                                    x: 6,
-
-                                    y: -6,
-
-                                    duration: .45,
-
-                                    ease:
-                                        "power3.out",
-
-                                    overwrite:
-                                        "auto"
-
-                                }
-                            );
-
-                        }
-
-                    }
-                );
-
-
-                card.addEventListener(
-                    "mouseleave",
-                    () => {
-
-                        if (
-                            window.innerWidth <= 700
-                        ) {
-
-                            return;
-
-                        }
-
-
-                        if (!useGSAP) {
-
-                            return;
-
-                        }
-
-
-                        if (image) {
-
-                            gsap.to(
-                                image,
-                                {
-
-                                    scale: 1.04,
-
-                                    duration: .8,
-
-                                    ease:
-                                        "power3.out",
-
-                                    overwrite:
-                                        "auto"
-
-                                }
-                            );
-
-                        }
-
-
-                        if (arrow) {
-
-                            gsap.to(
-                                arrow,
-                                {
-
-                                    x: 0,
-
-                                    y: 0,
-
-                                    duration: .5,
-
-                                    ease:
-                                        "power3.out",
-
-                                    overwrite:
-                                        "auto"
-
-                                }
-                            );
-
-                        }
-
-                    }
-                );
-
-            }
-        );
-
-
-
-        /* =================================================
-           IMAGE ERROR
-        ================================================= */
-
-        cards.forEach(
-            card => {
-
-                const image =
-                    card.querySelector(
-                        ".project-image"
-                    );
-
-
-                if (!image) {
-
-                    return;
+                    ease:
+                        "power4.out"
 
                 }
-
-
-                image.addEventListener(
-                    "error",
-                    () => {
-
-                        image.style.opacity =
-                            "0";
-
-
-                        image.parentElement.style.background =
-                            "linear-gradient(135deg, #101010, #181818)";
-
-                    },
-                    {
-                        once: true
-                    }
-                );
-
-            }
-        );
-
-
-        if (useGSAP) {
-
-            ScrollTrigger.refresh();
+            );
 
         }
 
     }
-
-
-
-    /* =====================================================
-       FILTER SYSTEM
-    ===================================================== */
-
-    filterButtons.forEach(
-        button => {
-
-            button.addEventListener(
-                "click",
-                () => {
-
-                    const filter =
-                        button.dataset.filter;
-
-
-                    filterButtons.forEach(
-                        item => {
-
-                            item.classList.remove(
-                                "active"
-                            );
-
-                        }
-                    );
-
-
-                    button.classList.add(
-                        "active"
-                    );
-
-
-                    if (useGSAP) {
-
-                        gsap.to(
-                            container,
-                            {
-
-                                opacity: 0,
-
-                                y: 20,
-
-                                duration: .25,
-
-                                ease:
-                                    "power2.out",
-
-                                onComplete: () => {
-
-                                    renderProjects(
-                                        filter
-                                    );
-
-
-                                    gsap.to(
-                                        container,
-                                        {
-
-                                            opacity: 1,
-
-                                            y: 0,
-
-                                            duration: .7,
-
-                                            ease:
-                                                "power4.out"
-
-                                        }
-                                    );
-
-                                }
-
-                            }
-                        );
-
-                    } else {
-
-                        renderProjects(
-                            filter
-                        );
-
-                    }
-
-                }
-            );
-
-        }
-    );
-
 
 
     /* =====================================================
        SCROLL PROGRESS
     ===================================================== */
 
-    if (useGSAP) {
-
-        const progress =
-            document.createElement(
-                "div"
-            );
-
-
-        progress.className =
-            "portfolio-scroll-progress";
-
-
-        document.body.appendChild(
-            progress
+    const progress =
+        document.querySelector(
+            ".portfolio-scroll-progress"
         );
 
 
-        gsap.to(
-            progress,
-            {
+    function updateScrollProgress() {
 
-                scaleY: 1,
+        if (!progress) {
+            return;
+        }
 
-                ease:
-                    "none",
 
-                scrollTrigger: {
+        const scrollTop =
+            window.scrollY;
 
-                    start:
-                        "top top",
 
-                    end:
-                        "max",
+        const documentHeight =
+            document.documentElement
+                .scrollHeight -
+            window.innerHeight;
 
-                    scrub:
-                        true
 
-                }
+        if (documentHeight <= 0) {
 
-            }
-        );
+            progress.style.transform =
+                "scaleY(0)";
+
+            return;
+
+        }
+
+
+        const percentage =
+            scrollTop /
+            documentHeight;
+
+
+        progress.style.transform =
+            `scaleY(${percentage})`;
 
     }
 
 
-
-    /* =====================================================
-       BACKGROUND ELEMENTS
-    ===================================================== */
-
-    const backgroundText =
-        document.querySelector(
-            ".portfolio-bg-text"
-        );
-
-
-    const backgroundGlow =
-        document.querySelector(
-            ".portfolio-glow"
-        );
-
-
-    const backgroundGrid =
-        document.querySelector(
-            ".portfolio-grid"
-        );
-
-
-
-    if (useGSAP) {
-
-
-        /* ================================================
-           BIG BACKGROUND TEXT
-        ================================================ */
-
-        if (backgroundText) {
-
-            gsap.to(
-                backgroundText,
-                {
-
-                    xPercent: -8,
-
-                    yPercent: 12,
-
-                    rotation: -3,
-
-                    ease:
-                        "none",
-
-                    scrollTrigger: {
-
-                        start:
-                            "top top",
-
-                        end:
-                            "max",
-
-                        scrub:
-                            1.5
-
-                    }
-
-                }
-            );
-
+    window.addEventListener(
+        "scroll",
+        updateScrollProgress,
+        {
+            passive: true
         }
+    );
 
 
-
-        /* ================================================
-           GLOW
-        ================================================ */
-
-        if (backgroundGlow) {
-
-            gsap.to(
-                backgroundGlow,
-                {
-
-                    x: -150,
-
-                    y: 300,
-
-                    scale: 1.35,
-
-                    ease:
-                        "none",
-
-                    scrollTrigger: {
-
-                        start:
-                            "top top",
-
-                        end:
-                            "max",
-
-                        scrub:
-                            2
-
-                    }
-
-                }
-            );
-
-        }
-
-
-
-        /* ================================================
-           GRID
-        ================================================ */
-
-        if (backgroundGrid) {
-
-            gsap.to(
-                backgroundGrid,
-                {
-
-                    backgroundPosition:
-                        "0 180px",
-
-                    ease:
-                        "none",
-
-                    scrollTrigger: {
-
-                        start:
-                            "top top",
-
-                        end:
-                            "max",
-
-                        scrub:
-                            1
-
-                    }
-
-                }
-            );
-
-        }
-
-    }
-
+    updateScrollProgress();
 
 
     /* =====================================================
-       HERO ANIMATION
-    ===================================================== */
-
-    const hero =
-        document.querySelector(
-            ".portfolio-hero"
-        );
-
-
-    const heroTitle =
-        document.querySelector(
-            ".portfolio-hero-title"
-        );
-
-
-    const heroLabel =
-        document.querySelector(
-            ".portfolio-hero-label"
-        );
-
-
-    const heroBottom =
-        document.querySelector(
-            ".portfolio-hero-bottom"
-        );
-
-
-
-    if (useGSAP) {
-
-        const timeline =
-            gsap.timeline();
-
-
-        if (heroLabel) {
-
-            timeline.from(
-                heroLabel,
-                {
-
-                    opacity: 0,
-
-                    y: 25,
-
-                    duration: .7,
-
-                    ease:
-                        "power3.out"
-
-                }
-            );
-
-        }
-
-
-        if (heroTitle) {
-
-            timeline.from(
-                heroTitle,
-                {
-
-                    opacity: 0,
-
-                    y: 100,
-
-                    duration: 1.1,
-
-                    ease:
-                        "power4.out"
-
-                },
-                "-=.35"
-            );
-
-        }
-
-
-        if (heroBottom) {
-
-            timeline.from(
-                heroBottom,
-                {
-
-                    opacity: 0,
-
-                    y: 35,
-
-                    duration: .7,
-
-                    ease:
-                        "power3.out"
-
-                },
-                "-=.45"
-            );
-
-        }
-
-
-        if (
-            hero &&
-            heroTitle
-        ) {
-
-            gsap.to(
-                heroTitle,
-                {
-
-                    yPercent: -13,
-
-                    ease:
-                        "none",
-
-                    scrollTrigger: {
-
-                        trigger:
-                            hero,
-
-                        start:
-                            "top top",
-
-                        end:
-                            "bottom top",
-
-                        scrub:
-                            1.2
-
-                    }
-
-                }
-            );
-
-        }
-
-    }
-
-
-
-    /* =====================================================
-       END SECTION
-    ===================================================== */
-
-    const endSection =
-        document.querySelector(
-            ".portfolio-end"
-        );
-
-
-    const endBackground =
-        document.querySelector(
-            ".portfolio-end-bg"
-        );
-
-
-    const endContent =
-        document.querySelector(
-            ".portfolio-end-content"
-        );
-
-
-
-    if (
-        useGSAP &&
-        endSection
-    ) {
-
-
-        if (endContent) {
-
-            gsap.from(
-                endContent,
-                {
-
-                    opacity: 0,
-
-                    y: 80,
-
-                    duration: 1,
-
-                    ease:
-                        "power4.out",
-
-                    scrollTrigger: {
-
-                        trigger:
-                            endSection,
-
-                        start:
-                            "top 75%",
-
-                        once:
-                            true
-
-                    }
-
-                }
-            );
-
-        }
-
-
-        if (endBackground) {
-
-            gsap.to(
-                endBackground,
-                {
-
-                    xPercent: 10,
-
-                    yPercent: -8,
-
-                    rotation: 4,
-
-                    ease:
-                        "none",
-
-                    scrollTrigger: {
-
-                        trigger:
-                            endSection,
-
-                        start:
-                            "top bottom",
-
-                        end:
-                            "bottom top",
-
-                        scrub:
-                            1.5
-
-                    }
-
-                }
-            );
-
-        }
-
-    }
-
-
-
-    /* =====================================================
-       CUSTOM CURSOR
+       CURSOR
     ===================================================== */
 
     const cursor =
         document.querySelector(
             ".cursor"
         );
-
 
     const cursorGlow =
         document.querySelector(
@@ -1934,108 +841,104 @@ document.addEventListener("DOMContentLoaded", () => {
         ).matches
     ) {
 
-        let mouseX = 0;
-
-        let mouseY = 0;
-
-        let cursorX = 0;
-
-        let cursorY = 0;
-
-        let glowX = 0;
-
-        let glowY = 0;
-
-
         window.addEventListener(
             "mousemove",
             event => {
 
-                mouseX =
-                    event.clientX;
+                cursor.style.left =
+                    `${event.clientX}px`;
 
-                mouseY =
-                    event.clientY;
+                cursor.style.top =
+                    `${event.clientY}px`;
+
+
+                cursorGlow.style.left =
+                    `${event.clientX}px`;
+
+                cursorGlow.style.top =
+                    `${event.clientY}px`;
 
             }
         );
 
-
-        function animateCursor() {
-
-            cursorX +=
-                (
-                    mouseX -
-                    cursorX
-                ) * .28;
-
-
-            cursorY +=
-                (
-                    mouseY -
-                    cursorY
-                ) * .28;
-
-
-            glowX +=
-                (
-                    mouseX -
-                    glowX
-                ) * .10;
-
-
-            glowY +=
-                (
-                    mouseY -
-                    glowY
-                ) * .10;
-
-
-            cursor.style.transform =
-                `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
-
-
-            cursorGlow.style.transform =
-                `translate(${glowX}px, ${glowY}px) translate(-50%, -50%)`;
-
-
-            requestAnimationFrame(
-                animateCursor
-            );
-
-        }
-
-
-        animateCursor();
-
     }
 
 
-
     /* =====================================================
-       INITIAL RENDER
+       IMAGE PRELOAD CHECK
     ===================================================== */
 
-    renderProjects("all");
+    projects.forEach(
+        project => {
+
+            const testImage =
+                new Image();
 
 
+            testImage.onload =
+                () => {
 
-    /* =====================================================
-       REFRESH
-    ===================================================== */
+                    console.log(
+                        "Görsel OK:",
+                        project.image
+                    );
 
-    window.addEventListener(
-        "load",
-        () => {
+                };
 
-            if (useGSAP) {
 
-                ScrollTrigger.refresh();
+            testImage.onerror =
+                () => {
 
-            }
+                    console.error(
+                        "GÖRSEL BULUNAMADI:",
+                        project.image
+                    );
+
+                };
+
+
+            testImage.src =
+                project.image;
 
         }
     );
 
+
+    /* =====================================================
+       ESCAPE HTML
+    ===================================================== */
+
+    function escapeHTML(value) {
+
+        return String(value)
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+            .replace(
+                /</g,
+                "&lt;"
+            )
+            .replace(
+                />/g,
+                "&gt;"
+            )
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+
+    }
+
+
+    /* =====================================================
+       START
+    ===================================================== */
+
+    renderProjects("all");
 
 });
