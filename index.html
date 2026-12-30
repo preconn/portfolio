@@ -1,447 +1,256 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Selin Ateş — Graphic Designer & Digital Creative."
-    >
-
-    <title>Selin Ateş — Creative Designer</title>
-
-
-    <!-- =====================================================
-         GOOGLE FONTS
-    ====================================================== -->
-
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
-
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <!-- =====================================================
-         CSS
-    ====================================================== -->
-
-    <link
-        rel="stylesheet"
-        href="css/style.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="css/navigation.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="css/home.css"
-    >
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selin Ateş</title>
+<meta name="claude:search" content="Personal website of graphic designer Selin Ateş, in Turkish and English, staged as one continuous film shot. Scrolling moves a camera through a dark 3D scene with fog, a wet reflecting floor and a giant burgundy sun: her name, one line about her work, an about section, then the camera flies into the sun, which becomes a link to her work on Behance, and contact. Cinematic black, burgundy and white look.">
+<meta name="description" content="Grafik tasarımcı Selin Ateş'in portfolyosu: sosyal medya, marka kimliği ve hareketli tasarım.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v100H0z'/%3E%3Ccircle cx='50' cy='50' r='32' fill='%23a3153a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+:root{--wine:#8c1232;--side:max(18px,6vw);--bar:62px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#000}
+body{margin:0;color-scheme:dark;color:#fff;font:18px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(circle at 50% 42%,#8c1232 0 17vmin,#3a0512 19vmin,#000 62vmin) fixed #000}
+h1,h2,h3{font-family:"League Gothic","Arial Narrow",Impact,sans-serif;font-weight:400;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:.005em}
+h2{font-size:clamp(54px,9vw,132px)}
+p{margin:0;max-width:54ch}a{color:inherit}
+#film{position:fixed;left:0;top:var(--bar);width:100%;height:calc(100% - var(--bar) - 34px);opacity:0;transition:opacity 2.2s ease}
+.on #film{opacity:1}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border:0;border-radius:2px;background:#fff;color:#000;font:700 17px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--wine);color:#fff}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* letterbox: the menu lives in the upper bar */
+.top,.low{position:fixed;z-index:5;left:0;right:0;background:#000}
+.top{top:0;min-height:var(--bar);display:flex;align-items:center;gap:0 26px;padding:0 var(--side)}
+.low{bottom:0;height:34px}
+.top a{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.top a:hover{text-decoration:underline;text-underline-offset:.3em}
+.lang{margin-left:auto;display:flex}
+.lang button{padding:0;font:700 16px "DM Sans",sans-serif;min-width:44px;min-height:44px;border:0;background:none;color:#b9b0b2;cursor:pointer}
+.lang [aria-pressed=true]{color:#fff;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.4em;text-decoration-color:#c4204d}
+@media(max-width:420px){.top{column-gap:14px}.top a{font-size:16px}}
+/* every section is a scene: it holds still while the camera keeps moving */
+.scene{position:relative;height:190svh}
+.shot{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:calc(var(--bar) + 20px) var(--side) 74px}
+.shot::before{content:"";position:absolute;z-index:-1;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+</style>
 </head>
-
-
 <body>
-
-
-    <!-- =====================================================
-         MAIN HERO
-    ====================================================== -->
-
-    <main class="home-page">
-
-
-        <!-- =================================================
-             BACKGROUND VIDEO
-        ================================================== -->
-
-        <div class="hero-video-container">
-
-
-            <video
-                id="heroVideo"
-                class="hero-video"
-                autoplay
-                muted
-                playsinline
-                preload="auto"
-                aria-hidden="true"
-            >
-
-                <source
-                    src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4"
-                    type="video/mp4"
-                >
-
-            </video>
-
-
-            <div class="hero-video-overlay"></div>
-
-
-        </div>
-
-
-
-        <!-- =================================================
-             NAVIGATION
-        ================================================== -->
-
-        <header class="glass-header">
-
-
-            <div class="glass-navbar">
-
-
-                <!-- LOGO -->
-
-                <a
-                    href="index.html"
-                    class="glass-logo"
-                >
-
-                    <span class="logo-mark">
-                        S
-                    </span>
-
-                    <span>
-                        SELİN ATEŞ
-                    </span>
-
-                </a>
-
-
-
-                <!-- DESKTOP NAV -->
-
-                <nav class="glass-nav">
-
-
-                    <a href="portfolio/">
-                        PORTFOLYO
-                    </a>
-
-
-                    <a href="hakkimda/">
-                        HAKKIMDA
-                    </a>
-
-
-                    <a href="deneyim/">
-                        DENEYİM
-                    </a>
-
-
-                    <a href="skills/">
-                        YETENEKLER
-                    </a>
-
-
-                    <a href="egitim/">
-                        EĞİTİM
-                    </a>
-
-
-                    <a href="hizmetler/">
-                        HİZMETLER
-                    </a>
-
-
-                    <a href="contact/">
-                        İLETİŞİM
-                    </a>
-
-
-                </nav>
-
-
-
-                <!-- RIGHT -->
-
-                <div class="glass-header-right">
-
-
-                    <span class="header-status">
-
-                        <i></i>
-
-                        AVAILABLE
-
-                    </span>
-
-
-                    <a
-                        href="contact/"
-                        class="glass-login"
-                    >
-                        İLETİŞİM
-                    </a>
-
-
-                    <!-- MOBILE -->
-
-                    <button
-                        class="glass-menu-button"
-                        type="button"
-                        aria-label="Menüyü aç"
-                        aria-expanded="false"
-                    >
-
-                        <span></span>
-
-                        <span></span>
-
-                    </button>
-
-
-                </div>
-
-
-            </div>
-
-
-        </header>
-
-
-
-        <!-- =================================================
-             MOBILE MENU
-        ================================================== -->
-
-        <div class="glass-mobile-menu">
-
-
-            <nav>
-
-
-                <a href="portfolio/">
-                    PORTFOLYO
-                </a>
-
-
-                <a href="hakkimda/">
-                    HAKKIMDA
-                </a>
-
-
-                <a href="deneyim/">
-                    DENEYİM
-                </a>
-
-
-                <a href="skills/">
-                    YETENEKLER
-                </a>
-
-
-                <a href="egitim/">
-                    EĞİTİM
-                </a>
-
-
-                <a href="hizmetler/">
-                    HİZMETLER
-                </a>
-
-
-                <a href="contact/">
-                    İLETİŞİM
-                </a>
-
-
-            </nav>
-
-
-        </div>
-
-
-
-        <!-- =================================================
-             HERO CONTENT
-        ================================================== -->
-
-        <section class="glass-hero-content">
-
-
-            <div class="glass-hero-inner">
-
-
-                <!-- TOP LABEL -->
-
-                <div class="glass-hero-label">
-
-                    <span class="hero-line"></span>
-
-                    <span>
-                        GRAPHIC DESIGNER
-                    </span>
-
-                    <span>
-                        / DIGITAL CREATIVE
-                    </span>
-
-                </div>
-
-
-
-                <!-- MAIN TITLE -->
-
-                <h1 class="glass-hero-title">
-
-                    Designed
-
-                    <br>
-
-                    <em>
-                        for ideas.
-                    </em>
-
-                </h1>
-
-
-
-                <!-- INTRO -->
-
-                <div class="glass-hero-info">
-
-
-                    <p>
-
-                        Ben Selin Ateş.
-                        Grafik tasarım, dijital tasarım
-                        ve yaratıcı teknolojiyi bir araya
-                        getirerek fikirleri görsel
-                        deneyimlere dönüştürüyorum.
-
-                    </p>
-
-
-
-                    <a
-                        href="portfolio/"
-                        class="glass-primary-button"
-                    >
-
-                        <span>
-                            ÇALIŞMALARIMI GÖR
-                        </span>
-
-                        <span>
-                            →
-                        </span>
-
-                    </a>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-
-        <!-- =================================================
-             BOTTOM INFO
-        ================================================== -->
-
-        <div class="glass-bottom">
-
-
-            <div class="glass-bottom-left">
-
-                <span>
-                    BURSA / TÜRKİYE
-                </span>
-
-                <span>
-                    2026
-                </span>
-
-            </div>
-
-
-
-            <div class="glass-bottom-center">
-
-                <span>
-                    SCROLL TO EXPLORE
-                </span>
-
-                <i></i>
-
-            </div>
-
-
-
-            <div class="glass-socials">
-
-
-                <a
-                    href="#"
-                    aria-label="Instagram"
-                >
-                    IG
-                </a>
-
-
-                <a
-                    href="#"
-                    aria-label="Behance"
-                >
-                    BE
-                </a>
-
-
-                <a
-                    href="#"
-                    aria-label="LinkedIn"
-                >
-                    IN
-                </a>
-
-
-            </div>
-
-
-        </div>
-
-
-    </main>
-
-
-
-    <!-- =====================================================
-         JAVASCRIPT
-    ====================================================== -->
-
-    <script src="js/navigation.js"></script>
-
-    <script src="js/home.js"></script>
-
-
+<canvas id="film" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a href="https://www.behance.net/selinates0" target="_blank" rel="noopener" data-en="Work">İşler</a>
+  <a href="#hakkimda" data-en="About">Hakkımda</a>
+  <a href="#iletisim" data-en="Contact">İletişim</a>
+  <div class="lang" role="group" aria-label="Dil / Language">
+    <button id="lang-tr" type="button" lang="tr" aria-label="Türkçe">TR</button>
+    <button id="lang-en" type="button" lang="en" aria-label="English">EN</button>
+  </div>
+</header>
+<div class="low" aria-hidden="true"></div>
+
+<style>
+.hero{height:170svh}
+.hero h1{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;font-size:clamp(90px,24vw,360px);transition:opacity .6s}
+.on .hero h1{opacity:0}
+.row{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
+.say{font-size:clamp(18px,1.6vw,23px);line-height:1.4;max-width:40ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}.ghost:hover{background:#fff;color:#000}
+</style>
+<main style="position:relative;z-index:1">
+<section class="scene hero" data-cam="0"><div class="shot">
+  <h1 lang="tr">Selin Ateş</h1>
+  <div class="row">
+    <p class="say" data-en="Graphic designer. Bursa, Turkey.">Grafik tasarımcı. Bursa.</p>
+    <div class="acts"><a class="btn" href="https://www.behance.net/selinates0" target="_blank" rel="noopener" data-en="My work on Behance">İşlerim Behance'te</a><a class="btn ghost" href="#iletisim" data-en="Let's work together">Birlikte çalışalım</a></div>
+  </div>
+</div></section>
+
+<style>
+</style>
+<style>
+.mid{justify-content:center;align-items:center;text-align:center}
+.line .mid::before{inset:0;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+.manifest{max-width:13ch;font:400 clamp(58px,9.6vw,150px)/.95 "League Gothic","Arial Narrow",sans-serif;text-transform:uppercase}
+.door .mid::before{inset:0;background:radial-gradient(closest-side,rgba(40,0,10,.45),transparent)}
+.gate{display:grid;justify-items:center;gap:26px;text-decoration:none}
+.gate h2{max-width:10ch;font-size:clamp(70px,12vw,190px);line-height:.9;text-shadow:0 4px 40px rgba(60,0,12,.6)}
+.gate:hover .btn{background:#000;color:#fff}
+</style>
+<section class="scene line" data-cam="1"><div class="shot mid">
+  <p class="manifest" data-en="For 6 years I've been designing the first second of brands.">6 yıldır markaların ilk saniyesini tasarlıyorum.</p>
+</div></section>
+
+<style>
+.read{position:relative;min-height:150svh;display:flex;flex-direction:column;justify-content:center;gap:30px;padding:120px var(--side)}
+.read::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.45) 60%,transparent)}
+.read .big{font-size:clamp(24px,2.9vw,42px);line-height:1.3;max-width:26ch}
+.read p{font-size:clamp(18px,1.5vw,21px)}
+.end{height:auto;min-height:100svh}
+.contact{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;padding:120px var(--side) 48px;position:relative}
+.contact::before{content:"";position:absolute;z-index:-1;inset:30% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85) 70%)}
+.mail{align-self:flex-start;font:400 clamp(38px,10vw,150px)/1 "League Gothic","Arial Narrow",sans-serif;text-decoration-thickness:.03em;text-underline-offset:.1em}
+.cp{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+footer{display:flex;flex-wrap:wrap;gap:0 28px;justify-content:space-between;margin-top:18px}
+footer>*{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<section class="read" id="hakkimda" data-cam="2">
+  <h2 data-en="About me">Hakkımda</h2>
+  <p class="big" data-en="Hi, I'm Selin.">Merhaba, ben Selin.</p>
+  <p data-en="In high school I noticed that a single colour can make a person stop. I've been chasing that moment ever since: the post that stops your scroll, the logo you remember, the brand that comes alive when it moves.">Tek bir rengin insanı durdurabildiğini lisede fark ettim. O gün bugündür o anın peşindeyim: kaydırırken durduğun gönderi, aklında kalan logo, hareket edince canlanan marka.</p>
+  <p data-en="Social media, packaging, brand identity and print: I work wherever a brand is seen.">Sosyal medya, ambalaj, marka kimliği ve baskı: bir markanın göründüğü her yerde çalışıyorum.</p>
+  <p data-en="At university I studied computer programming. I look with a designer's eye and think like a developer.">Üniversitede bilgisayar programcılığı okudum. Tasarımcı gözüyle bakıyor, yazılımcı gibi düşünüyorum.</p>
+  <p data-en="Here's how I know a piece is finished: cover the logo, and you can still tell whose it is.">Bir işin bittiğini şöyle anlarım: Logoyu kapattığında bile hangi markaya ait olduğu belliyse, tamamdır.</p>
+  <p data-en="I live in Bursa, Turkey, and we can work together wherever you are. I'm open to freelance projects and full-time roles.">Bursa'da yaşıyorum, nerede olursan ol birlikte çalışabiliriz. Freelance projelere ve tam zamanlı tekliflere açığım.</p>
+</section>
+<section class="scene door" id="isler" data-cam="3"><div class="shot mid">
+  <a class="gate" href="https://www.behance.net/selinates0" target="_blank" rel="noopener"><h2 data-en="All my work is on Behance">Bütün işlerim Behance'te</h2><span class="btn" data-en="Go to Behance">Behance'e git</span></a>
+</div></section>
+<section class="contact" id="iletisim" data-cam="4">
+  <h2 data-en="Let's work together">Birlikte çalışalım</h2>
+  <p class="say" data-en="Tell me what you have in mind in a few sentences and we'll take it from there.">Aklındaki projeyi birkaç cümleyle yaz, gerisini birlikte konuşuruz.</p>
+  <a class="mail" id="mail" href="mailto:selinateswork@gmail.com">selinateswork@gmail.com</a>
+  <div class="cp"><button class="btn" id="copy" type="button" data-en="Copy address">Adresi kopyala</button><span id="said" role="status"></span></div>
+  <footer><span>© 2026 Selin Ateş</span><a href="https://www.behance.net/selinates0" target="_blank" rel="noopener" data-en="All work on Behance">Bütün işler Behance'te</a><a href="#" data-en="Back to top">Başa dön</a></footer>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+/* Language: Turkish lives in the HTML, English in data-en */
+const parts=[...document.querySelectorAll('[data-en]')];
+parts.forEach(e=>e.dataset.tr=e.textContent);
+let lang='tr';
+const setLang=l=>{lang=l;document.documentElement.lang=l;parts.forEach(e=>e.textContent=e.dataset[l]);['tr','en'].forEach(x=>$('lang-'+x).setAttribute('aria-pressed',x===l));$('said').textContent=''};
+['tr','en'].forEach(l=>$('lang-'+l).addEventListener('click',()=>{setLang(l);store.set('lang',l)}));
+const saved=store.get('lang');
+setLang(saved==='tr'||saved==='en'?saved:(navigator.languages||[]).some(x=>x.startsWith('tr'))||Intl.DateTimeFormat().resolvedOptions().timeZone==='Europe/Istanbul'?'tr':'en');
+$('copy').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText($('mail').textContent)}catch{ok=false}
+ $('said').textContent=ok?(lang==='tr'?'Adres kopyalandı.':'Address copied.'):(lang==='tr'?'Kopyalanamadı, adresi seçip kopyala.':'Could not copy. Select the address instead.')});
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+
+/* One world, one camera. The sun stands far down the z axis; the name, then three
+   screens, stand on a wet floor between it and the camera. */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=new T.WebGLRenderer({canvas:document.getElementById('film'),antialias:false,powerPreference:'high-performance'});
+R.toneMapping=T.NoToneMapping;R.outputColorSpace=T.LinearSRGBColorSpace;
+const S=new T.Scene();S.background=new T.Color(.0035,.0008,.0014);
+const cam=new T.PerspectiveCamera(35,1,.1,600);
+const time={value:0};
+const NOISE=`float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return s;}`;
+const VS=`varying vec2 u;varying vec3 w;void main(){u=uv;vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`;
+const mat=(fs,uni={},o={})=>new T.ShaderMaterial({uniforms:{t:time,...uni},vertexShader:VS,fragmentShader:'varying vec2 u;varying vec3 w;uniform float t;'+NOISE+fs,transparent:true,depthWrite:false,...o});
+
+/* Sun and its glow in the haze */
+const sun=new T.Mesh(new T.PlaneGeometry(260,260),mat(`void main(){vec2 p=(u-.5)*260.;float r=length(p),e=30.;
+ float heat=fbm(p*.07+vec2(t*.03,-t*.05)),b=fbm(vec2(p.x*.02,p.y*.22-t*.04));
+ float disc=smoothstep(e+.5,e-.5,r);
+ vec3 c=mix(vec3(.10,.0012,.007),vec3(.43,.007,.03),smoothstep(-28.,30.,p.y+heat*16.-6.));
+ c*=.72+.55*heat;c+=vec3(1.1,.08,.12)*pow(smoothstep(e-7.,e,r),4.)*.5*disc;
+ c*=1.-.5*smoothstep(.5,.72,b)*smoothstep(12.,-24.,p.y);
+ float halo=exp(-max(r-e,0.)*.055)*.10+exp(-max(r-e,0.)*.02)*.014;
+ vec3 g=vec3(.7,.014,.05)*halo;
+ gl_FragColor=vec4(mix(g,c,disc),1.);}`,{},{blending:T.AdditiveBlending}));
+sun.position.set(0,15,-190);S.add(sun);
+
+/* Drifting smoke, lit from behind by the sun */
+const smoke=[[10,.16],[-9,.42],[-31,.42],[-53,.42],[-78,.5],[-104,.55],[-145,.6]].map(([z,a],i)=>{
+ const W=70+Math.abs(z)*.7,H=16+Math.abs(z)*.12;
+ const m=new T.Mesh(new T.PlaneGeometry(W,H),mat(`uniform float a,k;void main(){vec2 p=vec2(w.x*.075+k*7.+t*.022*(1.+k*.2),w.y*.13-t*.012);
+ float n=fbm(p+1.6*fbm(p*1.3+t*.02));float al=smoothstep(.36,.82,n)*smoothstep(1.,.25,u.y)*smoothstep(0.,.06,u.y+.04)*smoothstep(0.,.22,u.x)*smoothstep(1.,.78,u.x);
+ float near=smoothstep(3.,13.,distance(w,cameraPosition));float l=exp(-abs(w.x)*.035)*(.35+.9*n);
+ gl_FragColor=vec4(vec3(.058,.0022,.0075)*l,al*a*near);}`,{a:{value:a},k:{value:i}}));
+ m.position.set(0,H/2-.3,z);m.renderOrder=2;S.add(m);return m});
+
+/* Wet floor: a mirror broken up by puddles and ripples */
+const floor=new Reflector(new T.PlaneGeometry(420,420),{textureWidth:768,textureHeight:768,clipBias:.003,shader:{name:'Wet',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},t:{value:0}},
+vertexShader:`uniform mat4 textureMatrix;varying vec4 v;varying vec3 w;void main(){v=textureMatrix*vec4(position,1.);w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform sampler2D tDiffuse;uniform float t;varying vec4 v;varying vec3 w;${NOISE}
+void main(){vec2 p=w.xz;float d=distance(w,cameraPosition),far=exp(-d*.012);
+ float pud=smoothstep(.4,.56,fbm(p*vec2(.16,.1)+3.)),g=ns(p*vec2(9.,5.))*.6+ns(p*21.)*.4;
+ vec2 rip=vec2(ns(p*1.7+t*.25),ns(p*2.1-t*.2))-.5;
+ vec2 q=v.xy/v.w+rip*mix(.02,.006,pud)*far+(g-.5)*.018*(1.-pud)*far;
+ vec3 c=vec3(0.);float bl=mix(.034,.005,pud);
+ for(int i=-4;i<=4;i++){float f=float(i);c+=texture2D(tDiffuse,q+vec2(0.,f*bl*.35)).rgb*(1.-abs(f)*.16);}
+ c/=5.8;c=min(c,vec3(3.));
+ c*=mix(.2+.35*g,.78,pud);c+=vec3(.0045,.0012,.002)*g;
+ gl_FragColor=vec4(c,1.);}`}});
+floor.rotation.x=-Math.PI/2;floor.position.z=-90;S.add(floor);
+
+/* The name, standing in the fog. Stacked planes give the letters depth. */
+const name=new T.Group();S.add(name);
+const setName=tall=>{name.children.forEach(c=>c.material.dispose());name.clear();
+ const lines=tall?['SELİN','ATEŞ']:['SELİN ATEŞ'],px=tall?420:500,c=document.createElement('canvas'),x=c.getContext('2d'),f=`400 ${px}px "League Gothic","Arial Narrow",sans-serif`;
+ x.font=f;const wd=Math.max(...lines.map(l=>x.measureText(l).width))+40,lh=px*.96;c.width=Math.ceil(wd);c.height=Math.ceil(lh*lines.length+px*.24);
+ x.font=f;x.textAlign='center';x.fillStyle='#fff';lines.forEach((l,i)=>x.fillText(l,wd/2,px*.98+i*lh));
+ const tex=new T.CanvasTexture(c);tex.anisotropy=8;const W=tall?6.7:24,H=W*c.height/c.width,geo=new T.PlaneGeometry(W,H);
+ for(let i=11;i>=0;i--){const m=new T.Mesh(geo,mat(`uniform sampler2D m;uniform float i;void main(){float a=texture2D(m,u).a;if(a<.02)discard;
+  float n=smoothstep(2.,11.,distance(w,cameraPosition));vec3 c=i<.5?mix(vec3(.62,.5,.52),vec3(1.5),smoothstep(.1,.85,u.y+.12*sin(w.x*.35+t*.35))):vec3(.26,.012,.035)*(1.-i*.07);
+  gl_FragColor=vec4(c,a*n);}`,{m:{value:tex},i:{value:i}}));m.position.z=-i*.085;m.renderOrder=3;name.add(m)}
+ name.userData.h=H};
+
+/* Dust in the light */
+const N=900,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*44;pos[i*3+1]=Math.random()*15;pos[i*3+2]=26-Math.random()*150}
+const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(pos,3));
+const dust=new T.Points(dg,new T.ShaderMaterial({uniforms:{t:time,s:{value:1}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+ vertexShader:`uniform float t,s;varying float a;void main(){vec3 p=position;p.x+=sin(t*.16+position.z)*1.2;p.y+=sin(t*.13+position.x*2.)*.7;vec4 q=viewMatrix*vec4(p,1.);float d=-q.z;gl_PointSize=min(s*(.05+.05*fract(position.x*7.))/d,s*.03);a=smoothstep(.6,3.,d)*smoothstep(55.,12.,d);gl_Position=projectionMatrix*q;}`,
+ fragmentShader:`varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(1.,.2,.26)*smoothstep(.5,0.,r)*a*.55,1.);}`}));
+dust.renderOrder=4;dust.frustumCulled=false;S.add(dust);
+
+/* Lens: bloom, colour fringe, film curve, grain, vignette */
+const comp=new EffectComposer(R),bloom=new UnrealBloomPass(new T.Vector2(512,512),.2,.6,.95);
+const lens=new ShaderPass({uniforms:{tDiffuse:{value:null},t:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+fragmentShader:`uniform sampler2D tDiffuse;uniform float t;varying vec2 u;float r(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 d=u-.5;float k=dot(d,d)*.010;vec3 c=vec3(texture2D(tDiffuse,u+d*k).r,texture2D(tDiffuse,u).g,texture2D(tDiffuse,u-d*k).b)*.95;
+ c*=1.-smoothstep(.18,.62,dot(d,d))*.75;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));
+ c+=(r(u*vec2(917.,613.)+fract(t*7.))-.5)*.038;gl_FragColor=vec4(c,1.);}`});
+comp.addPass(new RenderPass(S,cam));comp.addPass(bloom);comp.addPass(lens);
+
+/* Camera marks, one per section: position, then the point it looks at */
+let holds=[],keys=[],tall=null,q=Math.min(devicePixelRatio||1,1.5);
+const secs=[...document.querySelectorAll('[data-cam]')];
+const place=()=>{const W=R.domElement.clientWidth||innerWidth,H=R.domElement.clientHeight||innerHeight,p=W/H<1.15;
+ if(p!==tall){tall=p;setName(p);
+  keys=[[0,1.9,27, 0,p?4.7:3.4,-40],[0,1.15,-18, 0,9,-190],[-4,3.4,-76, p?-26:-34,13,-190],[0,15,p?-116:-128, 0,15,-190],[0,1.7,-96, 0,p?4:9,-190]]}
+ const z=p?Math.min(1,W/H*1.9):Math.min(1,W/H*.62);name.scale.setScalar(z);name.position.y=name.userData.h*z/2+(p?1.5:.55);
+ cam.aspect=W/H;cam.updateProjectionMatrix();R.setPixelRatio(q);R.setSize(W,H,false);comp.setPixelRatio(q);comp.setSize(W,H);dust.material.uniforms.s.value=H*q*1.6;
+ calc()};
+const calc=()=>{const H=innerHeight;holds=secs.map(e=>[e.offsetTop,e.offsetTop+Math.max(0,e.offsetHeight-H)]);holds[0][0]=0};
+const at=y=>{for(let i=0;i<holds.length;i++){if(y<=holds[i][1]){if(!i||y>=holds[i][0])return keys[i];
+  let f=Math.min(1,Math.max(0,(y-holds[i-1][1])/(holds[i][0]-holds[i-1][1]||1)));f=f*f*(3-2*f);return keys[i-1].map((v,j)=>v+(keys[i][j]-v)*f)}}return keys[keys.length-1]};
+let now=null,mx=0,my=0,sx=0,sy=0,last=0,slow=0,n=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const look=new T.Vector3();
+const frame=ms=>{const dt=Math.min(.1,(ms-last)/1000||.016);last=ms;
+ const to=at(scrollY),e=still?1:1-Math.exp(-dt*3.2);now=now?now.map((v,i)=>v+(to[i]-v)*e):to;sx+=(mx-sx)*e*.7;sy+=(my-sy)*e*.7;
+ if(!still)time.value+=dt;floor.material.uniforms.t.value=lens.uniforms.t.value=time.value;
+ const br=still?0:Math.sin(time.value*.4)*.05;
+ cam.position.set(now[0]+sx*1.6,Math.max(.6,now[1]-sy*.9+br),now[2]);look.set(now[3],now[4],now[5]);cam.lookAt(look);
+ comp.render();
+ /* drop resolution if the machine cannot keep up */
+ if(!still&&++n>20){slow+=dt;if(n===80){if(slow/60>.03&&q>.55){q=Math.max(.55,q*.75);place()}slow=0;n=0}}
+ if(!still)requestAnimationFrame(frame)};
+try{await Promise.race([document.fonts.load('400 100px "League Gothic"','SELİN ATEŞ'),new Promise(r=>setTimeout(r,4000))])}catch{}
+place();addEventListener('resize',()=>{place();if(still)frame(0)});new ResizeObserver(calc).observe(document.querySelector('main'));
+if(still)addEventListener('scroll',()=>frame(0));
+frame(performance.now());document.body.classList.add('on');
+</script>
 </body>
-
 </html>
